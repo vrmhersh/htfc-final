@@ -46,6 +46,6 @@ export const tours = [
       "Fourth Paragraph."
     ] },
    { id: "ferrara", title: "ferrara", start: "2026-12-15", end: "2026-12-16", status: "open",
-    details: []}
+    details: []},
 ];
 
