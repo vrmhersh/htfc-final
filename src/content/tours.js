@@ -45,6 +45,12 @@ export const tours = [
       "Third Paragraph.",
       "Fourth Paragraph."
     ],
-    gallery: ["/img/basil1.jpg", "/img/basil2.jpg"]},
+   { id: "ferrara", title: "ferrara", start: "2027-02-02", end: "2027-02-03", status: "open",
+    summary: "Testing",
+    leaders: "Testing",
+    price: "$9555 per person (flights not included; single supplement $475)",
+    details: [
+      "ferrara rari rari",
+      ]},
 ];
 
