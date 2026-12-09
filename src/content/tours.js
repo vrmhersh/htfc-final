@@ -44,13 +44,8 @@ export const tours = [
       "Begining in the Hanging Gardens of Babylon, Followed by Herds of Wildebeast Sweeping Down the Savannah and Ending in Torquay. Waldorf Salad and Duck Surprise will be Served.",
       "Third Paragraph.",
       "Fourth Paragraph."
-    ],
-   { id: "ferrara", title: "ferrara", start: "2027-02-02", end: "2027-02-03", status: "open",
-    summary: "Testing",
-    leaders: "Testing",
-    price: "$9555 per person (flights not included; single supplement $475)",
-    details: [
-      "ferrara rari rari",
-      ]},
+    ] },
+   { id: "ferrara", title: "ferrara", start: "2026-12-15", end: "2026-12-16", status: "open",
+    details: []}
 ];
 
