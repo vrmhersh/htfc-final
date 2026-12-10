@@ -11,7 +11,7 @@ export const recordings = [
 ];
 // LINKS to lectures elsewhere (shown as buttons)
 export const links = [
-  { title: "TorahAnytime", url: "https://www.torahanytime.com/" }, // replace with the link to Rabbi Hersh's TorahAnytime page
+  { title: "TorahAnytime", url: "https://torahanytime.com/speakers/129" }, // Rabbi Hersh's TorahAnytime page
 ];
 // LECTURE LIST (all 120). Lectures are numbered on the page automatically, carrying on from one group to the next,
 // so a new lecture added in the middle renumbers everything after it. "[adv.]" marks an advanced lecture.
