@@ -228,20 +228,32 @@
    "by": "Alvesgaspar",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Monument Savonarola in the background of Este Castle. Ferrara, Italy.jpg": {
+   "src": "/img/places/monument-savonarola-in-the-background-of-este-castle.-ferrara-italy.jpg",
+   "by": "Ввласенко",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Tavolo da Biliardo impolverato, ex caserma Pozzuolo del Friuli, Ferrara.jpg": {
+   "src": "/img/places/tavolo-da-biliardo-impolverato-ex-caserma-pozzuolo-del-friuli-ferrara.jpg",
+   "by": "Nicola Quirico",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
   "ferrara": [
    {
-    "file": "Piazza Trento e Trieste - Ex Palazzo della Ragione, Torre Della Vittoria and Cathedral of Ferrara. Ferrara, Italy.jpg",
-    "caption": "Ferrara"
-   },
-   {
     "file": "Ferrara - Palazzo Municipale.jpg",
     "caption": "Ferrara"
    },
    {
-    "file": "Ferrara Cathedral September 2025-1 filtered.jpg",
+    "file": "Monument Savonarola in the background of Este Castle. Ferrara, Italy.jpg",
+    "caption": "Ferrara"
+   },
+   {
+    "file": "Tavolo da Biliardo impolverato, ex caserma Pozzuolo del Friuli, Ferrara.jpg",
     "caption": "Ferrara"
    }
   ]
