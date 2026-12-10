@@ -210,9 +210,40 @@
    "by": "Choinowski",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Piazza Trento e Trieste - Ex Palazzo della Ragione, Torre Della Vittoria and Cathedral of Ferrara. Ferrara, Italy.jpg": {
+   "src": "/img/places/piazza-trento-e-trieste-ex-palazzo-della-ragione-torre-della-vittoria-.jpg",
+   "by": "Ввласенко",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Ferrara - Palazzo Municipale.jpg": {
+   "src": "/img/places/ferrara-palazzo-municipale.jpg",
+   "by": "Ingo Mehling",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Ferrara Cathedral September 2025-1 filtered.jpg": {
+   "src": "/img/places/ferrara-cathedral-september-2025-1-filtered.jpg",
+   "by": "Alvesgaspar",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
-  "ferrara": []
+  "ferrara": [
+   {
+    "file": "Piazza Trento e Trieste - Ex Palazzo della Ragione, Torre Della Vittoria and Cathedral of Ferrara. Ferrara, Italy.jpg",
+    "caption": "Ferrara"
+   },
+   {
+    "file": "Ferrara - Palazzo Municipale.jpg",
+    "caption": "Ferrara"
+   },
+   {
+    "file": "Ferrara Cathedral September 2025-1 filtered.jpg",
+    "caption": "Ferrara"
+   }
+  ]
  }
 }
