@@ -1,7 +1,14 @@
 {
  "note": "Written by the Update podcast job (scripts/update-podcast.mjs). Do not edit by hand.",
- "updated": "2026-11-24",
+ "updated": "2026-12-10",
  "episodes": [
+  {
+   "n": 205,
+   "title": "The Metz Pinkas (1771-1789): Power, Revolution & The Courts",
+   "link": "https://rabbiaubreyhersh.podbean.com/e/205%c2%a0the-metz-pinkas-1771-1789-power-revolution-the-courts/",
+   "audio": "https://mcdn.podbean.com/mf/web/x3m6h59mr47rbzfp/HC100_-_Ep_205_-_Metz_Part_2blozc.mp3",
+   "date": "2026-12-10"
+  },
   {
    "n": 204,
    "title": "On the Edge of the Kingdom: Jews of Metz, Alsace & Lorraine",
