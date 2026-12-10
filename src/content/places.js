@@ -12,6 +12,10 @@
 // TO USE YOUR OWN PHOTO: upload it to public/img and add a line   { img: "/img/my-photo.jpg", caption: "Our group in Avignon" },
 // Put it FIRST in the list to make it the banner and the Tours-page picture. Your own photos need no credit.
 // TO REMOVE A PICTURE you do not like: delete its line.
+// TO REMOVE AN AUTOMATICALLY FOUND PICTURE: add its file name to a  skip  list on that place, e.g.
+//   { key: "ferrara", name: "Ferrara", match: ["ferrara"], search: "Ferrara", skip: ["Ferrara - Palazzo Municipale.jpg"] },
+//   (the file names are in src/content/pictures.json under "auto"). The next "Save pictures" run removes it and finds a replacement.
+// Automatic pictures never include churches, cathedrals or other Christian buildings or symbols (see scripts/save-pictures.mjs).
 //
 // file    = the exact file name on commons.wikimedia.org (free-licence photos; the credit is shown on the page automatically)
 export const places = [

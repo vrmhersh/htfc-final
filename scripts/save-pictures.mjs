@@ -3,6 +3,8 @@
 //   2. Picture-library photos from Wikimedia Commons (src/content/places.js)  ->  public/img/places/  plus photographer and licence
 //      for the on-page credits.
 //   3. Places in places.js that have no pictures yet get up to 3 good free-licence photos found for them automatically.
+//      Photos of churches, cathedrals or other Christian buildings and symbols are never picked, and any already picked
+//      are dropped (and replaced) on the next run. A place's  skip: ["file name.jpg"]  list in places.js removes others by hand.
 // Run by the "Save pictures" job on GitHub (Actions > Save pictures > Run workflow). To run it yourself:  node scripts/save-pictures.mjs
 // It is safe to run again and again: anything already saved is skipped.
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
@@ -56,7 +58,7 @@ async function saveOldSite() {
 const API = "https://commons.wikimedia.org/w/api.php";
 async function commons(params) {
   const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", prop: "imageinfo",
-    iiprop: "url|size|mime|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|Credit", iiurlwidth: String(WIDTH), ...params });
+    iiprop: "url|size|mime|extmetadata", iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|Credit|ObjectName|ImageDescription|Categories", iiurlwidth: String(WIDTH), ...params });
   const r = await fetch(`${API}?${q}`, { headers: UA });
   if (!r.ok) throw new Error(`Wikimedia Commons answered ${r.status}`);
   return (await r.json()).query || {};
@@ -65,24 +67,49 @@ const plain = (html) => String(html || "").replace(/<[^>]*>/g, " ").replace(/&am
 const artist = (meta) => { const a = plain(meta.Artist && meta.Artist.value).replace(/^(photo(graph)?( by)?|author|by)\s*:?\s*/i, ""); return a.length > 60 ? a.slice(0, 57).trim() + "…" : a; };
 const stripNs = (t) => t.replace(/^File:/, "");
 
-async function findPhotos(place) { // good landscape photos for a place that has none
-  const q = await commons({ generator: "search", gsrnamespace: "6", gsrlimit: "40",
-    gsrsearch: `${place.search || place.name} filetype:bitmap incategory:"Quality images"` });
+// This is a Jewish tour site: automatic photos must not show churches, cathedrals or Christian symbols.
+// Words are checked (in English, Italian, French, German, Dutch, Czech, Polish, Hungarian) against each photo's file name,
+// title, description and Wikimedia categories, with accents removed. A word starting with a space only matches at the
+// start of a word (so " st " finds "St Mark" but not "west"). Add a word here to block more.
+const NOT_WANTED = ["cathedral", "catedral", "cattedrale", "kathedrale", "katedr", "duomo", " dom ", "domkirche",
+  "church", "chiesa", "eglise", "kirche", "kerk", "kostel", "kosciol", "koscioł", "templom", "szekesegyhaz", "chapel", "cappella",
+  "chapelle", "kapelle", "kaple", "kaplica", "basilic", "bazylik", "abbey", "abbaye", "abbazia", "abtei", "monaster", "klaster",
+  "kloster", "convent", "convento", "couvent", "cloister", "chiostro", "baptist", "battistero", "campanile", "belfry", "santuario",
+  "sanctuary", "notre-dame", "notre dame", "madonna", "our lady", "virgin ", "crucifi", "calvary", " jesus", "christ ", "christian", " pope",
+  " papal", " papes", " papst", "vatican", "bishop", "vescov", "eveque", "diocese", " saint", " sankt ", " santa ", " santo ",
+  " san ", " st. ", " st ", " ste-", " sv. ", " sw. ", "nativity", "crucifix", "procession", "christmas", "natale", " noel ", " cross "];
+const unaccent = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[_|,;:()]+/g, " ");
+const christian = (...texts) => { const t = ` ${unaccent(texts.join(" "))} `; return NOT_WANTED.some((w) => t.includes(w)); };
+const sameFile = (a, b) => a.replace(/_/g, " ").toLowerCase() === b.replace(/_/g, " ").toLowerCase();
+
+async function findPhotos(place, avoid, count) { // good landscape photos for a place that has none (or too few)
+  const q = await commons({ generator: "search", gsrnamespace: "6", gsrlimit: "50",
+    gsrsearch: `${place.search || place.name} -cathedral -church -duomo -chiesa -basilica filetype:bitmap incategory:"Quality images"` });
   return (q.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0)).filter((p) => {
     const i = p.imageinfo && p.imageinfo[0]; if (!i || i.mime !== "image/jpeg") return false;
+    if (avoid.some((f) => sameFile(f, stripNs(p.title)))) return false;
+    const m = i.extmetadata || {};
+    if (christian(p.title, plain(m.ObjectName && m.ObjectName.value), plain(m.ImageDescription && m.ImageDescription.value), (m.Categories && m.Categories.value) || "")) return false;
     const shape = i.width / i.height; return i.width >= WIDTH && shape >= 1.25 && shape <= 2.2;
-  }).slice(0, AUTO_COUNT).map((p) => ({ file: stripNs(p.title), caption: place.name }));
+  }).slice(0, count).map((p) => ({ file: stripNs(p.title), caption: place.name }));
 }
 
 async function saveLibrary() {
   const jsonFile = path.join(CONTENT, "pictures.json");
   const data = JSON.parse(await readFile(jsonFile, "utf8")); data.files ||= {}; data.auto ||= {};
-  for (const place of places) { // 3. fill places that have no pictures
-    if ((place.pictures && place.pictures.length) || (data.auto[place.key] && data.auto[place.key].length)) continue;
+  for (const place of places) { // 3. fill places that have no pictures (and clean out unwanted ones picked before)
+    if (place.pictures && place.pictures.length) continue;
+    const skip = place.skip || [];
+    const before = data.auto[place.key] || [];
+    const have = before.filter((p) => !skip.some((f) => sameFile(f, p.file)) && !christian(p.file));
+    if (have.length < before.length) log(`  removed ${before.length - have.length} unwanted photo(s) from ${place.name}`);
+    data.auto[place.key] = have;
+    if (have.length >= AUTO_COUNT) continue;
     try {
-      const found = await findPhotos(place); data.auto[place.key] = found;
-      log(found.length ? `  found ${found.length} photo(s) for ${place.name}` : `  no suitable photos found for ${place.name}`);
-      if (!found.length) problems.push(`${place.name}: no suitable free photos found. Add a "search" hint in places.js or upload your own.`);
+      const found = await findPhotos(place, [...skip, ...have.map((p) => p.file)], AUTO_COUNT - have.length);
+      data.auto[place.key] = [...have, ...found];
+      log(found.length ? `  found ${found.length} photo(s) for ${place.name}` : `  no more suitable photos found for ${place.name}`);
+      if (!data.auto[place.key].length) problems.push(`${place.name}: no suitable free photos found. Add a "search" hint in places.js or upload your own.`);
     } catch (err) { problems.push(`${place.name}: could not search for photos (${err.message})`); }
   }
   const wanted = [...new Set(places.flatMap((p) => (p.pictures && p.pictures.length ? p.pictures : data.auto[p.key]) || []).map((p) => p.file).filter(Boolean))];
