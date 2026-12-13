@@ -240,6 +240,24 @@
    "by": "Nicola Quirico",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Heiliger Sand, Worms - Jewish cemetery.JPG": {
+   "src": "/img/places/heiliger-sand-worms-jewish-cemetery.jpg",
+   "by": "Pudelek (Marcin Szala)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Stork, Worms (P1180553).jpg": {
+   "src": "/img/places/stork-worms-p1180553.jpg",
+   "by": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "D-MESY, Worms (P1180573).jpg": {
+   "src": "/img/places/d-mesy-worms-p1180573.jpg",
+   "by": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
   }
  },
  "auto": {
@@ -255,6 +273,20 @@
    {
     "file": "Tavolo da Biliardo impolverato, ex caserma Pozzuolo del Friuli, Ferrara.jpg",
     "caption": "Ferrara"
+   }
+  ],
+  "worms": [
+   {
+    "file": "Heiliger Sand, Worms - Jewish cemetery.JPG",
+    "caption": "Worms"
+   },
+   {
+    "file": "Stork, Worms (P1180553).jpg",
+    "caption": "Worms"
+   },
+   {
+    "file": "D-MESY, Worms (P1180573).jpg",
+    "caption": "Worms"
    }
   ]
  }
