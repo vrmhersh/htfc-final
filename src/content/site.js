@@ -64,7 +64,7 @@ export const site = {
   // ABOUT PAGE SLIDESHOW: put each picture in public/img and set img to e.g. "/img/un.jpg". Add or remove lines freely.
   // (Captions for the first three are taken from the old website. Photo 4 needs a caption.)
   aboutPhotos: [
-    { img: "", caption: "Israeli Ambassador at the UN" }, { img: "", caption: "Rabbi Jonathan Sacks" },
-    { img: "", caption: "Guiding Rabbi Paysach Krohn in Krakow" }, { img: "", caption: "Caption for photo 4" },
+    { img: "/img/about-at-the-un.jpg", caption: "Israeli Ambassador at the UN" }, { img: "/img/about-jonathan-sacks.jpg", caption: "Rabbi Jonathan Sacks" },
+    { img: "/img/about-paysach-krohn.jpg", caption: "Guiding Rabbi Paysach Krohn in Krakow" }, { img: "/img/about-holocaust-survivor.jpg", caption: "Interviewing Dr Edith Eger - the 97 year old Holocaust survivor and famous author of The Choice" },
   ],
 };
