@@ -13,16 +13,16 @@ p+p{margin-top:1.1em}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}.narrow
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:.95rem 1.8rem;font:600 .95rem Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s}
 .btn:hover{background:#ecd199;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.ghost:hover{background:rgba(255,255,255,.14)}
-/* Sponsor the podcast button: on hover it slowly fills with gold, glows, shimmers and sparkles */
+/* Sponsor the podcast button: on hover, or when scrolled into view, it slowly fills with gold, glows, shimmers and sparkles */
 .btn.sponsorbtn{position:relative;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) -80% 0/40% 100% no-repeat,linear-gradient(100deg,#c69c55,#e6c684 40%,#f8e7b4 60%,#d9b878) 0 0/0% 100% no-repeat;transition:background-size 1.4s cubic-bezier(.4,0,.2,1),color .6s ease .45s,border-color .7s,transform .6s,box-shadow 1.2s}
-.btn.ghost.sponsorbtn:hover,.btn.ghost.sponsorbtn:focus-visible{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) -80% 0/40% 100% no-repeat,linear-gradient(100deg,#c69c55,#e6c684 40%,#f8e7b4 60%,#d9b878) 0 0/101% 100% no-repeat;color:var(--ink);border-color:#f8e7b4;transform:translateY(-4px) scale(1.05);box-shadow:0 0 22px 4px rgba(232,196,120,.55),0 0 60px 14px rgba(217,184,120,.28);animation:spglow 2s ease-in-out 1.3s infinite alternate,spshine 2.8s ease-in-out 1s infinite}
-.sponsorbtn svg{transition:transform .6s}.sponsorbtn:hover svg{transform:translateX(6px)}
+.btn.ghost.sponsorbtn:hover,.btn.ghost.sponsorbtn:focus-visible,.btn.ghost.sponsorbtn.lit{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) -80% 0/40% 100% no-repeat,linear-gradient(100deg,#c69c55,#e6c684 40%,#f8e7b4 60%,#d9b878) 0 0/101% 100% no-repeat;color:var(--ink);border-color:#f8e7b4;transform:translateY(-4px) scale(1.05);box-shadow:0 0 22px 4px rgba(232,196,120,.55),0 0 60px 14px rgba(217,184,120,.28);animation:spglow 2s ease-in-out 1.3s infinite alternate,spshine 2.8s ease-in-out 1s infinite}
+.sponsorwrap{display:inline-flex}.sponsorbtn svg{transition:transform .6s}.sponsorbtn:hover svg,.sponsorbtn.lit svg{transform:translateX(6px)}
 .spk{position:absolute;color:#f8e7b4;opacity:0;pointer-events:none;line-height:1;text-shadow:0 0 8px #e6c684}.spk.s1{top:-14px;left:12%;font-size:15px;--d:.7s}.spk.s2{top:-20px;right:18%;font-size:11px;--d:1.3s}.spk.s3{bottom:-17px;left:34%;font-size:12px;--d:1.7s}.spk.s4{bottom:-11px;right:-8px;font-size:17px;--d:1s}
-.sponsorbtn:hover .spk,.sponsorbtn:focus-visible .spk{animation:sptwinkle 1.8s ease-in-out var(--d) infinite}
+.sponsorbtn:hover .spk,.sponsorbtn:focus-visible .spk,.sponsorbtn.lit .spk{animation:sptwinkle 1.8s ease-in-out var(--d) infinite}
 @keyframes spglow{from{box-shadow:0 0 18px 3px rgba(232,196,120,.45),0 0 45px 8px rgba(217,184,120,.2)}to{box-shadow:0 0 34px 9px rgba(240,208,135,.75),0 0 85px 26px rgba(217,184,120,.38)}}
 @keyframes spshine{0%{background-position:-80% 0,0 0}60%,100%{background-position:180% 0,0 0}}
 @keyframes sptwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){.btn.sponsorbtn:hover,.sponsorbtn:hover .spk{animation:none}}
+@media(prefers-reduced-motion:reduce){.btn.ghost.sponsorbtn:hover,.btn.ghost.sponsorbtn.lit,.sponsorbtn:hover .spk,.sponsorbtn.lit .spk{animation:none}}
 .btns,.plats{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}.plats{justify-content:center}.btns.mid{justify-content:center}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 

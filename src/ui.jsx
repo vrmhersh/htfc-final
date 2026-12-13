@@ -230,7 +230,17 @@ export const Quote = () => (
   <section className="band navy center"><Reveal className="wrap"><p className="bigq serif">“{site.tagline}”</p><Btn to="/contact">Get in touch <ArrowRight size={18} /></Btn></Reveal></section>
 );
 
-// The sponsorship button that fills with gold, glows and sparkles on hover (styles: .sponsorbtn).
+// The sponsorship button that fills with gold, glows and sparkles (styles: .sponsorbtn).
+// It lights up on hover, and by itself when scrolled into view (so phones see it too).
 export function SponsorBtn({ children }) {
-  return (<Btn to="/sponsor" className="ghost sponsorbtn">{children}{[1, 2, 3, 4].map((n) => <span key={n} className={`spk s${n}`} aria-hidden="true">✦</span>)}</Btn>);
+  const ref = useRef(null); const [lit, setLit] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    // lights when fully on screen, a little way up from the bottom edge; resets once it has left the screen so it plays again
+    const on = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= 0.99) setLit(true); }, { rootMargin: "0px 0px -8% 0px", threshold: 1 });
+    const off = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setLit(false); });
+    on.observe(ref.current); off.observe(ref.current);
+    return () => { on.disconnect(); off.disconnect(); };
+  }, []);
+  return (<span ref={ref} className="sponsorwrap"><Btn to="/sponsor" className={`ghost sponsorbtn${lit ? " lit" : ""}`}>{children}{[1, 2, 3, 4].map((n) => <span key={n} className={`spk s${n}`} aria-hidden="true">✦</span>)}</Btn></span>);
 }
