@@ -76,5 +76,5 @@ for (const [route, title, desc, img] of pages) {
 const today = new Date().toISOString().slice(0, 10);
 await writeFile(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   ["/", ...pages.map((p) => p[0])].map((r) => `  <url><loc>${esc(BASE + r)}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
-await writeFile(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+await writeFile(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(`Share previews written for ${pages.length + 1} pages, plus sitemap.xml and robots.txt.`);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, NavLink, Routes, Route, useLocation } from "react-router-dom";
 import { Menu, X, Linkedin } from "lucide-react";
 import { site } from "./content/site.js";
@@ -8,6 +8,7 @@ import { NotFound, Region, TourPage, Tours } from "./pages/Tours.jsx";
 import { Podcast, Sponsor } from "./pages/Podcast.jsx";
 import { About, Lectures, Testimonials, Writings } from "./pages/Pages.jsx";
 import Contact from "./pages/Contact.jsx";
+const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin) is loaded only when someone opens it
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
 
@@ -65,6 +66,8 @@ function Footer() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return <Suspense fallback={null}><Admin /></Suspense>;
   return (<>
     <Header />
     <main>

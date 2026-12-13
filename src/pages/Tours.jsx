@@ -74,7 +74,10 @@ export function TourPage() {
   const banner = own || (lib.banner.length ? "" : site.pageImages.tours);
   const full = t.status === "soldout" || t.status === "waitlist";
   const enquiry = `/contact?tour=${encodeURIComponent(`${t.title} (${dates(t)})`)}`;
-  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price;
+  // price: "on request", separate lines (admin page), or one written sentence (older tours)
+  const priceLines = t.priceOnRequest ? [] : [...(t.prices || []).filter((l) => l.amount).map((l) => (l.label ? `${l.label}: ${l.amount}` : l.amount)), ...(t.flights ? [`Flights ${t.flights}`] : [])];
+  const gallery = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g));
+  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
   return (<Page title={t.title} img={banner} imgs={lib.banner.map((p) => p.src(1920))} tall={!own && lib.banner.length > 0} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
     <section className="band navy"><div className="wrap narrow">
       <p className="eyebrow">{dates(t)} <Status t={t} /></p>
@@ -87,9 +90,11 @@ export function TourPage() {
         {t.summary && <p className="lead">{t.summary}</p>}
         {(t.details || []).map((p) => <p key={p}>{p}</p>)}
         {t.leaders && <p><b>Accompanied by:</b> {t.leaders}</p>}
-        {t.price && <p><b>Price:</b> {t.price}</p>}
+        {t.priceOnRequest ? <p><b>Price:</b> on request</p>
+          : priceLines.length ? <div className="plines"><b>Price</b><ul>{priceLines.map((l) => <li key={l}>{l}</li>)}</ul></div>
+          : t.price && <p><b>Price:</b> {t.price}</p>}
         {!hasInfo && <p>Full details for this tour will be added soon. To ask a question or register your interest, please get in touch.</p>}
-        {t.gallery && t.gallery.length > 0 && <div className="strip">{t.gallery.map((s) => <img key={s} src={s} alt={t.title} loading="lazy" />)}</div>}
+        {gallery.length > 0 && <div className="strip">{gallery.map((g) => <figure key={g.img}><img src={g.img} alt={g.caption || t.title} loading="lazy" />{g.caption && <figcaption>{g.caption}</figcaption>}</figure>)}</div>}
         {over ? <p className="muted">This tour has taken place. See the upcoming tours for what is next.</p>
           : <div className="btns"><Btn to={enquiry}>{full ? "Join the waiting list" : "Register interest"} <ArrowRight size={18} /></Btn></div>}
       </>}

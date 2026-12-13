@@ -1,18 +1,18 @@
 # History for the Curious: how to update the website
 
-Everything you will want to change is in the folder **`src/content`**. On GitHub: open the file, click the pencil icon, edit, then **Commit changes**. The site updates by itself in about a minute. If a mistake breaks the build, Vercel keeps the old site live and shows the error under Deployments.
+**Tours, places and testimonials:** use the website's own admin page, **`/admin`** (see "The admin page" below). Everything else you will want to change is in the folder **`src/content`**. On GitHub: open the file, click the pencil icon, edit, then **Commit changes**. The site updates by itself in about a minute. If a mistake breaks the build, Vercel keeps the old site live and shows the error under Deployments.
 
 | To change | Open this file |
 |---|---|
-| Add, edit or hide **tours** | `src/content/tours.js` |
+| Add, edit or hide **tours** | the admin page (`/admin`), or `src/content/tours.json` |
 | The three **region pages** (Western, Eastern, Central Europe): their pictures and 20-photo galleries with captions | `src/content/regions.js` |
 | **Pictures** behind each page title, home video, private-tour picture, podcast graphic, About photos, contact details, WhatsApp, LinkedIn, About text | `src/content/site.js` |
-| **Picture library**: the places you tour, whose pictures fill tour pages by themselves | `src/content/places.js` |
+| **Picture library**: the places you tour, whose pictures fill tour pages by themselves | the admin page (`/admin`, Places), or `src/content/places.json` |
 | **Podcast** platform links, phone numbers, wording (the episode list updates itself) | `src/content/podcast.js` |
 | **Articles and musings** (the download buttons) | `src/content/writings.js` |
 | **Lectures**: recordings, links, lecture list | `src/content/lectures.js` |
 | **Podcast sponsorship** page wording | `src/content/sponsor.js` |
-| **Testimonials** | `src/content/testimonials.js` |
+| **Testimonials** | the admin page (`/admin`, Testimonials), or `src/content/testimonials.json` |
 
 ## One-time setup on GitHub (two buttons)
 The website has two helpers that run on GitHub by themselves. After uploading these files, start each one once:
@@ -23,32 +23,50 @@ The website has two helpers that run on GitHub by themselves. After uploading th
 Both helpers save their results into the repository, and the site rebuilds itself. If a run fails with a "permission" message, go to **Settings > Actions > General > Workflow permissions** and choose **Read and write permissions**. The helper files live in the folder `.github/workflows`; when uploading by hand, make sure that folder is included (it is hidden on some computers).
 
 ## Tour pages build their own pictures
-`src/content/places.js` is a picture library: a few captioned photos for each place you tour. When a tour's title, summary or details mention a place in the library, that tour gets, with no extra work:
+The places list (admin page > Places; stored in `src/content/places.json`) is a picture library: a few captioned photos for each place you tour. When a tour's title, summary or details mention a place in the library, that tour gets, with no extra work:
 - a slideshow banner behind its title,
 - a **Where we go** row of pictures further down,
 - its picture card on the Tours page, and the picture shown when its link is shared on WhatsApp.
 
 So a tour called "Paris & Beyond" shows Paris; a summary that lists "Avignon, Carpentras, Arles" shows those three in that order. A country or area name ("Provence", "Italy", "Central Europe") works too. The library is used on tour pages only: the three region pages keep their own 20 picture slots each, which you fill yourself in `regions.js`.
-- **New place, no picture hunting:** copy the one-line example at the top of `places.js` and change the name. The Save pictures helper finds up to three good free-licence photos for it and saves them.
-- **Your own photo:** upload it to `public/img` and add `{ img: "/img/my-photo.jpg", caption: "..." },` as the first line of that place.
-- **Don't like a picture?** Delete its line.
-- **Per tour:** `places: ["paris", "amsterdam"],` chooses the places yourself; `places: [],` switches the pictures off; `image: "/img/..."` sets one fixed banner.
+- **New place, no picture hunting:** on the admin page, Places > Add a place (or, while editing a tour, "A place that isn't in the list"). After you save, the Save pictures helper finds up to three good free-licence photos for it and saves them.
+- **Don't like an automatic picture?** Press Skip under it and save: it is replaced on the helper's next run.
+- **Your own photo:** Places > that place > Add your own photo. It becomes the place's main picture.
+- **Per tour:** on the tour, "Places and their pictures" lets you find the places automatically, choose them yourself, or switch them off. Star one of the tour's own photos to make it the banner.
 - The photos come from Wikimedia Commons under free licences that require a credit, which the pages show in small print. Please keep the credits.
+
+## The admin page (/admin)
+A private page on the website itself for **tours**, **places** (with their pictures) and **testimonials**. Open `https://historyforthecurious.com/admin` (or the Vercel address followed by `/admin`) and log in with your password. Make your changes, then press **Save and publish** at the bottom. The website updates in about a minute; pictures for new or skipped places arrive a few minutes after that. Every save is recorded on GitHub ("Saved by <name> on the website's admin page"), so any change can be undone from the history. The page is not linked from the website and search engines are told to ignore it.
+
+### Switching it on (one time, about 10 minutes)
+1. **Make a GitHub key.** On GitHub: your picture (top right) > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.
+   - Name: `Website admin`. Expiration: the longest offered (note the date).
+   - Repository access: **Only select repositories** > `vrmhersh/htfc-final`.
+   - Repository permissions: **Contents: Read and write**, **Actions: Read-only**, **Commit statuses: Read-only**.
+   - Press **Generate token** and copy it (GitHub shows it only once).
+2. **Add two settings in Vercel.** Open the project > **Settings** > **Environment Variables**, and add (for Production):
+   - `GITHUB_TOKEN`: the key you just copied.
+   - `ADMIN_PASSWORDS`: who may log in, as name and password pairs separated by commas, e.g. `Avrumi: a-long-password, Giana: another-long-password`. Each password must be at least 10 characters and must not contain a comma. The name appears on each save.
+3. **Redeploy** so the settings take effect: **Deployments** > the newest one > the **⋯** menu > **Redeploy**.
+4. Open `/admin` and log in.
+
+- **To remove someone or change a password:** edit `ADMIN_PASSWORDS` in Vercel and redeploy. Anyone removed is logged out.
+- **When the GitHub key expires,** the admin page says so. Make a new key (step 1), replace `GITHUB_TOKEN` in Vercel and redeploy.
+- The saving program is `api/admin.js` and runs on Vercel. If the website ever moves to different hosting, it needs moving too.
 
 ## Link previews (WhatsApp, iMessage, Facebook)
 Every page now has its own title, description and picture for link previews; this happens during each build (`scripts/share-pages.mjs`). Tours use their first library picture, other pages their banner, and anything without a picture uses `public/share.jpg` (swap that file to change the default; keep it 1200 x 630 and under 300 KB). Set your real address in `site.js` > `url`. WhatsApp remembers old previews for a while; to test a fresh one, add `?v=2` to the end of the link.
 
 ## Testimonials on the home page and tour pages
-`src/content/testimonials.js` > `featuredNames` chooses the three shown on the home page and on tour pages. Give a quote a third part, e.g. `"provence"`, and it appears first on tours with that word in their title.
+On the admin page (Testimonials), the star chooses the three shown on the home page and on tour pages. A tour word, e.g. `provence`, makes that testimonial appear first on tours with that word in their heading.
 
 ## Adding a new tour
-Open `src/content/tours.js`, copy one whole block from `{` to `},`, paste it underneath, and change the words. The template is at the top of the file.
-- Order does not matter: tours sort themselves by start date, and move to "Past tours" by themselves after the end date.
-- **Every tour gets its own web page automatically** (`/tours/your-id`). `id` is the end of that web address, so use lowercase letters and hyphens, e.g. `vienna-2027`.
-- `status`: `"open"`, `"soldout"`, `"waitlist"` or `"private"`.
-- **Private tours** only need `id`, `title`, `start`, `end` and `status: "private"`. They automatically show the shared private picture and the sentence about future open tours (both are set in `site.js`: `privateImage` and `privateText`).
-- Extra information for a tour page is optional: `image`, `summary`, `details`, `leaders`, `price`, `gallery`.
-- To hide a tour without deleting it, add `hidden: true,`.
+On the admin page, press **New tour**, fill in the boxes and press **Save and publish**. The admin page explains each box.
+- Tours sort themselves by start date, and move to "Past tours" by themselves after the end date.
+- **Every tour gets its own web page automatically** (`/tours/your-address`). The address is made from the heading and year.
+- Status: Open, Sold out, Waiting list or Private. Tick "Hide this tour" to keep it as a draft.
+- **Private tours** automatically show the shared private picture and the sentence about future open tours (both set in `site.js`: `privateImage` and `privateText`).
+- You can still edit `src/content/tours.json` by hand on GitHub. Keep the quotes and commas exactly as they are; `src/content/tours.js` explains each part.
 
 The Tours page shows the upcoming tours, then the past tours, then three picture links (Western, Eastern and Central Europe). Tours are not grouped by region. Each picture opens its own page with a gallery of 20 pictures and captions, which you fill in `src/content/regions.js`.
 
@@ -63,7 +81,7 @@ The Tours page shows the upcoming tours, then the past tours, then three picture
 | The 20 gallery pictures and captions on each region page | `regions.js` > `gallery` (replace `img: ""` and the caption on each line) |
 | The "Articles" and "Musings" pictures on the home page (both link to Writings) | `site.js` > `homeWritings` |
 | Picture shared by all private tours | `site.js` > `privateImage` |
-| A single tour's own picture | that tour's `image` in `tours.js` |
+| A single tour's own picture | admin page > the tour > Your own photos > star |
 | Podcast episode names graphic | `site.js` > `podcastGraphic` |
 | Photo at the bottom of the Podcast page | `site.js` > `podcastPhoto` |
 | The four About page slideshow photos | `site.js` > `aboutPhotos` |
