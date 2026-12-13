@@ -1,6 +1,6 @@
 # Copies borrowed pictures into the website: the old website's pictures and logo, and the picture-library photos
-# (with their photographer credits). Also finds photos for any new place added to src/content/places.js.
-# Runs by itself whenever places.js, site.js or tours.js change. To run it now: GitHub > Actions > "Save pictures" > Run workflow.
+# (with their photographer credits). Also finds photos for any new place (added on the admin page or in src/content/places.json).
+# Runs by itself whenever the places, tours, site.js or regions.js change. To run it now: GitHub > Actions > "Save pictures" > Run workflow.
 name: Save pictures
 on:
   workflow_dispatch:
@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - src/content/places.js
+      - src/content/places.json
+      - src/content/tours.json
       - src/content/site.js
       - src/content/tours.js
       - src/content/regions.js

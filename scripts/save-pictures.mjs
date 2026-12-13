@@ -1,10 +1,10 @@
 // SAVE PICTURES: copies every picture the website still borrows from somewhere else into the website itself.
 //   1. Pictures (and the logo) that still load from the OLD website  ->  public/img/old/   and the links in src/content are repointed.
-//   2. Picture-library photos from Wikimedia Commons (src/content/places.js)  ->  public/img/places/  plus photographer and licence
+//   2. Picture-library photos from Wikimedia Commons (src/content/places.json)  ->  public/img/places/  plus photographer and licence
 //      for the on-page credits.
-//   3. Places in places.js that have no pictures yet get up to 3 good free-licence photos found for them automatically.
+//   3. Places in places.json that have no pictures yet get up to 3 good free-licence photos found for them automatically.
 //      Photos of churches, cathedrals or other Christian buildings and symbols are never picked, and any already picked
-//      are dropped (and replaced) on the next run. A place's  skip: ["file name.jpg"]  list in places.js removes others by hand.
+//      are dropped (and replaced) on the next run. A place's  skip  list (the Skip buttons on the admin page) removes others.
 // Run by the "Save pictures" job on GitHub (Actions > Save pictures > Run workflow). To run it yourself:  node scripts/save-pictures.mjs
 // It is safe to run again and again: anything already saved is skipped.
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
@@ -38,7 +38,7 @@ const safeName = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-
 
 /* ---------- 1. the old website ---------- */
 async function saveOldSite() {
-  const names = (await readdir(CONTENT)).filter((f) => f.endsWith(".js"));
+  const names = (await readdir(CONTENT)).filter((f) => f.endsWith(".js") || (f.endsWith(".json") && f !== "pictures.json"));
   let saved = 0, kept = 0;
   for (const name of names) {
     const file = path.join(CONTENT, name); let src = await readFile(file, "utf8"); const before = src;
@@ -109,7 +109,7 @@ async function saveLibrary() {
       const found = await findPhotos(place, [...skip, ...have.map((p) => p.file)], AUTO_COUNT - have.length);
       data.auto[place.key] = [...have, ...found];
       log(found.length ? `  found ${found.length} photo(s) for ${place.name}` : `  no more suitable photos found for ${place.name}`);
-      if (!data.auto[place.key].length) problems.push(`${place.name}: no suitable free photos found. Add a "search" hint in places.js or upload your own.`);
+      if (!data.auto[place.key].length) problems.push(`${place.name}: no suitable free photos found. Add a search phrase on the admin page (Places) or upload your own photo.`);
     } catch (err) { problems.push(`${place.name}: could not search for photos (${err.message})`); }
   }
   const wanted = [...new Set(places.flatMap((p) => (p.pictures && p.pictures.length ? p.pictures : data.auto[p.key]) || []).map((p) => p.file).filter(Boolean))];
@@ -123,7 +123,7 @@ async function saveLibrary() {
     for (const page of q.pages || []) {
       const asked = stripNs(renamed[page.title] || page.title); const file = batch.find((f) => f === asked) || batch.find((f) => f.replace(/_/g, " ") === asked) || asked;
       const info = page.imageinfo && page.imageinfo[0];
-      if (page.missing || !info) { problems.push(`"${file}" does not exist on Wikimedia Commons (delete or fix that line in places.js)`); continue; }
+      if (page.missing || !info) { problems.push(`"${file}" does not exist on Wikimedia Commons (remove it on the admin page, Places, or fix it in places.json)`); continue; }
       const meta = info.extmetadata || {}; const url = info.thumburl || info.url;
       const ext = (url.split("?")[0].match(/\.(jpe?g|png|webp)$/i) || [, "jpg"])[1].toLowerCase();
       const local = `/img/places/${safeName(file.replace(/\.[a-z0-9]+$/i, "")).slice(0, 70)}.${ext}`;

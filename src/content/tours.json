@@ -1,0 +1,111 @@
+[
+  {
+    "id": "italy-2026",
+    "title": "Italy",
+    "start": "2026-05-10",
+    "end": "2026-05-11",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "danube-cruise-2026",
+    "title": "Danube Riverboat Cruise",
+    "start": "2026-08-05",
+    "end": "2026-08-12",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "krakow-auschwitz",
+    "title": "Krakow & Auschwitz",
+    "start": "2026-10-13",
+    "end": "2026-10-15",
+    "status": "private",
+    "details": []
+  },
+  {
+    "id": "paris-beyond-oct-2026",
+    "title": "Paris & Beyond",
+    "start": "2026-10-19",
+    "end": "2026-10-22",
+    "status": "soldout",
+    "details": []
+  },
+  {
+    "id": "central-europe",
+    "title": "Central Europe",
+    "note": "With Hatzola USA",
+    "start": "2026-11-08",
+    "end": "2026-11-12",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "paris-beyond",
+    "title": "Paris & Beyond",
+    "start": "2027-03-29",
+    "end": "2027-04-01",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "provence",
+    "title": "Provence (Southern France)",
+    "start": "2027-05-17",
+    "end": "2027-05-20",
+    "status": "open",
+    "summary": "Sentier des Ocres, Avignon, Carpentras, Vauvert, Montpellier, Arles and Marseille, ending with a private boat tour of the Calanques.",
+    "leaders": "Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz",
+    "price": "$2,085 per person (flights not included; single supplement $475)",
+    "details": [
+      "Monday 17th – Thursday 20th May 2027.",
+      "Including Sentier des Ocres, medieval Avignon, ancient Carpentras and the village of Vauvert, as well as Montpellier, Arles and the magnificent shul in Marseille. To end, a private boat tour of the Calanques."
+    ],
+    "gallery": [
+      "/img/old/upcoming-tour-7k9uglcj8h.webp",
+      "/img/old/upcoming-tour-krlmcigc6f.webp",
+      "/img/old/upcoming-tour-lo6twqbhwj.webp",
+      "/img/old/upcoming-tour-bxuzevu3gu.webp"
+    ]
+  },
+  {
+    "id": "holland",
+    "title": "Holland",
+    "start": "2027-07-12",
+    "end": "2027-07-15",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "Fake-Tour-Vrm",
+    "title": "Avrumi's imagination",
+    "start": "2027-01-01",
+    "end": "2027-01-02",
+    "status": "open",
+    "summary": "Begining in the Hanging Gardens of Babylon, Followed by Herds of Wildebeast Sweeping Down the Savannah and Ending in Torquay",
+    "leaders": "Basil Fawlty",
+    "price": "$9555 per person (flights not included; single supplement $475)",
+    "details": [
+      "Monday 1st – Tuesday 2nd Jan 2027.",
+      "Begining in the Hanging Gardens of Babylon, Followed by Herds of Wildebeast Sweeping Down the Savannah and Ending in Torquay. Waldorf Salad and Duck Surprise will be Served.",
+      "Third Paragraph.",
+      "Fourth Paragraph."
+    ]
+  },
+  {
+    "id": "ferrara",
+    "title": "ferrara",
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "status": "open",
+    "details": []
+  },
+  {
+    "id": "worms",
+    "title": "Worms",
+    "start": "2027-01-04",
+    "end": "2027-01-03",
+    "status": "open",
+    "details": []
+  }
+]
