@@ -41,7 +41,7 @@ export function Lectures() {
 /* ===== Writings ===== */
 export const Writings = () => (
   <Page title="Writings" img={site.pageImages.writings} hint="site.js → pageImages.writings">
-    <section className="band green"><div className="wrap two"><DocList title="Articles" items={articles} /><DocList title="Musings" items={musings} /></div></section>
+    <section className="band green"><div className="wrap two writings"><DocList title="Articles" items={articles} /><DocList title="Musings" items={musings} /></div></section>
   </Page>
 );
 
