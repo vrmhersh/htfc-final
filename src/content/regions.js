@@ -2,6 +2,7 @@
 // Each region is a picture on the Tours page (with its name as the caption). Clicking it opens a page with a gallery of 20 pictures.
 // img     = the picture shown on the Tours page and behind the title of the region's page. Upload to public/img and write e.g. "/img/western.jpg".
 // gallery = 20 pictures, each with a caption. Replace each img: "" with "/img/your-file.jpg" and change the caption.
+// focus   = optional: makes the banner taller and says which part of the picture to keep in view, e.g. "center 40%" (0% = top, 100% = bottom).
 // To show more or fewer pictures, copy or delete lines.
 export const regions = [
   { slug: "western-europe", title: "Western Europe", img: "", gallery: [
@@ -26,7 +27,7 @@ export const regions = [
     { img: "", caption: "Caption 19" },
     { img: "", caption: "Caption 20" },
   ] },
-  { slug: "eastern-europe", title: "Eastern Europe", img: "", gallery: [
+  { slug: "eastern-europe", title: "Eastern Europe", img: "/img/old/tour-image-eb32udxieuxz.webp", focus: "center 40%", gallery: [
     { img: "/img/old/tour-image-riihmugyex9n.webp", caption: "" },
     { img: "/img/old/tour-image-aw5zeaw8gwg5.webp", caption: "" },
     { img: "/img/old/tour-image-cperjhfzlou8.webp", caption: "" },

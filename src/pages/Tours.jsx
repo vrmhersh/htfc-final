@@ -57,7 +57,7 @@ export function Tours() {
 export function Region() {
   const { slug } = useParams(); const r = regions.find((x) => x.slug === slug);
   if (!r) return <NotFound />;
-  return (<Page title={r.title} tab={`${r.title} photos`} img={r.img} hint="src/content/regions.js → img">
+  return (<Page title={r.title} tab={`${r.title} photos`} img={r.img} tall={!!r.focus} focus={r.focus} hint="src/content/regions.js → img">
     <section className="band navy"><div className="wrap">
       <Gallery items={r.gallery} hint="src/content/regions.js → gallery" />
     </div></section>

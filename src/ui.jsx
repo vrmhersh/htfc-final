@@ -70,7 +70,7 @@ function useLoaded(urls) {
   return ok;
 }
 // imgs = several pictures: they fade into one another behind the title (used by the tour pages).
-export function Banner({ title, img, imgs, tall, hint, children }) {
+export function Banner({ title, img, imgs, tall, focus, hint, children }) {
   const many = !img && imgs && imgs.length > 0;
   const slides = useLoaded(many ? imgs : []); const n = slides.length; const [i, setI] = useState(0);
   useEffect(() => {
@@ -79,7 +79,7 @@ export function Banner({ title, img, imgs, tall, hint, children }) {
   }, [n]);
   const has = img || n > 0;
   return (
-    <section className={`pagehead${has ? "" : " noimg"}${tall ? " tall" : ""}`} style={img ? { backgroundImage: `url("${img}")` } : undefined}>
+    <section className={`pagehead${has ? "" : " noimg"}${tall ? " tall" : ""}`} style={img ? { backgroundImage: `url("${img}")`, backgroundPosition: focus } : undefined}>
       {slides.map((u, k) => <div key={u} className={`slide kb${k === i % n ? " on" : ""}`} style={{ backgroundImage: `url("${u}")` }} />)}
       <div className="shade" />
       <div className="pagehead-in"><h1 className="serif">{title}</h1>{children}</div>
@@ -87,9 +87,9 @@ export function Banner({ title, img, imgs, tall, hint, children }) {
     </section>
   );
 }
-export function Page({ title, tab, img, imgs, tall, hint, children }) {
+export function Page({ title, tab, img, imgs, tall, focus, hint, children }) {
   useTitle(tab || title);
-  return <><Banner title={title} img={img} imgs={imgs} tall={tall} hint={hint} />{children}</>;
+  return <><Banner title={title} img={img} imgs={imgs} tall={tall} focus={focus} hint={hint} />{children}</>;
 }
 
 /* ---------- slideshow (About page) ---------- */
