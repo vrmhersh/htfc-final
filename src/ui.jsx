@@ -229,3 +229,8 @@ export const Platforms = () => (
 export const Quote = () => (
   <section className="band navy center"><Reveal className="wrap"><p className="bigq serif">“{site.tagline}”</p><Btn to="/contact">Get in touch <ArrowRight size={18} /></Btn></Reveal></section>
 );
+
+// The sponsorship button that fills with gold, glows and sparkles on hover (styles: .sponsorbtn).
+export function SponsorBtn({ children }) {
+  return (<Btn to="/sponsor" className="ghost sponsorbtn">{children}{[1, 2, 3, 4].map((n) => <span key={n} className={`spk s${n}`} aria-hidden="true">✦</span>)}</Btn>);
+}

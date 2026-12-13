@@ -6,7 +6,7 @@ import { site } from "../content/site.js";
 import { podcastIntro, podcastSub, featured, guests, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
 import { sponsor } from "../content/sponsor.js";
-import { Btn, Page, Pic, Platforms, Reveal } from "../ui.jsx";
+import { Btn, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
 
 const player = (id) => `https://www.podbean.com/player-v2/?i=${id}-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=auto&btn-skin=7&size=150`;
 
@@ -77,7 +77,7 @@ export function Podcast() {
 
     <section className="band navy center"><Reveal className="wrap narrow">
       <h2 className="serif">Sponsor the podcast</h2><p>Reach thousands of curious listeners every week.</p>
-      <div className="btns mid"><Btn to="/sponsor">Sponsorship information <ArrowRight size={18} /></Btn></div>
+      <div className="btns mid"><SponsorBtn>Sponsorship information <ArrowRight size={18} /></SponsorBtn></div>
     </Reveal></section>
 
     {site.podcastPhoto && <section className="band green"><Reveal className="wrap narrow2">
