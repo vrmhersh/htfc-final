@@ -59,9 +59,9 @@ export default function Home() {
       </Reveal>
     </section>
 
-    <section className="band green"><div className="wrap cards3">
-      {[["Explore", "/tours", "Upcoming and past heritage tours", site.images.upcoming], ["Listen", "/podcast", "The History for the Curious podcast", site.images.pastStrip[1]], ["Read", "/writings", "Articles and musings", site.images.writings]].map(([t, to, d, im], k) =>
-        <Reveal key={t} delay={k * 100}><Link to={to} className="tile"><img src={im} alt="" loading="lazy" /><h3 className="serif">{t}</h3><p>{d}</p></Link></Reveal>)}
+    <section className="band green"><div className="wrap cards3 home3">
+      {[["Explore", "/tours", "Upcoming and past heritage tours", site.homeCards.explore], ["Listen", "/podcast", "The History for the Curious podcast", site.homeCards.listen], ["Read", "/writings", "Articles and musings", site.homeCards.read]].map(([t, to, d, im], k) =>
+        <Reveal key={t} delay={k * 100}><Link to={to} className="tile"><img src={im.img} style={{ objectPosition: im.focus }} alt="" loading="lazy" /><h3 className="serif">{t}</h3><p>{d}</p></Link></Reveal>)}
     </div></section>
 
     <section className="band navy"><div className="wrap split">

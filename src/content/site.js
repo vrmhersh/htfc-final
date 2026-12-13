@@ -66,6 +66,12 @@ export const site = {
     "His talks are designed to educate, inspire curiosity and foster a nuanced understanding of Yiddishkeit and Jewish heritage.",
   ],
   // HOME PAGE: the picture under "Articles and Musings" (it links to the Writings page). Swap for your own, e.g. "/img/writings.jpg".
+  // HOME PAGE: the three pictures above Explore, Listen and Read. focus = which part to keep when trimmed (0% = top, 100% = bottom).
+  homeCards: {
+    explore: { img: "/img/home-explore.webp", focus: "center 40%" },
+    listen: { img: "/img/home-listen.webp", focus: "center 49%" },
+    read: { img: "/img/home-read.webp", focus: "center" },
+  },
   homeWritingsImage: "/img/old/writing-header-image-uokss1toof.webp",
   // ABOUT PAGE SLIDESHOW: put each picture in public/img and set img to e.g. "/img/un.jpg". Add or remove lines freely.
   // (Captions for the first three are taken from the old website. Photo 4 needs a caption.)

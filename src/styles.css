@@ -52,7 +52,7 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 
 /* ---------- layout bits ---------- */
 .cards3{display:grid;gap:2rem;margin-top:1.5rem}.tile{display:block;text-align:center;transition:transform .4s}.tile:hover{transform:translateY(-6px)}
-.tile img{width:100%;aspect-ratio:4/3;object-fit:cover}.tile h3{margin:1rem 0 .2rem;font-size:2rem}.tile p{opacity:.8;font-size:.95rem}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover}.home3 .tile img{aspect-ratio:3/2;height:auto}.tile h3{margin:1rem 0 .2rem;font-size:2rem}.tile p{opacity:.8;font-size:.95rem}
 .split,.two{display:grid;gap:3rem;align-items:center}.round{width:100%;border-radius:4px}
 @media(min-width:900px){.cards3{grid-template-columns:repeat(3,1fr)}.cards2{grid-template-columns:1fr 1fr}.split,.two{grid-template-columns:1fr 1fr;gap:5rem}.two{align-items:start}}
 .cards2{align-items:start}.two.cards2{gap:3rem}
