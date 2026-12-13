@@ -17,8 +17,6 @@ export const site = {
   whatsapp: "https://chat.whatsapp.com/FEgoaCOQoyU2VX49SwA8Aw",
   linkedin: "https://www.linkedin.com/in/rabbi-aubrey-hersh-0135578/",
   whatsappPm: "https://wa.me/18483525744", whatsappPmDisplay: "+1 (848) 352 5744",
-  // Leave empty to open the visitor's email app. Paste a free Web3Forms key (web3forms.com) to receive form messages directly.
-  web3formsKey: "",
   // HOME VIDEO (optional): put a short .mp4 in the "public" folder (e.g. public/hero.mp4) and set heroVideo: "/hero.mp4". Leave "" to use the slideshow instead.
   heroVideo: "/hero.mp4", heroPoster: "/hero-poster.webp", heroTitle: "Step In To The Past",
   // BANNER IMAGE behind each page title. Paste an image link (e.g. "/img/about.jpg"). Empty = plain colour for now.

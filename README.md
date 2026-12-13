@@ -84,10 +84,8 @@ Upload each file into **`public/docs`**. The file name must match the name in `s
 - Optional: paste a Podbean "playlist" embed link into `site.js` > `podbeanEmbed` to show Podbean's own whole-podcast player instead.
 - Lecture recordings: upload `.mp3` files to `public/audio` and set `src` in `lectures.js`.
 
-## Contact form
-The form sends messages to `historyforthecurious@gmail.com` without opening anyone's email app.
-- **Quickest:** do nothing. The first time anyone sends a message, FormSubmit emails the inbox a one-time "Activate" link. Click it once, and from then on every message arrives by email. Send a test message yourself after the site is live.
-- **Alternative:** create a free key at web3forms.com using the inbox address, paste it into `site.js` > `web3formsKey`, and the form uses Web3Forms instead.
+## Contact page
+There is no message form: visitors use the email, phone and WhatsApp links. Change these in `site.js`. The photo beside them is `public/img/contact.jpg`.
 
 ## Before moving the domain
 Run the **Save pictures** helper (see "One-time setup" above) and read its report. When it says all pictures are saved, nothing depends on the old website any more. The articles in `public/docs` still need uploading by hand (see `public/docs/README.txt`).
