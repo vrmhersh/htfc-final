@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Image as ImageIcon } from "lucide-react";
 import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
-import { Btn, Pic, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } from "../ui.jsx";
+import { Btn, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } from "../ui.jsx";
 
 // HOW LONG the poster picture stays on screen before the video fades in over it (seconds):
 const POSTER_SECONDS = 3;
@@ -86,9 +86,8 @@ export default function Home() {
 
     <section className="band navy center"><Reveal className="wrap">
       <h2 className="serif">Articles and Musings</h2>
-      <Link to="/writings" className="imglink" aria-label="Read the articles and musings">
-        <Pic src={site.homeWritingsImage} alt="Articles and musings by Rabbi Aubrey Hersh" label="Articles and Musings picture" hint="site.js → homeWritingsImage" ratio="16/9" />
-      </Link>
+      <div className="wpair">{site.homeWritings.map((w) =>
+        <Link key={w.title} to="/writings" className="tile"><img src={w.img} style={{ objectPosition: w.focus }} alt={w.alt} loading="lazy" /><h3 className="serif">{w.title}</h3></Link>)}</div>
     </Reveal></section>
 
     <section className="band green center"><Reveal className="wrap">

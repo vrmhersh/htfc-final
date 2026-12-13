@@ -61,7 +61,7 @@ The Tours page shows the upcoming tours, then the past tours, then three picture
 | Banner behind each page title | `site.js` > `pageImages` (about, contact, podcast, lectures, testimonials, sponsor, tours, writings) |
 | The three region pictures on the Tours page (also the banner of each region page) | `regions.js` > `img` |
 | The 20 gallery pictures and captions on each region page | `regions.js` > `gallery` (replace `img: ""` and the caption on each line) |
-| Picture under "Articles and Musings" on the home page (links to Writings) | `site.js` > `homeWritingsImage` |
+| The "Articles" and "Musings" pictures on the home page (both link to Writings) | `site.js` > `homeWritings` |
 | Picture shared by all private tours | `site.js` > `privateImage` |
 | A single tour's own picture | that tour's `image` in `tours.js` |
 | Podcast episode names graphic | `site.js` > `podcastGraphic` |

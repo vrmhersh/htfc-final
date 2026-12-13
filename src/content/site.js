@@ -70,7 +70,11 @@ export const site = {
     listen: { img: "/img/home-listen.webp", focus: "center 49%" },
     read: { img: "/img/home-read.webp", focus: "center" },
   },
-  homeWritingsImage: "/img/old/writing-header-image-uokss1toof.webp",
+  // HOME PAGE: the two "Articles and Musings" pictures (both open the Writings page).
+  homeWritings: [
+    { title: "Articles", img: "/img/home-articles.webp", alt: "An old bound volume wrapped in Hebrew manuscript pages", focus: "center" },
+    { title: "Musings", img: "/img/home-musings.webp", alt: "Gloved hands holding an old Hebrew printed page", focus: "center 75%" },
+  ],
   // ABOUT PAGE SLIDESHOW: put each picture in public/img and set img to e.g. "/img/un.jpg". Add or remove lines freely.
   // (Captions for the first three are taken from the old website. Photo 4 needs a caption.)
   aboutPhotos: [
