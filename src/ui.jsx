@@ -124,7 +124,7 @@ export function Slideshow({ items, label, hint }) {
 /* ---------- picture gallery with captions (region pages) ---------- */
 export function Gallery({ items, hint }) {
   return (
-    <ul className="gallery">
+    <ul className="gallery wall">
       {items.map((p, k) => (
         <li key={k}><figure>
           {p.img
