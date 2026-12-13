@@ -24,7 +24,9 @@ export const site = {
   // Podbean (dashboard > Distribution > Podbean Player > Playlist). The old website's link did not work, so it is not used.
   podbeanEmbed: "",
   podbeanUrl: "https://rabbiaubreyhersh.podbean.com/",
-  podcastGraphic: "", // the graphic listing episode names, e.g. "/img/podcast-episodes.jpg"
+  podcastGraphic: "/img/podcast-episodes.webp", // the graphic listing episode names, e.g. "/img/podcast-episodes.jpg"
+  // PODCAST PAGE: the photo at the bottom, under the sponsorship section. Leave "" to hide it.
+  podcastPhoto: "/img/podcast-studio.webp",
   // LECTURES page: the two pictures above "Shiurim, Interviews & Links" and "Lecture List"
   lectureImages: ["", ""],
   logo24: "/img/old/24six-logo.avif",

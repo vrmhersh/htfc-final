@@ -65,6 +65,7 @@ The Tours page shows the upcoming tours, then the past tours, then three picture
 | Picture shared by all private tours | `site.js` > `privateImage` |
 | A single tour's own picture | that tour's `image` in `tours.js` |
 | Podcast episode names graphic | `site.js` > `podcastGraphic` |
+| Photo at the bottom of the Podcast page | `site.js` > `podcastPhoto` |
 | The four About page slideshow photos | `site.js` > `aboutPhotos` |
 | Two pictures on the Lectures page | `site.js` > `lectureImages` |
 

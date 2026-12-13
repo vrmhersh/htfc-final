@@ -74,7 +74,7 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 .show-cap{text-align:center;opacity:.9;font-size:.98rem;margin-top:.8rem;min-height:1.7em}
 
 /* ---------- podcast ---------- */
-.sub2{font-size:1.25rem;margin:-.4rem 0 1.5rem;opacity:.9}.pgraphic{max-width:920px;margin:0 auto}.pgraphic img{width:100%;height:auto}
+.sub2{font-size:1.25rem;margin:-.4rem 0 1.5rem;opacity:.9}.pgraphic{max-width:920px;margin:0 auto}.pgraphic img{width:100%;height:auto}.pphoto{display:block;width:100%;height:auto;border-radius:3px}
 .guests{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.2;max-width:960px;margin:2.8rem auto 0}
 .player{display:block;width:100%;border:0;border-radius:6px;background:#fff;margin-top:1.5rem}
 .nowplaying{margin:1.2rem 0 .6rem;opacity:.9;font-size:.98rem}

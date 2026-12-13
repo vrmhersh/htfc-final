@@ -67,6 +67,10 @@ export function Podcast() {
       <h2 className="serif">Sponsor the podcast</h2><p>Reach thousands of curious listeners every week.</p>
       <div className="btns mid"><Btn to="/sponsor">Sponsorship information <ArrowRight size={18} /></Btn></div>
     </Reveal></section>
+
+    {site.podcastPhoto && <section className="band green"><Reveal className="wrap narrow2">
+      <img className="pphoto" src={site.podcastPhoto} alt="Three men recording an episode around a table in the podcast studio, with a poster of hostage Ori Danino" width="1840" height="1427" loading="lazy" />
+    </Reveal></section>}
   </Page>);
 }
 
