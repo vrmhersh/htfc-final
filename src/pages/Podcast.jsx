@@ -1,5 +1,7 @@
-import { useState } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { ArrowRight, ExternalLink, Pause, Play } from "lucide-react";
+import { Player, toggle } from "../Player.jsx";
 import { site } from "../content/site.js";
 import { podcastIntro, podcastSub, featured, guests, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
@@ -16,6 +18,13 @@ const FIRST = 12; // how many episodes show before "Show more"
 export function Podcast() {
   const [id, setId] = useState(episodes[0] && episodes[0].link); const [find, setFind] = useState(""); const [more, setMore] = useState(FIRST);
   const cur = episodes.find((e) => e.link === id) || episodes[0];
+  const audio = useRef(null); const [playing, setPlaying] = useState(false);
+  // Pressing an episode plays it (pressing the one already chosen pauses or resumes).
+  const pick = (e) => {
+    if (e === cur) return toggle(audio.current);
+    flushSync(() => setId(e.link)); // swap the recording first, so phones still count this press as "play"
+    if (e.audio) toggle(audio.current);
+  };
   const words = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hits = words.length ? episodes.filter((e) => words.every((w) => `#${e.n || ""} ${e.title}`.toLowerCase().includes(w))) : episodes;
   const shown = hits.slice(0, more);
@@ -39,14 +48,17 @@ export function Podcast() {
         ? <iframe className="player" title="History for the Curious podcast player" src={site.podbeanEmbed} width="100%" height="315" loading="lazy" allow="autoplay" />
         : cur && <>
           {/* Episodes from the feed play in the site's own player; the older hand-listed ones use the Podbean player. */}
-          {cur.audio ? <audio key={cur.link} className="aplayer" controls preload="none" src={cur.audio} />
-            : cur.podbeanId && <iframe key={cur.podbeanId} className="player" title={`Podbean player: ${cur.title}`} src={player(cur.podbeanId)} width="100%" height="150" loading="lazy" scrolling="no" allow="autoplay" />}
-          <p className="nowplaying">Now showing: <b>{cur.n ? `#${cur.n} ` : ""}{cur.title}</b></p>
+          {cur.audio ? <Player episode={cur} date={when(cur.date)} audioRef={audio} playing={playing} setPlaying={setPlaying} />
+            : <>
+              {cur.podbeanId && <iframe key={cur.podbeanId} className="player" title={`Podbean player: ${cur.title}`} src={player(cur.podbeanId)} width="100%" height="150" loading="lazy" scrolling="no" allow="autoplay" />}
+              <p className="nowplaying">Now showing: <b>{cur.n ? `#${cur.n} ` : ""}{cur.title}</b></p>
+            </>}
           {episodes.length > FIRST && <input className="epfind" type="search" value={find} onChange={(e) => { setFind(e.target.value); setMore(FIRST); }}
             placeholder={`Search all ${episodes.length} episodes`} aria-label="Search episodes" />}
           <ul className="eplist" aria-label="Choose an episode">
             {shown.map((e) => <li key={e.link}>
-              <button className={e === cur ? "on" : ""} onClick={() => setId(e.link)} aria-current={e === cur}>
+              <button className={e === cur ? "on" : ""} onClick={() => pick(e)} aria-current={e === cur}>
+                <em className="ico" aria-hidden="true">{e === cur && playing ? <Pause size={12} fill="currentColor" /> : <Play size={12} fill="currentColor" />}</em>
                 {e.n ? <span>#{e.n}</span> : null}<b>{e.title}</b>{e.date && <i className="epmeta">{when(e.date)}</i>}</button>
               <a href={e.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${e.n ? `episode ${e.n}` : e.title} on Podbean`}><ExternalLink size={16} /></a>
             </li>)}
