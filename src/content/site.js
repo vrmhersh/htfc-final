@@ -6,6 +6,8 @@ export const site = {
   // PODCAST FEED: the episode list on the Podcast page updates itself from this address (see README > Podcast).
   podcastFeed: "https://feed.podbean.com/rabbiaubreyhersh/feed.xml", applePodcastId: "1575900426",
   logo: "/img/old/logo.png",
+  // "With thanks to" logo at the top right of every page. Set to null to hide it.
+  thanks: { name: "Leo Newman", url: "https://leonewman.co.uk/", logo: "/img/leo-newman-logo.webp" },
   tagline: "Turning Curiosity into Knowledge",
   email: "historyforthecurious@gmail.com",
   adminEmail: "giana.elav@gmail.com",

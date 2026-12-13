@@ -24,8 +24,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .logo img{height:64px;width:auto;transition:height .35s}.header.scrolled .logo img{height:46px}
 nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0;border-bottom:2px solid transparent;text-shadow:0 1px 6px rgba(0,0,0,.35)}nav a:hover,nav a.active{opacity:1;border-color:var(--gold)}
 .burger{background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
+.thanks{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin-left:auto;opacity:.82;transition:opacity .25s}.thanks:hover{opacity:1}
+.thanks span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;white-space:nowrap}.thanks img{width:96px;height:auto;transition:width .35s}.header.scrolled .thanks img{width:78px}
+@media(max-width:360px){.thanks img{width:84px}}
 nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
-@media(min-width:1020px){nav{display:flex}.burger{display:none}}
+@media(min-width:1020px){nav{display:flex;margin-left:auto}.thanks{margin-left:.6rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.18)}.burger{display:none}}
 
 /* ---------- hero and page banners ---------- */
 .hero,.pagehead{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--green) center/cover}
