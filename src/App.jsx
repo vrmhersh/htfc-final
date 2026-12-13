@@ -34,6 +34,19 @@ function Header() {
   );
 }
 
+function Supporter() {
+  const s = site.thanks; if (!s) return null;
+  return (
+    <aside className="supporter" aria-label={`Supported by ${s.name}`}>
+      <a className="wrap" href={s.url} target="_blank" rel="noopener">
+        <span className="sby"><span>Supported by</span><img src={s.logo} alt={s.name} width="360" height="134" loading="lazy" /></span>
+        <span className="stext"><b>{s.line1}</b><span>{s.line2}</span>
+          <img src={s.awards} alt="allAgents Best Lettings Branch awards: silver 2018, gold 2019 to 2024" width="1100" height="104" loading="lazy" /></span>
+      </a>
+    </aside>
+  );
+}
+
 function Footer() {
   return (
     <footer className="footer"><div className="wrap">
@@ -70,6 +83,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
+    <Supporter />
     <Footer />
   </>);
 }
