@@ -47,5 +47,7 @@ export const tours = [
     ] },
    { id: "ferrara", title: "ferrara", start: "2026-12-15", end: "2026-12-16", status: "open",
     details: []},
+  { id: "worms", title: "Worms", start: "2027-01-04", end: "2027-01-03", status: "open",
+    details: []},
 ];
 
