@@ -26,7 +26,7 @@ export default function Contact() {
           <li><WhatsAppLogo size={22} /><span>Message us on WhatsApp: <a href={site.whatsappPm} target="_blank" rel="noopener noreferrer">{site.whatsappPmDisplay}</a></span></li>
           <li><Linkedin size={20} /><span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">Rabbi Aubrey Hersh on LinkedIn</a></span></li>
         </ul>
-        <div className="btns"><Btn to="/sponsor" className="ghost">Sponsor the podcast <ArrowRight size={18} /></Btn></div>
+        <div className="btns"><Btn to="/sponsor" className="ghost sponsorbtn">Sponsor the podcast <ArrowRight size={18} />{[1, 2, 3, 4].map((n) => <span key={n} className={`spk s${n}`} aria-hidden="true">✦</span>)}</Btn></div>
       </div>
     </div></section>
   </Page>);
