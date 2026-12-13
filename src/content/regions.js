@@ -29,7 +29,7 @@ export const regions = [
   ] },
   { slug: "eastern-europe", title: "Eastern Europe", img: "/img/old/tour-image-eb32udxieuxz.webp", focus: "center 40%", gallery: [
     { img: "/img/old/tour-image-riihmugyex9n.webp", caption: "Mass Grave of Rav Elchonon Wasserman hy'd - Kovno" },
-    { img: "/img/old/tour-image-aw5zeaw8gwg5.webp", caption: "" },
+    { img: "/img/old/tour-image-aw5zeaw8gwg5.webp", caption: "Rav SF Zimmerman - Lithuania" },
     { img: "/img/old/tour-image-cperjhfzlou8.webp", caption: "Cemetery of the Taz, Chacham Zvi & Shoel Umeishiv - Lvov" },
     { img: "/img/old/tour-image-4v22stsmtfby.webp", caption: "Joey Newcomb, Lizhensk - Poland" },
     { img: "/img/old/tour-image-mdieov1y9jhl.webp", caption: "Entrance to Janowska Concentration Camp - Ukraine" },
@@ -41,7 +41,7 @@ export const regions = [
     { img: "/img/old/tour-image-8mrpmu6lmuey.webp", caption: "Ponar Forest - Lithuania" },
     { img: "/img/old/tour-image-ogxw2lfpg1uy.webp", caption: "Jewish Refusnik Carmella Raiz - Vilna" },
     { img: "/img/old/tour-image-ynikjem7lxtc.webp", caption: "Cattle Car - Poland" },
-    { img: "/img/old/tour-image-oc9qklmasjan.webp", caption: "" },
+    { img: "/img/old/tour-image-oc9qklmasjan.webp", caption: "Dayan Ehrentreu zt'l - Lithuania" },
     { img: "/img/old/tour-image-kvjukbpr4gqf.webp", caption: "Yiddish Typewriter with double Vav key - Moscow" },
     { img: "/img/old/tour-image-nr8ouqd4limp.webp", caption: "Desecrated Tombstones - Lithuania" },
     { img: "/img/old/tour-image-dmh7sowbgkcp.webp", caption: "Jewish WWII veterans - Odessa" },
