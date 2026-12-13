@@ -1,15 +1,15 @@
-// ===== EDIT ME: WRITINGS =====  Put the file in the "public/docs" folder, then add a line: ["Title", "/docs/File-Name.docx"],
+// ===== EDIT ME: WRITINGS =====  Put the file in the "public/docs" folder, then add a line: ["Title", "/docs/File-Name.pdf"],
 export const articles = [
   ["AMI Magazine Rav Dovid Oppenheim", "/docs/AMI-Magazine-Rav-Dovid-Oppenheim.pdf"],
-  ["Crown Jews Mishpacha", "/docs/Crown-Jews-Mishpacha.docx"],
-  ["Hamodia article", "/docs/Hamodia-article.docx"],
-  ["Luggage vs Baggage", "/docs/Luggage-vs-Baggage.doc"],
-  ["The Chosen People", "/docs/The-Chosen-People.docx"],
-  ["When being Wrong is being Right", "/docs/When-being-Wrong-is-being-Right.docx"],
+  ["Crown Jews Mishpacha", "/docs/Crown-Jews-Mishpacha.pdf"],
+  ["Hamodia article", "/docs/Hamodia-article.pdf"],
+  ["Luggage vs Baggage", "/docs/Luggage-vs-Baggage.pdf"],
+  ["The Chosen People", "/docs/The-Chosen-People.pdf"],
+  ["When being Wrong is being Right", "/docs/When-being-Wrong-is-being-Right.pdf"],
 ];
 export const musings = [
-  ["A Gravestone Worth Noting", "/docs/A-Gravestone-Worth-Noting.docx"],
-  ["Kol The Concept of Sound", "/docs/Kol-The-Concept-of-Sound.docx"],
-  ["Overlooking A Grievance", "/docs/OVERLOOKING-A-GRIEVANCE.docx"],
-  ["Prayer", "/docs/PRAYER.docx"],
+  ["A Gravestone Worth Noting", "/docs/A-Gravestone-Worth-Noting.pdf"],
+  ["Kol The Concept of Sound", "/docs/Kol-The-Concept-of-Sound.pdf"],
+  ["Overlooking A Grievance", "/docs/OVERLOOKING-A-GRIEVANCE.pdf"],
+  ["Prayer", "/docs/PRAYER.pdf"],
 ];
