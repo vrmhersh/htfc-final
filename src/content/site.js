@@ -18,7 +18,7 @@ export const site = {
   // HOME VIDEO (optional): put a short .mp4 in the "public" folder (e.g. public/hero.mp4) and set heroVideo: "/hero.mp4". Leave "" to use the slideshow instead.
   heroVideo: "/hero.mp4", heroPoster: "/hero-poster.webp", heroTitle: "Step In To The Past",
   // BANNER IMAGE behind each page title. Paste an image link (e.g. "/img/about.jpg"). Empty = plain colour for now.
-  pageImages: { tours: "/img/old/tours-header-image-pjzufb6nlk.webp", podcast: "", lectures: "", writings: "/img/old/writing-header-image-uokss1toof.webp", testimonials: "", about: "", contact: "", sponsor: "" },
+  pageImages: { tours: "/img/header-tours.jpg", podcast: "/img/header-podcast.jpg", lectures: "/img/header-lectures.jpg", writings: "/img/header-writings.jpg", testimonials: "/img/header-testimonials.jpg", about: "/img/header-about.jpg", contact: "/img/header-contact.jpg", sponsor: "" },
   // PODCAST PLAYER. By default the Podcast page plays the episodes listed in src/content/podcast.js.
   // Optional: to show a whole-podcast player that updates by itself instead, paste the src="..." link from
   // Podbean (dashboard > Distribution > Podbean Player > Playlist). The old website's link did not work, so it is not used.
