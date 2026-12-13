@@ -186,7 +186,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 /* phones: number and date on one line, the title underneath, so titles are not squeezed into a narrow column */
 @media(max-width:640px){.eplist button{display:grid;grid-template-columns:30px auto 1fr;column-gap:.6rem;min-width:0;padding:.65rem .75rem}.eplist .ico{grid-column:1;grid-row:1/3;margin:0}.eplist button span{grid-column:2;grid-row:1;margin:0;font-size:.85rem}.eplist button .epmeta{grid-column:3;grid-row:1;margin:0;font-size:.8rem}.eplist button b{grid-column:2/4;grid-row:2}}
 
-/* ---------- "Supported by" banner above the footer ---------- */
+/* ---------- "With thanks to" banner above the footer ---------- */
 .supporter{background:#381731;color:#fff;text-align:center;font-family:"Gill Sans","Gill Sans MT",Lato,"Trebuchet MS",sans-serif}
 .supporter a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem 3rem;padding-top:1rem;padding-bottom:1rem}
 .supporter span{display:block;line-height:1.35}.sby{font-size:.95rem}.sby img{display:block;width:130px;height:auto;margin:.15rem auto 0}
