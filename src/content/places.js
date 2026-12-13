@@ -70,7 +70,7 @@ export const places = [
     { file: "Campo di Ghetto Nuovo, Venice (37516299820).jpg", caption: "The Ghetto of Venice", by: "Dimitris Kamaras" },
   ] },
   { key: "ferrara", name: "Ferrara", match: ["ferrara"], search: "Ferrara" },
-  { key: "worms", name: "Worms", match: ["worms"], search: "worms" },
+  { key: "worms", name: "Worms", match: ["worms"], search: "worms, germany" },
   // ---------- Central Europe ----------
   { key: "prague", name: "Prague", match: ["prague", "praha"], pictures: [
     { file: "Karlův most z Kampy.JPG", caption: "Charles Bridge from Malá Strana", by: "David Sedlecký" },
