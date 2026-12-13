@@ -68,6 +68,7 @@ export default function Contact() {
           <li><Linkedin size={20} /><span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">Rabbi Aubrey Hersh on LinkedIn</a></span></li>
         </ul>
         <div className="btns"><Btn to="/sponsor" className="ghost">Sponsor the podcast <ArrowRight size={18} /></Btn></div>
+        <img className="round" src="/img/contact.jpg" alt="Rabbi Aubrey Hersh in a History for the Curious cap" loading="lazy" style={{ marginTop: "2rem" }} />
       </div>
     </div></section>
   </Page>);
