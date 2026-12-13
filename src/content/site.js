@@ -9,7 +9,7 @@ export const site = {
   // "With thanks to" logo at the top right of every page. Set to null to hide it.
   thanks: { name: "Leo Newman", url: "https://leonewman.co.uk/", logo: "/img/leo-newman-logo.webp",
     // The banner above the footer
-    line1: "Sales, Lettings, Property Management And Advisory", line2: "Best Lettings Branch 6 Years In A Row" },
+    line1: "Sales, Lettings, Property Management And Advisory", line2: "Best Lettings Branch 6 Years In A Row", awards: "/img/leo-newman-awards.webp" },
   tagline: "Turning Curiosity into Knowledge",
   email: "historyforthecurious@gmail.com",
   adminEmail: "giana.elav@gmail.com",
