@@ -88,7 +88,7 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 
 /* ---------- lectures ---------- */
 .audios{display:grid;gap:1.6rem;margin-top:1.5rem}.audios figure{margin:0;text-align:center}.audios audio{width:100%;max-width:640px}.audios figcaption{margin-top:.3rem}.soon{display:inline-block;border:1px dashed rgba(255,255,255,.45);padding:.5rem 1.2rem;font-size:.92rem;opacity:.85;margin:0!important}
-.lgroup{margin-bottom:2.2rem}.caps{text-transform:uppercase;letter-spacing:.05em;font-size:1.6rem}.lecs{padding-left:2.6rem;display:grid;gap:.5rem}.lecs li::marker{color:var(--gold)}.lecs li{padding-left:.4rem}
+.lvideo{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;margin-top:2.5rem;background:#000}.lgroup{margin-bottom:2.2rem}.caps{text-transform:uppercase;letter-spacing:.05em;font-size:1.6rem}.lecs{padding-left:2.6rem;display:grid;gap:.5rem}.lecs li::marker{color:var(--gold)}.lecs li{padding-left:.4rem}
 
 /* ---------- forms and contact ---------- */
 figure{margin:0}

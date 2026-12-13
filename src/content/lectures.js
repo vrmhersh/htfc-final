@@ -9,6 +9,8 @@ export const recordings = [
   { title: "Yesh Koneh Olamoi – Acquiring the World to Come", src: "/audio/yesh-koneh-olamoi.mp3" },
   { title: "Sir Martin Gilbert Introduction", src: "/audio/martin-gilbert-introduction.mp3" },
 ];
+// VIDEO shown under the lecture list: the code after "v=" in the YouTube address. Leave "" to hide it.
+export const lectureVideo = "dOgDZ88xyE4";
 // LINKS to lectures elsewhere (shown as buttons)
 export const links = [
   { title: "TorahAnytime", url: "https://torahanytime.com/speakers/129" }, // Rabbi Hersh's TorahAnytime page

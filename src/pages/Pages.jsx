@@ -2,20 +2,25 @@ import { ArrowRight } from "lucide-react";
 import { site } from "../content/site.js";
 import { testimonials } from "../content/testimonials.js";
 import { articles, musings } from "../content/writings.js";
-import { recordings, links, lectureList } from "../content/lectures.js";
-import { Btn, DocList, Page, Pic, Quote, Slideshow } from "../ui.jsx";
+import { recordings, links, lectureList, lectureVideo } from "../content/lectures.js";
+import library from "../content/pictures.json";
+import { commonsPage } from "../match.js";
+import { Btn, DocList, Page, Pic, Quote, Slideshow, Credits } from "../ui.jsx";
 
 /* ===== Lectures ===== */
 export function Lectures() {
   let n = 0; // numbering carries on across the groups
+  // Photographer credits for any of the two pictures that come from the picture library (your own photos need none).
+  const credits = Object.entries(library.files).filter(([, f]) => site.lectureImages.includes(f.src))
+    .map(([file, f]) => ({ ...f, key: file, page: commonsPage(file) }));
   return (<Page title="Lectures" img={site.pageImages.lectures} hint="site.js → pageImages.lectures">
     <section className="band navy"><div className="wrap two cards2">
-      {[["Shiurim, Interviews & Links", "#shiurim", 0], ["Lecture List", "#list", 1]].map(([t, h, k]) =>
+      {[["Shiurim & Interviews", "#shiurim", 0], ["Lecture List", "#list", 1]].map(([t, h, k]) =>
         <a key={t} href={h} className="tile"><Pic src={site.lectureImages[k]} alt="" label={t} hint="site.js → lectureImages" ratio="16/10" /><h3 className="serif">{t}</h3></a>)}
-    </div></section>
+    </div><div className="wrap"><Credits pics={credits} /></div></section>
 
     <section id="shiurim" className="band green"><div className="wrap narrow">
-      <h2 className="serif">Shiurim, Interviews & Links</h2>
+      <h2 className="serif">Shiurim & Interviews</h2>
       <div className="audios">{recordings.map((r) => <figure key={r.title}>
         {r.src ? <audio controls preload="none" src={r.src} /> : <p className="soon">Audio coming soon</p>}
         <figcaption>{r.title}</figcaption></figure>)}</div>
@@ -27,6 +32,8 @@ export function Lectures() {
       {lectureList.map((g) => <div key={g.heading} className="lgroup"><h3 className="serif caps">{g.heading}</h3>
         <ol className="lecs">{g.items.map((it) => <li key={it} value={++n}>{it}</li>)}</ol></div>)}
       <div className="btns"><Btn to="/contact?topic=Speaking%20engagement">Speaking engagements <ArrowRight size={18} /></Btn></div>
+      {lectureVideo && <iframe className="lvideo" src={`https://www.youtube-nocookie.com/embed/${lectureVideo}`} title="Video: Rabbi Aubrey Hersh" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
     </div></section>
   </Page>);
 }

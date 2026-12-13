@@ -28,7 +28,7 @@ export const site = {
   // PODCAST PAGE: the photo at the bottom, under the sponsorship section. Leave "" to hide it.
   podcastPhoto: "/img/podcast-studio.webp",
   // LECTURES page: the two pictures above "Shiurim, Interviews & Links" and "Lecture List"
-  lectureImages: ["", ""],
+  lectureImages: ["/img/places/inside-old-synagogue-krakow.jpg", "/img/places/arch-titus-relief-jerusalem-treasure-forum-romanum-rome-italy.jpg"],
   logo24: "/img/old/24six-logo.avif",
   // While you are still collecting pictures, empty picture spots show a labelled placeholder. Set to false before you go live to hide the labels.
   showPlaceholders: true,
