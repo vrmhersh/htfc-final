@@ -128,9 +128,9 @@ export function Gallery({ items, hint }) {
       {items.map((p, k) => (
         <li key={k}><figure>
           {p.img
-            ? <a href={p.img} target="_blank" rel="noopener noreferrer" aria-label={`Open picture: ${p.caption}`}><img src={p.img} alt={p.caption || ""} loading="lazy" /></a>
+            ? <a href={p.img} target="_blank" rel="noopener noreferrer" aria-label={`Open picture: ${p.caption || k + 1}`}><img src={p.img} alt={p.caption || ""} loading="lazy" /></a>
             : <Ph label={`Photo ${k + 1}`} hint={k === 0 ? hint : undefined} ratio="4/3" />}
-          <figcaption>{p.caption}</figcaption>
+          {p.caption && <figcaption>{p.caption}</figcaption>}
         </figure></li>
       ))}
     </ul>
