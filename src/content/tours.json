@@ -107,5 +107,15 @@
     "end": "2027-01-07",
     "status": "open",
     "details": []
+  },
+  {
+    "id": "philadelphia-2026",
+    "title": "Philadelphia ",
+    "start": "2026-12-17",
+    "end": "2026-12-20",
+    "status": "open",
+    "details": [],
+    "note": "(Community Shabbaton)",
+    "places": []
   }
 ]
