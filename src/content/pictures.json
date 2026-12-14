@@ -276,6 +276,18 @@
    "by": "Michielverbeek",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Jüdischer Friedhof Worms-4188.jpg": {
+   "src": "/img/places/judischer-friedhof-worms-4188.jpg",
+   "by": "Dietrich Krieger",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "MG4 EV, Worms (P1180575).jpg": {
+   "src": "/img/places/mg4-ev-worms-p1180575.jpg",
+   "by": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
   }
  },
  "auto": {
@@ -295,15 +307,15 @@
   ],
   "worms": [
    {
-    "file": "Airfield, Worms (P1180550).jpg",
-    "caption": "Worms"
-   },
-   {
-    "file": "Piper PA-28, Worms (P1180549).jpg",
-    "caption": "Worms"
-   },
-   {
     "file": "Worms, Lutherpförtchen Dm IMG 1141 2024-05-22 12.25.jpg",
+    "caption": "Worms"
+   },
+   {
+    "file": "MG4 EV, Worms (P1180575).jpg",
+    "caption": "Worms"
+   },
+   {
+    "file": "Jüdischer Friedhof Worms-4188.jpg",
     "caption": "Worms"
    }
   ]
