@@ -126,5 +126,15 @@
     "status": "open",
     "details": [],
     "places": []
+  },
+  {
+    "id": "baltimore-2027",
+    "title": "Baltimore",
+    "start": "2027-02-04",
+    "end": "2027-02-07",
+    "status": "open",
+    "details": [],
+    "note": "(Community Shabbaton)",
+    "places": []
   }
 ]
