@@ -258,6 +258,24 @@
    "by": "Matti Blume",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "Airfield, Worms (P1180550).jpg": {
+   "src": "/img/places/airfield-worms-p1180550.jpg",
+   "by": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "Piper PA-28, Worms (P1180549).jpg": {
+   "src": "/img/places/piper-pa-28-worms-p1180549.jpg",
+   "by": "Matti Blume",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "Worms, Lutherpförtchen Dm IMG 1141 2024-05-22 12.25.jpg": {
+   "src": "/img/places/worms-lutherpfortchen-dm-img-1141-2024-05-22-12.25.jpg",
+   "by": "Michielverbeek",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
   }
  },
  "auto": {
@@ -275,6 +293,19 @@
     "caption": "Ferrara"
    }
   ],
-  "worms": []
+  "worms": [
+   {
+    "file": "Airfield, Worms (P1180550).jpg",
+    "caption": "Worms"
+   },
+   {
+    "file": "Piper PA-28, Worms (P1180549).jpg",
+    "caption": "Worms"
+   },
+   {
+    "file": "Worms, Lutherpförtchen Dm IMG 1141 2024-05-22 12.25.jpg",
+    "caption": "Worms"
+   }
+  ]
  }
 }
