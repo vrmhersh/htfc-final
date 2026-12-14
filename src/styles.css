@@ -158,7 +158,11 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .tcard{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;align-content:start;height:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-bottom:3px solid var(--gold);transition:transform .4s,background .3s,box-shadow .4s}
 .tcard:hover{transform:translateY(-6px);background:rgba(255,255,255,.09);box-shadow:0 16px 34px rgba(0,0,0,.35)}
 .tcard .timg{grid-column:1/-1;display:block;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#34366a 0%,#1a3b2c 100%)}
-.tcard .timg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.tcard:hover .timg img{transform:scale(1.05)}
+.tcard .timg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+/* A tour with no pictures: the logo on a navy-to-green panel with fine gold lines and a gold frame */
+.brandpic{position:relative;display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,rgba(217,184,120,.28),transparent 58%),repeating-linear-gradient(135deg,rgba(217,184,120,.07) 0 1px,transparent 1px 16px),linear-gradient(135deg,#2c2e5a 0%,#1d2a3f 50%,#1a3b2c 100%)}
+.brandpic::after{content:"";position:absolute;inset:14px;border:1px solid rgba(217,184,120,.55);outline:1px solid rgba(217,184,120,.22);outline-offset:5px;pointer-events:none}
+.tcard .timg .brandpic img{width:38%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}.tcard:hover .timg img{transform:scale(1.05)}
 .tcard .d{grid-column:1/-1;padding:1.1rem 1.2rem 0;color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 .tcard .n{padding:0 0 1.2rem 1.2rem;font-size:1.9rem}.tcard .s{display:flex;align-items:center;gap:.4rem;padding:0 1.2rem 1.2rem 0;align-self:end}.tcard .pill{margin-left:0}
 

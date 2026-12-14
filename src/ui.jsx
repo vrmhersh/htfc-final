@@ -196,7 +196,8 @@ export function TourCard({ t, pic, img }) {
   const [bad, setBad] = useState(false); const src = img || (pic && pic.src(960));
   return (
     <Link className="tcard" to={`/tours/${t.id}`}>
-      <span className="timg">{src && !bad && <img src={src} alt="" loading="lazy" onError={() => setBad(true)} />}</span>
+      <span className="timg">{src && !bad ? <img src={src} alt="" loading="lazy" onError={() => setBad(true)} />
+        : <span className="brandpic" aria-hidden="true"><img src={site.logo} alt="" /></span>}</span>
       <span className="d">{dates(t)}</span>
       <span className="n serif">{t.title}</span>
       <span className="s"><Status t={t} /><ArrowRight size={18} aria-hidden="true" /></span>
