@@ -288,6 +288,12 @@
    "by": "Matti Blume",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+  },
+  "Panorama of the Tiber with the broken bridge.jpg": {
+   "src": "/img/places/panorama-of-the-tiber-with-the-broken-bridge.jpg",
+   "by": "Gaspar van Wittel",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
@@ -299,15 +305,15 @@
    {
     "file": "Monument Savonarola in the background of Este Castle. Ferrara, Italy.jpg",
     "caption": "Ferrara"
+   },
+   {
+    "file": "Panorama of the Tiber with the broken bridge.jpg",
+    "caption": "Ferrara"
    }
   ],
   "worms": [
    {
     "file": "Worms, Lutherpförtchen Dm IMG 1141 2024-05-22 12.25.jpg",
-    "caption": "Worms"
-   },
-   {
-    "file": "MG4 EV, Worms (P1180575).jpg",
     "caption": "Worms"
    },
    {
