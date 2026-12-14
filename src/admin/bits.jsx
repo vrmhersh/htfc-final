@@ -80,20 +80,21 @@ export function PhotoDrop({ onAdd, label = "Add photos", multiple = true, compac
 }
 
 // A row of a place's pictures with Skip / Remove buttons (works on the places list)
-export function PlacePictures({ place, pics, onSkip, onUnskip, onRemove, onMove, onCaption, small }) {
+export function PlacePictures({ place, pics, onSkip, onUnskip, onRemove, onMove, onCaption, small, cardTag }) {
+  const live = pics.filter((x) => !x.skipped);
   if (!pics.length) return <p className="anote">{place.pictures && place.pictures.length === 0 ? "No pictures." : "No pictures yet: they are found automatically a few minutes after you save."}</p>;
   return (<ul className={`apics${small ? " small" : ""}`}>
     {pics.map((p, k) => <li key={(p.file || p.img) + k} className={p.skipped ? "skipped" : ""}>
       <Thumb p={p} alt={p.caption || place.name} />
       {p.skipped && <span className="atag">Skipped</span>}
-      {k === 0 && !p.skipped && !small && <span className="atag gold">Main picture</span>}
+      {live[0] === p && (cardTag ? <span className="atag gold">Tour card</span> : !small && <span className="atag gold">Main picture</span>)}
       {onCaption && p.kind === "chosen" && !small
         ? <input className="acap" value={p.caption || ""} placeholder="Caption" onChange={(e) => onCaption(p.i, e.target.value)} aria-label="Caption" />
         : !small && <span className="acapt">{p.caption}</span>}
       <div className="tools">
-        {p.kind === "chosen" && onMove && !small && <>
-          <IconBtn label="Move left" onClick={() => onMove(p.i, -1)} disabled={k === 0}><ArrowLeft size={15} /></IconBtn>
-          <IconBtn label="Move right" onClick={() => onMove(p.i, 1)} disabled={k === pics.length - 1}><ArrowRight size={15} /></IconBtn></>}
+        {onMove && !p.skipped && live.length > 1 && <>
+          <IconBtn label="Move earlier" onClick={() => onMove(live.indexOf(p), -1)} disabled={live[0] === p}><ArrowLeft size={15} /></IconBtn>
+          <IconBtn label="Move later" onClick={() => onMove(live.indexOf(p), 1)} disabled={live[live.length - 1] === p}><ArrowRight size={15} /></IconBtn></>}
         {p.kind === "auto" && (p.skipped
           ? <button type="button" className="askip" onClick={() => onUnskip(p.file)}><Undo2 size={14} /> Keep</button>
           : <button type="button" className="askip" onClick={() => onSkip(p.file)}><X size={14} /> Skip</button>)}

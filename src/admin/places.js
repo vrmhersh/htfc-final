@@ -13,6 +13,13 @@ export const movePic = (data, key, i, d) => edit(data, key, (p) => {
   const list = [...p.pictures]; const j = i + d; if (j < 0 || j >= list.length) return p;
   [list[i], list[j]] = [list[j], list[i]]; return { ...p, pictures: list };
 });
+// Move a picture left or right among the ones shown (automatic pictures become the place's chosen pictures, in the new order)
+export const reorderPic = (data, key, j, d, pictures) => edit(data, key, (p) => {
+  const list = placePics(p, pictures).filter((x) => !x.skipped).map(({ file, img, caption, by }) => (img ? { img, caption } : { file, caption, ...(by ? { by } : {}) }));
+  const k = j + d; if (k < 0 || k >= list.length) return p;
+  [list[j], list[k]] = [list[k], list[j]];
+  const out = { ...p, pictures: list }; delete out.skip; return out;
+});
 export const captionPic = (data, key, i, caption) => edit(data, key, (p) => ({ ...p, pictures: p.pictures.map((x, k) => (k === i ? { ...x, caption } : x)) }));
 // Your own photo goes first; the automatic pictures you have not skipped are kept after it
 export const addOwnPic = (data, key, pic, pictures) => edit(data, key, (p) => {

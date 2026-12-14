@@ -5,7 +5,7 @@ import { placesFor } from "../match.js";
 import { CommaInput, Field, IconBtn, PhotoDrop, PlacePictures, useAdmin } from "./bits.jsx";
 import { norm } from "../match.js";
 import { placePics } from "./api.js";
-import { addOwnPic, captionPic, changePlace, deletePlace, movePic, newPlace, removePic, skipPic, unskipPic } from "./places.js";
+import { addOwnPic, captionPic, changePlace, deletePlace, newPlace, reorderPic, removePic, skipPic, unskipPic } from "./places.js";
 
 export function NewPlaceForm({ countries, onAdd, onCancel, existing = [] }) {
   const [f, setF] = useState({ name: "", country: "", words: "", search: "" });
@@ -85,7 +85,7 @@ function PlaceCard({ p, isNew, usedBy, countries, placesData, setPlacesData, pic
     </div>}
     <PlacePictures place={p} pics={pics}
       onSkip={(f) => setPlacesData((d) => skipPic(d, p.key, f))} onUnskip={(f) => setPlacesData((d) => unskipPic(d, p.key, f))}
-      onRemove={(i) => setPlacesData((d) => removePic(d, p.key, i))} onMove={(i, dir) => setPlacesData((d) => movePic(d, p.key, i, dir))}
+      onRemove={(i) => setPlacesData((d) => removePic(d, p.key, i))} onMove={(j, dir) => setPlacesData((d) => reorderPic(d, p.key, j, dir, pictures))}
       onCaption={(i, text) => setPlacesData((d) => captionPic(d, p.key, i, text))} />
     {skipped > 0 && <p className="anote">A replacement for {skipped === 1 ? "the skipped picture" : `the ${skipped} skipped pictures`} is found automatically after you save.</p>}
     <div className="aacts spread">

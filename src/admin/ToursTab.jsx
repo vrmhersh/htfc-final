@@ -5,7 +5,7 @@ import { site } from "../content/site.js";
 import { placesFor } from "../match.js";
 import { Field, IconBtn, Paragraphs, PhotoDrop, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
-import { newPlace, removePic, skipPic, unskipPic } from "./places.js";
+import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
 import { NewPlaceForm } from "./PlacesTab.jsx";
 
 const STATUS = [["open", "Open"], ["soldout", "Sold out"], ["waitlist", "Waiting list"], ["private", "Private"]];
@@ -173,7 +173,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       </section>
 
       <section className="asec"><h3>Places and their pictures</h3>
-        <p className="anote">The places' pictures make the slideshow behind the heading and the "Where we go" pictures. Skip a picture you don't like: pictures that were found automatically are replaced after you save. Changes to a place's pictures apply to every tour that visits it.</p>
+        <p className="anote">The places' pictures make the slideshow behind the heading and the "Where we go" pictures. Skip a picture you don't like: pictures that were found automatically are replaced after you save. Use the arrows to change the order: the first picture of the first place is the one on the Tours page card (unless you star one of your own photos below). Changes to a place's pictures apply to every tour that visits it.</p>
         <div className="aseg small" role="radiogroup" aria-label="How places are chosen">
           {[["auto", "Find them from the heading and description"], ["choose", "Choose them myself"], ["none", "No place pictures"]].map(([v, l]) =>
             <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? "on" : ""} onClick={() => setMode(v)}>{l}</button>)}
@@ -186,7 +186,8 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
               <IconBtn label="Later" onClick={() => moveChosen(k, 1)} disabled={k === shown.length - 1}><ArrowRight size={15} /></IconBtn>
               <IconBtn label={`Take ${p.name} off this tour`} className="danger" onClick={() => change({ places: chosen.filter((x) => x !== p.key) })}><X size={15} /></IconBtn></span>}
           </div>
-          <PlacePictures small place={p} pics={placePics(p, pictures)}
+          <PlacePictures small place={p} pics={placePics(p, pictures)} cardTag={k === 0 && !t.image}
+            onMove={(j, d) => setPlacesData((dd) => reorderPic(dd, p.key, j, d, pictures))}
             onSkip={(f) => setPlacesData((d) => skipPic(d, p.key, f))} onUnskip={(f) => setPlacesData((d) => unskipPic(d, p.key, f))}
             onRemove={(n) => setPlacesData((d) => removePic(d, p.key, n))} />
         </li>)}</ul>}
@@ -204,7 +205,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       </section>
 
       <section className="asec"><h3>Your own photos</h3>
-        <p className="anote">Shown on the tour page. Press the star to make one the big banner picture behind the heading instead of the place pictures.</p>
+        <p className="anote">Shown on the tour page. Press the star to make one the big banner picture behind the heading and the picture on the Tours page card, instead of the place pictures.</p>
         {t.image && !gallery.some((g) => g.img === t.image) && <div className="abanner"><Thumb p={{ img: t.image }} /><span>Banner picture</span>
           <button type="button" className="askip" onClick={() => change({ image: "" })}><X size={14} /> Stop using it</button></div>}
         {gallery.length > 0 && <ul className="apics">{gallery.map((g, k) => <li key={g.img + k}>
