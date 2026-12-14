@@ -176,7 +176,18 @@
       ]
     },
     { "key": "ferrara", "name": "Ferrara", "country": "Italy", "match": ["ferrara"], "search": "Ferrara" },
-    { "key": "worms", "name": "Worms", "country": "Germany", "match": ["worms"], "search": "worms, germany" },
+    {
+      "key": "worms",
+      "name": "Worms",
+      "country": "Germany",
+      "match": ["worms"],
+      "search": "worms, germany",
+      "skip": [
+        "Heiliger Sand, Worms - Jewish cemetery.JPG",
+        "Stork, Worms (P1180553).jpg",
+        "D-MESY, Worms (P1180573).jpg"
+      ]
+    },
     {
       "key": "prague",
       "name": "Prague",
