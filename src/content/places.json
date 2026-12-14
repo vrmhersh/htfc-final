@@ -175,7 +175,14 @@
         }
       ]
     },
-    { "key": "ferrara", "name": "Ferrara", "country": "Italy", "match": ["ferrara"], "search": "Ferrara" },
+    {
+      "key": "ferrara",
+      "name": "Ferrara",
+      "country": "Italy",
+      "match": ["ferrara"],
+      "search": "Ferrara",
+      "skip": ["Tavolo da Biliardo impolverato, ex caserma Pozzuolo del Friuli, Ferrara.jpg"]
+    },
     {
       "key": "worms",
       "name": "Worms",
