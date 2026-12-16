@@ -83,7 +83,8 @@
     "start": "2027-01-04",
     "end": "2027-01-07",
     "status": "open",
-    "details": []
+    "details": [],
+    "gallery": [{ "img": "/img/uploads/leo-newman-logo-c0daa5.webp" }]
   },
   {
     "id": "philadelphia-2026",
