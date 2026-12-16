@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, NavLink, Routes, Route, useLocation } from "react-router-dom";
 import { Menu, X, Linkedin } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { site } from "./content/site.js";
 import { WhatsAppLogo } from "./Logos.jsx";
 import Home from "./pages/Home.jsx";
@@ -88,5 +89,6 @@ export default function App() {
     </main>
     <Supporter />
     <Footer />
+    <Analytics />
   </>);
 }
