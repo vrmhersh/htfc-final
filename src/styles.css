@@ -228,3 +228,6 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .mline input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#f5e3b8;border:0;opacity:0;transition:opacity .2s}
 .mline input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#f5e3b8;border:0}
 .mini:hover .mline input::-webkit-slider-thumb,.mini.on .mline input::-webkit-slider-thumb{opacity:1}
+
+/* two bands of the same colour next to each other: a faint gold line between them */
+.band.navy+.band.navy,.band.green+.band.green{border-top:1px solid rgba(217,184,120,.28)}
