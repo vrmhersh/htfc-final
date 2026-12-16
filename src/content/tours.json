@@ -83,7 +83,8 @@
     "start": "2027-01-04",
     "end": "2027-01-07",
     "status": "open",
-    "details": []
+    "details": [],
+    "hidden": true
   },
   {
     "id": "philadelphia-2026",
