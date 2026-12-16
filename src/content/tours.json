@@ -62,10 +62,10 @@
       "Including Sentier des Ocres, medieval Avignon, ancient Carpentras and the village of Vauvert, as well as Montpellier, Arles and the magnificent shul in Marseille. To end, a private boat tour of the Calanques."
     ],
     "gallery": [
-      "/img/old/upcoming-tour-7k9uglcj8h.webp",
-      "/img/old/upcoming-tour-krlmcigc6f.webp",
-      "/img/old/upcoming-tour-lo6twqbhwj.webp",
-      "/img/old/upcoming-tour-bxuzevu3gu.webp"
+      { "img": "/img/old/upcoming-tour-7k9uglcj8h.webp" },
+      { "img": "/img/old/upcoming-tour-krlmcigc6f.webp" },
+      { "img": "/img/old/upcoming-tour-lo6twqbhwj.webp", "caption": "collosuem" },
+      { "img": "/img/old/upcoming-tour-bxuzevu3gu.webp" }
     ],
     "image": "/img/old/upcoming-tour-7k9uglcj8h.webp"
   },
