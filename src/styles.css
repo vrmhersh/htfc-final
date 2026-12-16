@@ -215,3 +215,16 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .writings .doclist a{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-left:4px solid var(--gold)}
 .writings .doclist a::after{content:"\2192";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-d);color:var(--gold-d);font-size:1rem;line-height:1;transition:background .25s,color .25s}
 .writings .doclist a:hover::after,.writings .doclist a:focus-visible::after{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* Lectures page: small audio players */
+.minis{display:grid;gap:.7rem;margin-top:1.5rem;max-width:640px;margin-left:auto;margin-right:auto}
+.mini{display:flex;align-items:center;gap:.9rem;padding:.65rem .9rem;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--gold);border-radius:8px;text-align:left;transition:background .3s}
+.mini.on{background:rgba(0,0,0,.26)}
+.mplay{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .3s}
+.mplay:hover{transform:scale(1.07);box-shadow:0 0 0 5px rgba(217,184,120,.2)}.mplay .nudge{margin-left:2px}
+.mbody{flex:1;min-width:0;display:grid;gap:.25rem}.mtitle{font-size:.98rem;line-height:1.3}
+.mline{display:flex;align-items:center;gap:.7rem}.mtime{font-size:.78rem;opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mline input{flex:1;min-width:0;height:4px;padding:0;border:0;-webkit-appearance:none;appearance:none;border-radius:2px;cursor:pointer;background:linear-gradient(var(--gold),var(--gold)) 0/var(--p) 100% no-repeat,rgba(255,255,255,.22)}
+.mline input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#f5e3b8;border:0;opacity:0;transition:opacity .2s}
+.mline input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#f5e3b8;border:0}
+.mini:hover .mline input::-webkit-slider-thumb,.mini.on .mline input::-webkit-slider-thumb{opacity:1}

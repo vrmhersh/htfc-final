@@ -6,6 +6,7 @@ import { recordings, links, lectureList, lectureVideo } from "../content/lecture
 import library from "../content/pictures.json";
 import { commonsPage } from "../match.js";
 import { Btn, DocList, Page, Pic, Quote, Slideshow, Credits } from "../ui.jsx";
+import { MiniPlayer } from "../Player.jsx";
 
 /* ===== Lectures ===== */
 export function Lectures() {
@@ -21,9 +22,8 @@ export function Lectures() {
 
     <section id="shiurim" className="band green"><div className="wrap narrow">
       <h2 className="serif">Shiurim & Interviews</h2>
-      <div className="audios">{recordings.map((r) => <figure key={r.title}>
-        {r.src ? <audio controls preload="none" src={r.src} /> : <p className="soon">Audio coming soon</p>}
-        <figcaption>{r.title}</figcaption></figure>)}</div>
+      <div className="minis">{recordings.map((r) => r.src ? <MiniPlayer key={r.title} title={r.title} src={r.src} />
+        : <div key={r.title} className="mini"><span className="mbody"><span className="mtitle">{r.title}</span><span className="mtime">Audio coming soon</span></span></div>)}</div>
       <div className="btns mid">{links.map((l) => <Btn key={l.url} href={l.url} className="ghost">{l.title} <ArrowRight size={18} /></Btn>)}</div>
     </div></section>
 

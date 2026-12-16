@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { site } from "./content/site.js";
 
@@ -59,6 +59,36 @@ export function Player({ episode, date, audioRef, playing, setPlaying }) {
           <span aria-hidden="true" />
         </div>
         {failed && <p className="perr" role="alert">This episode would not load. <a href={episode.link} target="_blank" rel="noopener noreferrer">Listen on Podbean</a></p>}
+      </div>
+    </div>
+  );
+}
+
+// A small, quiet player for single recordings (Lectures page): play button, title, slim gold progress line, time.
+// Starting one recording pauses any other that is playing.
+export function MiniPlayer({ title, src }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false); const [t, setT] = useState(0); const [len, setLen] = useState(NaN);
+  const [failed, setFailed] = useState(false);
+  const play = () => {
+    const a = ref.current; if (!a) return;
+    if (a.paused) { document.querySelectorAll("audio").forEach((o) => o !== a && o.pause()); a.play().catch(() => setFailed(true)); } else a.pause();
+  };
+  const seek = (e) => { const a = ref.current; if (a && Number.isFinite(a.duration)) a.currentTime = (Number(e.target.value) / 1000) * a.duration; };
+  return (
+    <div className={`mini${playing ? " on" : ""}`}>
+      <audio ref={ref} preload="metadata" src={src} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+        onTimeUpdate={(e) => setT(e.target.currentTime)} onLoadedMetadata={(e) => setLen(e.target.duration)} onError={() => setFailed(true)} />
+      <button type="button" className="mplay" onClick={play} aria-label={`${playing ? "Pause" : "Play"}: ${title}`}>
+        {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="nudge" />}</button>
+      <div className="mbody">
+        <span className="mtitle">{title}</span>
+        {failed ? <span className="mtime">This recording could not be loaded.</span>
+          : <div className="mline">
+            <input type="range" min="0" max="1000" step="1" value={len ? Math.round((t / len) * 1000) : 0} onChange={seek}
+              aria-label={`Position in ${title}`} style={{ "--p": `${len ? (t / len) * 100 : 0}%` }} disabled={!Number.isFinite(len)} />
+            <span className="mtime">{clock(t)} / {clock(len)}</span>
+          </div>}
       </div>
     </div>
   );
