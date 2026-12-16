@@ -71,12 +71,12 @@ export default function Home() {
         <Btn to="/tours">All tours <ArrowRight size={18} /></Btn></Reveal>
     </div></section>
 
-    <section className="band navy center"><div className="wrap">
+    <section className="band green center"><div className="wrap">
       <Reveal><h2 className="serif">Past tours</h2><p className="narrow mx">{site.pastCountries}</p></Reveal>
       <div className="strip">{site.images.pastStrip.map((s) => <img key={s} src={s} alt="" loading="lazy" />)}</div>
     </div></section>
 
-    <Voices tone="green" />
+    <Voices tone="navy" />
 
     <section className="band green"><Reveal className="wrap narrow">
       <h2 className="serif">About</h2><p>{site.about[0]}</p><p>{site.about[1]}</p><p>{site.about[2]}</p>
