@@ -102,7 +102,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
   const moveChosen = (k, d) => { const out = [...chosen]; const j = k + d; [out[k], out[j]] = [out[j], out[k]]; change({ places: out }); };
 
   const gallery = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g));
-  const setGallery = (list) => change({ gallery: list.map((g) => (g.caption ? g : { img: g.img })) });
+  const setGallery = (list) => change({ gallery: list.map((g) => Object.fromEntries(Object.entries(g).filter(([k, v]) => k === "img" || (v && String(v).trim())))) });
   const lines = t.prices || [];
   const setLine = (k, f) => change({ prices: lines.map((l, j) => (j === k ? { ...l, ...f } : l)) });
 
@@ -205,12 +205,13 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       </section>
 
       <section className="asec"><h3>Your own photos</h3>
-        <p className="anote">Shown on the tour page. Press the star to make one the big banner picture behind the heading and the picture on the Tours page card, instead of the place pictures.</p>
+        <p className="anote">Shown on the tour page with the other place pictures, with a gold place name and a caption if you add them. Press the star to make one the big banner picture behind the heading and the picture on the Tours page card, instead of the place pictures.</p>
         {t.image && !gallery.some((g) => g.img === t.image) && <div className="abanner"><Thumb p={{ img: t.image }} /><span>Banner picture</span>
           <button type="button" className="askip" onClick={() => change({ image: "" })}><X size={14} /> Stop using it</button></div>}
         {gallery.length > 0 && <ul className="apics">{gallery.map((g, k) => <li key={g.img + k}>
           <Thumb p={g} alt={g.caption || ""} />
           {t.image === g.img && <span className="atag gold">Banner</span>}
+          <input className="acap" value={g.place || ""} list="aplacenames" placeholder="Place name (gold, optional)" onChange={(e) => setGallery(gallery.map((x, j) => (j === k ? { ...x, place: e.target.value } : x)))} aria-label="Place name" />
           <input className="acap" value={g.caption || ""} placeholder="Caption (optional)" onChange={(e) => setGallery(gallery.map((x, j) => (j === k ? { ...x, caption: e.target.value } : x)))} aria-label="Caption" />
           <div className="tools">
             <IconBtn label="Move left" onClick={() => setGallery(gallery.map((x, j) => (j === k - 1 ? gallery[k] : j === k ? gallery[k - 1] : x)))} disabled={k === 0}><ArrowLeft size={15} /></IconBtn>
@@ -219,6 +220,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
             <IconBtn label="Remove photo" className="danger" onClick={() => change({ gallery: gallery.filter((_, j) => j !== k), ...(t.image === g.img ? { image: "" } : {}) })}><Trash2 size={15} /></IconBtn>
           </div>
         </li>)}</ul>}
+        <datalist id="aplacenames">{placesData.places.map((p) => <option key={p.key} value={p.name} />)}</datalist>
         <PhotoDrop onAdd={(g) => change((cur) => ({ gallery: [...(cur.gallery || []), g] }))} />
       </section>
     </>}

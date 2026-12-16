@@ -78,7 +78,7 @@ export function TourPage() {
   const priceLines = t.priceOnRequest ? [] : [...(t.prices || []).filter((l) => l.amount).map((l) => (l.label ? `${l.label}: ${l.amount}` : l.amount)), ...(t.flights ? [`Flights ${t.flights}`] : [])];
   // your own photos sit in the same "Where we go" grid as the picture-library photos, after them
   const mine = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g))
-    .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: "", own: true }));
+    .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: g.place || "", own: true }));
   const grid = [...lib.cards, ...mine];
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
   return (<Page title={t.title} img={banner} imgs={lib.banner.map((p) => p.src(1920))} tall={!own && lib.banner.length > 0} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
