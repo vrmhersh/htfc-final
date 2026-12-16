@@ -79,7 +79,7 @@ export default function Home() {
     </div></section>
 
     <section className="band green"><Reveal className="wrap narrow">
-      <h2 className="serif">About</h2><p>{site.about[0]}</p><p>{site.about[1]}</p>
+      <h2 className="serif">About</h2><p>{site.about[0]}</p><p>{site.about[1]}</p><p>{site.about[2]}</p>
       <div className="stats">{site.stats.map(([n, l]) => <div key={n}><b className="serif">{n}</b><span>{l}</span></div>)}</div>
       <Btn to="/about">Find out more <ArrowRight size={18} /></Btn>
     </Reveal></section>
