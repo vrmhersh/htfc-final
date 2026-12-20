@@ -90,7 +90,6 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
   const { pictures } = useAdmin();
   const [sure, setSure] = useState(false); const [editId, setEditId] = useState(false); const [adding, setAdding] = useState(false); const [pick, setPick] = useState(false);
   const priv = t.status === "private";
-  const leaders = [...new Set(all.map((x) => x.leaders).filter(Boolean))];
   const host = site.url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const dateErr = t.start && t.end && t.end < t.start ? "The end date is before the start date." : "";
 
@@ -119,17 +118,14 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
     </div>
     {problems.length > 0 && <div className="abox bad"><AlertTriangle size={18} /><div><b>Fix before saving:</b> {problems.join(" ")}</div></div>}
 
-    <section className="asec"><h3>Heading and dates</h3>
+    <section className="asec"><h3>Dates and heading</h3>
       <div className="agrid">
+        <Field label="Start date"><input type="date" value={t.start} onChange={(e) => change({ start: e.target.value, ...(!t.end || t.end < e.target.value ? { end: e.target.value } : {}) })} /></Field>
+        <Field label="End date" error={dateErr} hint={length(t)}><input type="date" value={t.end} min={t.start || undefined} onChange={(e) => change({ end: e.target.value })} /></Field>
         <Field label="Heading" wide error={!t.title && problems.length ? "Add a heading." : ""}>
           <input value={t.title} placeholder="e.g. Vienna, or Paris & Beyond" onChange={(e) => change({ title: e.target.value })} /></Field>
         <Field label="Small label (optional)" hint='Shown beside the heading, e.g. "With Hatzola USA"'>
           <input value={t.note || ""} onChange={(e) => change({ note: e.target.value })} /></Field>
-        <Field label="Accompanied by (optional)">
-          <input value={t.leaders || ""} list="aleaders" placeholder="e.g. Rabbi Aubrey Hersh" onChange={(e) => change({ leaders: e.target.value })} />
-          <datalist id="aleaders">{leaders.map((l) => <option key={l} value={l} />)}</datalist></Field>
-        <Field label="Start date"><input type="date" value={t.start} onChange={(e) => change({ start: e.target.value, ...(!t.end || t.end < e.target.value ? { end: e.target.value } : {}) })} /></Field>
-        <Field label="End date" error={dateErr} hint={length(t)}><input type="date" value={t.end} min={t.start || undefined} onChange={(e) => change({ end: e.target.value })} /></Field>
         <Field label="Web address" wide hint={t._auto ? "Made from the heading and year. You can change it." : published ? "Changing it breaks links people have already shared." : ""}>
           {t._auto || editId || !published
             ? <div className="aurl"><span>{host}/tours/</span><input value={t.id} onChange={(e) => change({ id: e.target.value.replace(/\s+/g, "-"), _auto: false })} /></div>
