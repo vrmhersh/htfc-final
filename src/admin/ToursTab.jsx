@@ -1,5 +1,5 @@
 // The Tours tab: a list of tours on the left, the chosen tour's details on the right.
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Copy, ExternalLink, Plus, Star, Trash2, X } from "lucide-react";
 import { site } from "../content/site.js";
 import { placesFor } from "../match.js";
@@ -96,7 +96,7 @@ export default function ToursTab({ tours, setTours, publishedIds, placesData, se
 
 function TourEditor({ t, problems, published, all, change, duplicate, remove, placesData, setPlacesData }) {
   const { pictures } = useAdmin();
-  const [sure, setSure] = useState(false); const [editId, setEditId] = useState(false); const [adding, setAdding] = useState(false); const [pick, setPick] = useState(false);
+  const [sure, setSure] = useState(false); const [editId, setEditId] = useState(false); const [adding, setAdding] = useState(false); const [pick, setPick] = useState(false); const endRef = useRef(null);
   const priv = t.status === "private";
   const host = site.url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const dateErr = t.start && t.end && t.end < t.start ? "The end date is before the start date." : "";
@@ -126,8 +126,18 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
 
     <section className="asec"><h3>Dates and heading</h3>
       <div className="agrid">
-        <Field label="Start date"><input type="date" value={t.start} onChange={(e) => change({ start: e.target.value, ...(!t.end || t.end < e.target.value ? { end: e.target.value } : {}) })} /></Field>
-        <Field label="End date" error={dateErr} hint={length(t)}><input type="date" value={t.end} min={t.start || undefined} onChange={(e) => change({ end: e.target.value })} /></Field>
+        <Field label="Start date"><input type="date" value={t.start} onChange={(e) => {
+          const start = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || start < "2000") return change({ start });
+          // no end date yet (or it is now before the start): suggest 3 days later, and open the end date's calendar
+          const plus = (n) => { const d = new Date(start + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+          if (!t.end || t.end <= start) {
+            change({ start, end: plus(3) });
+            setTimeout(() => { try { endRef.current.focus(); endRef.current.showPicker(); } catch { /* some browsers can't open it by itself */ } }, 80);
+          } else if (t.start && /^\d{4}-\d{2}-\d{2}$/.test(t.start)) { // moving the start moves the end too, keeping the same length
+            change({ start, end: plus(Math.round((new Date(t.end + "T12:00:00") - new Date(t.start + "T12:00:00")) / 864e5)) });
+          } else change({ start });
+        }} /></Field>
+        <Field label="End date" error={dateErr} hint={length(t)}><input ref={endRef} type="date" value={t.end} min={t.start || undefined} onChange={(e) => change({ end: e.target.value })} /></Field>
         <Field label="Heading" wide error={!t.title && problems.length ? "Add a heading." : ""}>
           <input value={t.title} placeholder="e.g. Vienna, or Paris & Beyond" onChange={(e) => change({ title: e.target.value })} /></Field>
         <Field label="Small label (optional)" hint='Shown beside the heading, e.g. "With Hatzola USA"'>
