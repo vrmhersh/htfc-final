@@ -1,6 +1,6 @@
 // Small building blocks shared by the admin page's tabs.
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Undo2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Calendar, ChevronLeft, ChevronRight, ImagePlus, Loader2, Plus, Trash2, Undo2, X } from "lucide-react";
 import { picSrc, uploadPhoto } from "./api.js";
 import { runs } from "../rich.jsx";
 
@@ -171,5 +171,48 @@ export function RichBox({ value = [], onChange, placeholder }) {
         }} onInput={read}
         onPaste={(e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); }} />
     </div>
+  </div>);
+}
+
+// A friendlier date picker: a box showing the date, and a large calendar that opens just under it.
+// value is "YYYY-MM-DD". "from" shades the days between that date and this one (the tour's length).
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export function DatePick({ value, onChange, from, min, label, openRef }) {
+  const [open, setOpen] = useState(false);
+  const start = value || from || iso(new Date());
+  const [view, setView] = useState(() => { const d = new Date(start + "T12:00:00"); return { y: d.getFullYear(), m: d.getMonth() }; });
+  const box = useRef(null);
+  const show = () => { const d = new Date((value || from || iso(new Date())) + "T12:00:00"); setView({ y: d.getFullYear(), m: d.getMonth() }); setOpen(true); };
+  if (openRef) openRef.current = show;
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", away); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const first = new Date(view.y, view.m, 1); const lead = (first.getDay() + 6) % 7; // weeks start on Monday
+  const days = new Date(view.y, view.m + 1, 0).getDate();
+  const cells = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => iso(new Date(view.y, view.m, i + 1)))];
+  const step = (n) => setView(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+  const today = iso(new Date());
+  const nice = value ? new Date(value + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "Choose a date";
+  return (<div className="adate" ref={box}>
+    <button type="button" className={`adatebtn${value ? "" : " empty"}`} onClick={() => (open ? setOpen(false) : show())} aria-label={label} aria-expanded={open}>
+      <span>{nice}</span><Calendar size={18} /></button>
+    {open && <div className="acal" role="dialog" aria-label={label}>
+      <div className="acalhead">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous month"><ChevronLeft size={18} /></button>
+        <b>{MONTHS[view.m]} {view.y}</b>
+        <button type="button" onClick={() => step(1)} aria-label="Next month"><ChevronRight size={18} /></button>
+      </div>
+      <div className="acalgrid">
+        {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => <span key={d} className="wd">{d}</span>)}
+        {cells.map((d, i) => d === null ? <span key={`x${i}`} /> : <button key={d} type="button" disabled={!!min && d < min}
+          className={[d === value && "sel", d === from && "from", from && value && d > from && d < value && "mid", d === today && "today"].filter(Boolean).join(" ")}
+          onClick={() => { onChange(d); setOpen(false); }}>{Number(d.slice(8))}</button>)}
+      </div>
+    </div>}
   </div>);
 }
