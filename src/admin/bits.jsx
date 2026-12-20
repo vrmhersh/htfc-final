@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Undo2, X } from "lucide-react";
 import { picSrc, uploadPhoto } from "./api.js";
+import { runs } from "../rich.jsx";
 
 // repo, branch, previews (just-uploaded photos), pictures (pictures.json), addUpload(), say()
 export const Ctx = createContext({});
@@ -102,4 +103,73 @@ export function PlacePictures({ place, pics, onSkip, onUnskip, onRemove, onMove,
       </div>
     </li>)}
   </ul>);
+}
+
+// The description box: one box for all the paragraphs (Enter starts a new one), with Bold, Italic and Underline.
+// It is saved as plain paragraphs with **bold**, *italic* and __underlined__ marks (see src/rich.jsx).
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const toHtml = (paras) => paras.map((p) => `<div>${runs(p).map((r) => {
+  let h = esc(r.text); if (r.u) h = `<u>${h}</u>`; if (r.i) h = `<i>${h}</i>`; if (r.b) h = `<b>${h}</b>`; return h;
+}).join("") || "<br>"}</div>`).join("");
+function toMarks(list) {
+  const merged = [];
+  for (const r of list) { const l = merged[merged.length - 1]; if (l && l.b === r.b && l.i === r.i && l.u === r.u) l.text += r.text; else merged.push({ ...r }); }
+  return merged.map((r) => {
+    if (!r.text.trim()) return r.text;
+    const lead = r.text.match(/^\s*/)[0], tail = r.text.match(/\s*$/)[0], core = r.text.trim();
+    return lead + (r.b ? "**" : "") + (r.i ? "*" : "") + (r.u ? "__" : "") + core + (r.u ? "__" : "") + (r.i ? "*" : "") + (r.b ? "**" : "") + tail;
+  }).join("");
+}
+function fromDom(root) {
+  const paras = []; let cur = [];
+  const flush = () => { paras.push(cur); cur = []; };
+  const fmt = (node) => {
+    const f = { b: false, i: false, u: false };
+    for (let n = node.parentNode; n && n !== root; n = n.parentNode) {
+      if (n.nodeType !== 1) continue; const st = n.style || {};
+      if (/^(B|STRONG)$/.test(n.tagName) || st.fontWeight === "bold" || Number(st.fontWeight) >= 600) f.b = true;
+      if (/^(I|EM)$/.test(n.tagName) || st.fontStyle === "italic") f.i = true;
+      if (n.tagName === "U" || /underline/.test(`${st.textDecoration} ${st.textDecorationLine}`)) f.u = true;
+    }
+    return f;
+  };
+  const walk = (node) => {
+    for (const c of node.childNodes) {
+      if (c.nodeType === 3) { if (c.nodeValue) cur.push({ text: c.nodeValue, ...fmt(c) }); }
+      else if (c.nodeName === "BR") flush();
+      else if (/^(DIV|P|LI|H[1-6]|BLOCKQUOTE)$/.test(c.nodeName)) { if (cur.length) flush(); walk(c); if (cur.length) flush(); }
+      else walk(c);
+    }
+  };
+  walk(root); if (cur.length) flush();
+  return paras.map((p) => toMarks(p).replace(/\u00a0/g, " ").trim()).filter(Boolean);
+}
+export function RichBox({ value = [], onChange, placeholder }) {
+  const ref = useRef(null); const last = useRef(null);
+  useEffect(() => { // only rewrite the box when the text changed from outside (e.g. choosing another tour)
+    const s = JSON.stringify(value);
+    if (s !== last.current) { ref.current.innerHTML = toHtml(value); last.current = s; }
+  }, [value]);
+  const read = () => { const paras = fromDom(ref.current); last.current = JSON.stringify(paras); onChange(paras); };
+  const cmd = (c) => { ref.current.focus(); document.execCommand(c); read(); };
+  const Btn = ({ c, label, children }) => <button type="button" title={label} aria-label={label} onMouseDown={(e) => e.preventDefault()} onClick={() => cmd(c)}>{children}</button>;
+  return (<div className="arich">
+    <div className="arbar">
+      <Btn c="bold" label="Bold (Ctrl+B)"><b>B</b></Btn><Btn c="italic" label="Italic (Ctrl+I)"><i>I</i></Btn><Btn c="underline" label="Underline (Ctrl+U)"><u>U</u></Btn>
+      <span>Press Enter for a new paragraph</span>
+    </div>
+    <div className="aredwrap">
+      {!value.length && <div className="aplace" aria-hidden="true">{placeholder}</div>}
+      <div ref={ref} className="aredit" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" aria-label="Details"
+        onFocus={() => {
+          document.execCommand("defaultParagraphSeparator", false, "div");
+          const el = ref.current; // start an empty box with a paragraph, so every line is spaced the same
+          if (!el.textContent.trim() && !el.querySelector("div")) {
+            el.innerHTML = "<div><br></div>"; const r = document.createRange(); r.setStart(el.firstChild, 0); r.collapse(true);
+            const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          }
+        }} onInput={read}
+        onPaste={(e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); }} />
+    </div>
+  </div>);
 }

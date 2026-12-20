@@ -3,13 +3,21 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Copy, ExternalLink, Plus, Star, Trash2, X } from "lucide-react";
 import { site } from "../content/site.js";
 import { placesFor } from "../match.js";
-import { Field, IconBtn, Paragraphs, PhotoDrop, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
+import { Field, IconBtn, PhotoDrop, RichBox, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
 import { NewPlaceForm } from "./PlacesTab.jsx";
 
 const STATUS = [["open", "Open"], ["soldout", "Sold out"], ["waitlist", "Waiting list"], ["private", "Private"]];
-const PRICE_LABELS = ["Per person", "Single supplement", "Deposit", "Child"];
+const DETAILS_HINT = `For example:
+
+Sunday 17th – Wednesday 20th May 2027.
+
+Including Avignon, Arles and the magnificent shul in Marseille. To end, a private boat tour of the Calanques.
+
+Accompanied by: Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz
+
+Price: $2,085 per person (flights not included; single supplement $475)`;
 const today = () => new Date().toISOString().slice(0, 10);
 let counter = 0; export const tourKey = () => `t${++counter}`;
 
@@ -102,8 +110,6 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
 
   const gallery = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g));
   const setGallery = (list) => change({ gallery: list.map((g) => Object.fromEntries(Object.entries(g).filter(([k, v]) => k === "img" || (v && String(v).trim())))) });
-  const lines = t.prices || [];
-  const setLine = (k, f) => change({ prices: lines.map((l, j) => (j === k ? { ...l, ...f } : l)) });
 
   return (<div className="aedit">
     <div className="ahead">
@@ -146,26 +152,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       <section className="asec"><h3>Description</h3>
         <Field label="One-line summary" hint="Shown in large type at the top of the tour page.">
           <textarea rows={2} value={t.summary || ""} onChange={(e) => change({ summary: e.target.value })} /></Field>
-        <Field label="Details"><Paragraphs value={t.details || []} onChange={(details) => change({ details })} /></Field>
-      </section>
-
-      <section className="asec"><h3>Price</h3>
-        <label className="acheck"><input type="checkbox" checked={!!t.priceOnRequest} onChange={(e) => change({ priceOnRequest: e.target.checked })} /> Price on request</label>
-        {!t.priceOnRequest && <>
-          {t.price && !lines.length && <Field label="Price (written as one sentence)" hint="You can keep this, or switch to separate lines.">
-            <textarea rows={2} value={t.price} onChange={(e) => change({ price: e.target.value })} />
-            <button type="button" className="abtn small" onClick={() => change({ price: "", prices: [{ label: "Per person", amount: "" }] })}>Use separate price lines instead</button></Field>}
-          {lines.map((l, k) => { const other = !PRICE_LABELS.includes(l.label); return <div key={k} className="aprice">
-            <select value={other ? "" : l.label} onChange={(e) => setLine(k, { label: e.target.value })} aria-label="Price for">
-              {PRICE_LABELS.map((p) => <option key={p}>{p}</option>)}<option value="">Something else</option></select>
-            {other && <input value={l.label} placeholder="What is it for? (optional)" onChange={(e) => setLine(k, { label: e.target.value })} aria-label="What the price is for" />}
-            <input value={l.amount} placeholder="e.g. $2,085" onChange={(e) => setLine(k, { amount: e.target.value })} aria-label="Amount" />
-            <IconBtn label="Remove this line" className="danger" onClick={() => change({ prices: lines.filter((_, j) => j !== k) })}><X size={16} /></IconBtn>
-          </div>; })}
-          {(lines.length > 0 || !t.price) && <button type="button" className="abtn small" onClick={() => change({ prices: [...lines, { label: lines.length ? "Single supplement" : "Per person", amount: "" }] })}><Plus size={16} /> Add a price line</button>}
-          <Field label="Flights"><select value={t.flights || ""} onChange={(e) => change({ flights: e.target.value })}>
-            <option value="">Don't mention flights</option><option value="included">Flights included</option><option value="not included">Flights not included</option></select></Field>
-        </>}
+        <Field label="Details"><RichBox value={t.details || []} onChange={(details) => change({ details })} placeholder={DETAILS_HINT} /></Field>
       </section>
 
       <section className="asec"><h3>Places and their pictures</h3>

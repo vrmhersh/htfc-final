@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { Rich } from "../rich.jsx";
 import { ArrowRight, Mail } from "lucide-react";
 import { site } from "../content/site.js";
 import { tours } from "../content/tours.js";
@@ -91,7 +92,7 @@ export function TourPage() {
         {!own && <Credits pics={lib.banner} />}
       </> : <>
         {t.summary && <p className="lead">{t.summary}</p>}
-        {(t.details || []).map((p) => <p key={p}>{p}</p>)}
+        {(t.details || []).map((p, k) => <p key={k}><Rich text={p} /></p>)}
         {t.leaders && <p><b>Accompanied by:</b> {t.leaders}</p>}
         {t.priceOnRequest ? <p><b>Price:</b> on request</p>
           : priceLines.length ? <div className="plines"><b>Price</b><ul>{priceLines.map((l) => <li key={l}>{l}</li>)}</ul></div>

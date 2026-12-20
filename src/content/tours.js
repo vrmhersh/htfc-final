@@ -8,7 +8,7 @@
 //   title     the heading;  note  a small extra label, e.g. "With Hatzola USA"
 //   start, end   dates written as YYYY-MM-DD. Tours sort themselves and move to "Past tours" after the end date.
 //   status    "open" | "soldout" | "waitlist" | "private".  hidden: true  keeps a tour off the website (a draft).
-//   summary   one line at the top of the tour page;  details  the paragraphs underneath;  leaders  who accompanies it
+//   summary   one line at the top of the tour page;  details  the paragraphs underneath (**bold**, *italic*, __underlined__)
 //   prices    lines such as { "label": "Per person", "amount": "$2,085" };  flights  "included" or "not included";
 //             priceOnRequest: true  shows "Price on request".  (Older tours may have a single  price  sentence instead.)
 //   gallery   your own photos: { "img": "/img/uploads/photo.webp", "place": "gold place name", "caption": "..." };  image  the banner picture

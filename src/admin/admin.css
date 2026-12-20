@@ -119,3 +119,14 @@
   .amain{padding:.9rem}.asec{padding:1rem}.aquote.starred{margin:0 -1rem;padding:.9rem 1rem}
   .asave{padding:.7rem .9rem}.asave .abtn{flex:1}
 }
+
+/* description box with Bold / Italic / Underline */
+.arich{border:1px solid #cfc7b5;border-radius:6px;background:#fff;overflow:hidden}
+.arich:focus-within{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(217,184,120,.35)}
+.arbar{display:flex;align-items:center;gap:.3rem;padding:.35rem .45rem;border-bottom:1px solid var(--line);background:var(--soft)}
+.arbar button{width:34px;height:30px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);font:1rem Georgia,serif;cursor:pointer}
+.arbar button:hover{border-color:var(--gold-d);background:#fffaf0}.arbar span{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.aredwrap{position:relative}
+.aredit{min-height:260px;max-height:70vh;overflow:auto;padding:.8rem .9rem;line-height:1.6;outline:none;white-space:pre-wrap}
+.aredit>div+div{margin-top:.7em}
+.aplace{position:absolute;inset:0;padding:.8rem .9rem;color:#a39d90;white-space:pre-line;line-height:1.6;pointer-events:none}
