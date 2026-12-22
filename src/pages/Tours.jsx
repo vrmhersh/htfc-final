@@ -78,7 +78,7 @@ export function TourPage() {
   const tourName = `${t.title.trim()} (${dates(t)})`;
   const hello = full ? `Hello, please add me to the waiting list for this tour: ${tourName}.` : `Hello, I'm interested in this tour: ${tourName}. Please send me more details.`;
   const waLink = `${site.whatsappPm}?text=${encodeURIComponent(hello)}`;
-  const mailLink = `mailto:${site.adminEmail}?subject=${encodeURIComponent(`${full ? "Waiting list" : "Tour enquiry"}: ${tourName}`)}&body=${encodeURIComponent(`${hello}\n\nName:\nPhone:\nNumber of people:\n`)}`;
+  const mailLink = `mailto:${site.adminEmail}?subject=${encodeURIComponent(`${full ? "Waiting list" : "Tour enquiry"}: ${tourName}`)}&body=${encodeURIComponent(hello)}`;
   // price: "on request", separate lines (admin page), or one written sentence (older tours)
   const priceLines = t.priceOnRequest ? [] : [...(t.prices || []).filter((l) => l.amount).map((l) => (l.label ? `${l.label}: ${l.amount}` : l.amount)), ...(t.flights ? [`Flights ${t.flights}`] : [])];
   // your own photos sit in the same "Where we go" grid as the picture-library photos, after them
@@ -107,7 +107,7 @@ export function TourPage() {
             <p>Send us a message and we'll reply with the details. There's no commitment.</p>
             <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
               <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
-            <p className="tgroup">Not ready yet? <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>}
+            <p className="tgroup"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>}
       </>}
       <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>
     </div></section>
