@@ -246,3 +246,8 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .fsponsor.lit:hover{box-shadow:0 0 16px 3px rgba(232,196,120,.55);animation-name:fsshine2;animation-delay:0s}
 @keyframes fsshine{to{background-position:180% 0,0 0}}@keyframes fsshine2{to{background-position:180% 0,0 0}}
 @media(prefers-reduced-motion:reduce){.fsponsor{transition:none;animation:none!important}}
+
+/* Tour page: register interest by WhatsApp or email */
+.treg{margin-top:2.4rem;padding:1.5rem 1.7rem 1.7rem;border:1px solid rgba(217,184,120,.45);border-radius:8px;background:rgba(0,0,0,.14)}
+.treg h3{margin:0 0 .3rem;font-size:1.7rem}.treg p{margin:0;opacity:.85}.treg .btns{margin-top:1.2rem}
+@media(max-width:560px){.treg{padding:1.2rem}.treg .btn{width:100%;padding-left:1rem;padding-right:1rem}}

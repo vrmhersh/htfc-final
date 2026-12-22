@@ -74,7 +74,11 @@ export function TourPage() {
   const lib = tourPictures(t);                      // otherwise the page builds itself from the picture library
   const banner = own || (lib.banner.length ? "" : site.pageImages.tours);
   const full = t.status === "soldout" || t.status === "waitlist";
-  const enquiry = `/contact?tour=${encodeURIComponent(`${t.title} (${dates(t)})`)}`;
+  // Register interest: opens WhatsApp or an email with the message already written (numbers and addresses: site.js)
+  const tourName = `${t.title.trim()} (${dates(t)})`;
+  const hello = full ? `Hello, please add me to the waiting list for this tour: ${tourName}.` : `Hello, I'm interested in this tour: ${tourName}. Please send me more details.`;
+  const waLink = `${site.whatsappPm}?text=${encodeURIComponent(hello)}`;
+  const mailLink = `mailto:${site.adminEmail}?subject=${encodeURIComponent(`${full ? "Waiting list" : "Tour enquiry"}: ${tourName}`)}&body=${encodeURIComponent(`${hello}\n\nName:\nPhone:\nNumber of people:\n`)}`;
   // price: "on request", separate lines (admin page), or one written sentence (older tours)
   const priceLines = t.priceOnRequest ? [] : [...(t.prices || []).filter((l) => l.amount).map((l) => (l.label ? `${l.label}: ${l.amount}` : l.amount)), ...(t.flights ? [`Flights ${t.flights}`] : [])];
   // your own photos sit in the same "Where we go" grid as the picture-library photos, after them
@@ -99,7 +103,10 @@ export function TourPage() {
           : t.price && <p><b>Price:</b> {t.price}</p>}
         {!hasInfo && <p>Full details for this tour will be added soon. To ask a question or register your interest, please get in touch.</p>}
         {over ? <p className="muted">This tour has taken place. See the upcoming tours for what is next.</p>
-          : <div className="btns"><Btn to={enquiry}>{full ? "Join the waiting list" : "Register interest"} <ArrowRight size={18} /></Btn></div>}
+          : <div className="treg"><h3 className="serif">{full ? "Join the waiting list" : "Register your interest"}</h3>
+            <p>Send us a message and we'll reply with the details. There's no commitment.</p>
+            <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
+              <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div></div>}
       </>}
       <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>
     </div></section>
