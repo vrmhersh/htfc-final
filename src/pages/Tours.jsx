@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Rich } from "../rich.jsx";
-import { ArrowRight, Mail } from "lucide-react";
+import { useRef } from "react";
+import { ArrowDown, Mail } from "lucide-react";
 import { site } from "../content/site.js";
 import { tours } from "../content/tours.js";
 import { regions } from "../content/regions.js";
@@ -67,7 +68,7 @@ export function Region() {
 
 /* ===== /tours/some-tour : every tour has its own page ===== */
 export function TourPage() {
-  const { id } = useParams(); const t = tours.find((x) => x.id === id && !x.hidden);
+  const { id } = useParams(); const cardRef = useRef(null); const t = tours.find((x) => x.id === id && !x.hidden);
   if (!t) return <NotFound />;
   const priv = t.status === "private"; const over = t.end < today();
   const own = priv ? site.privateImage : t.image; // the starred picture (private tours: always the shared picture)
@@ -76,6 +77,8 @@ export function TourPage() {
   const placeShots = lib.banner.map((p) => p.src(1920)), ownShots = (t.gallery || []).map((g) => (typeof g === "string" ? g : g.img));
   const slides = priv ? [] : [...new Set(own ? [own, ...ownShots, ...placeShots] : [...placeShots, ...ownShots])].slice(0, 12);
   const banner = slides.length ? "" : own || site.pageImages.tours;
+  const open = !priv && !over;
+  const toCard = () => { cardRef.current.scrollIntoView({ block: "center" }); cardRef.current.focus({ preventScroll: true }); };
   const full = t.status === "soldout" || t.status === "waitlist";
   // Register interest: opens WhatsApp or an email with the message already written (numbers and addresses: site.js)
   const tourName = `${t.title.trim()} (${dates(t)})`;
@@ -106,11 +109,7 @@ export function TourPage() {
           : t.price && <p><b>Price:</b> {t.price}</p>}
         {!hasInfo && <p>Full details for this tour will be added soon. To ask a question or register your interest, please get in touch.</p>}
         {over ? <p className="muted">This tour has taken place. See the upcoming tours for what is next.</p>
-          : <div className="treg"><h3 className="serif">{full ? "Join the waiting list" : "Register your interest"}</h3>
-            <p>Send us a message and we'll reply with the details. There's no commitment.</p>
-            <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
-              <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
-            <p className="tgroup"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>}
+          : <div className="btns"><button type="button" className="btn" onClick={toCard}>{full ? "Join the waiting list" : "Register interest"} <ArrowDown size={18} /></button></div>}
       </>}
       {(priv || over) && <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>}
     </div></section>
@@ -119,6 +118,14 @@ export function TourPage() {
       <Reveal><h2 className="serif center">Where we go</h2></Reveal>
       <PlaceGrid pics={grid} /><Credits pics={[...lib.banner, ...lib.cards]} />
     </div></section>}
-    {!priv && <Voices tour={t} tone={grid.length ? "navy" : "green"} />}
+    {/* register interest: after the last photo; the button at the top scrolls down to it */}
+    {open && <section className={`band ${grid.length ? "navy" : "green"}`}><div className="wrap narrow">
+      <div className="treg" id="register" ref={cardRef} tabIndex={-1}><h3 className="serif">{full ? "Join the waiting list" : "Register your interest"}</h3>
+            <p>Send us a message and we'll reply with the details. There's no commitment.</p>
+            <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
+              <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
+            <p className="tgroup"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>
+    </div></section>}
+    {!priv && <Voices tour={t} tone={(grid.length > 0) === open ? "green" : "navy"} />}
   </Page>);
 }
