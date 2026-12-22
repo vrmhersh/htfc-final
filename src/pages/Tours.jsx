@@ -106,7 +106,8 @@ export function TourPage() {
           : <div className="treg"><h3 className="serif">{full ? "Join the waiting list" : "Register your interest"}</h3>
             <p>Send us a message and we'll reply with the details. There's no commitment.</p>
             <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
-              <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div></div>}
+              <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
+            <p className="tgroup">Not ready yet? <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>}
       </>}
       <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>
     </div></section>
