@@ -70,9 +70,12 @@ export function TourPage() {
   const { id } = useParams(); const t = tours.find((x) => x.id === id && !x.hidden);
   if (!t) return <NotFound />;
   const priv = t.status === "private"; const over = t.end < today();
-  const own = priv ? site.privateImage : t.image; // a picture you chose yourself always wins
-  const lib = tourPictures(t);                      // otherwise the page builds itself from the picture library
-  const banner = own || (lib.banner.length ? "" : site.pageImages.tours);
+  const own = priv ? site.privateImage : t.image; // the starred picture (private tours: always the shared picture)
+  const lib = tourPictures(t);                      // the places' pictures, from the picture library
+  // The banner carousel: the starred picture first, then the tour's own photos, then the places' pictures (no star: places first)
+  const placeShots = lib.banner.map((p) => p.src(1920)), ownShots = (t.gallery || []).map((g) => (typeof g === "string" ? g : g.img));
+  const slides = priv ? [] : [...new Set(own ? [own, ...ownShots, ...placeShots] : [...placeShots, ...ownShots])].slice(0, 12);
+  const banner = slides.length ? "" : own || site.pageImages.tours;
   const full = t.status === "soldout" || t.status === "waitlist";
   // Register interest: opens WhatsApp or an email with the message already written (numbers and addresses: site.js)
   const tourName = `${t.title.trim()} (${dates(t)})`;
@@ -86,7 +89,7 @@ export function TourPage() {
     .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: g.place || "", own: true }));
   const grid = [...lib.cards, ...mine];
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
-  return (<Page title={t.title} img={banner} imgs={lib.banner.map((p) => p.src(1920))} tall={!own && lib.banner.length > 0} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
+  return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
     <section className="band navy"><div className="wrap narrow">
       <p className="eyebrow">{dates(t)} <Status t={t} /></p>
       {priv ? <>

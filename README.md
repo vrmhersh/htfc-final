@@ -32,7 +32,7 @@ So a tour called "Paris & Beyond" shows Paris; a summary that lists "Avignon, Ca
 - **New place, no picture hunting:** on the admin page, Places > Add a place (or, while editing a tour, "A place that isn't in the list"). After you save, the Save pictures helper finds up to three good free-licence photos for it and saves them.
 - **Don't like an automatic picture?** Press Skip under it and save: it is replaced on the helper's next run.
 - **Your own photo:** Places > that place > Add your own photo. It becomes the place's main picture.
-- **Per tour:** on the tour, "Places and their pictures" lets you find the places automatically, choose them yourself, or switch them off. Star one of the tour's own photos to make it the banner.
+- **Per tour:** on the tour, "Places and their pictures" lets you find the places automatically, choose them yourself, or switch them off. Star one of the tour's own photos to make it the first banner picture; the tour's other photos and the place pictures follow it.
 - The photos come from Wikimedia Commons under free licences that require a credit, which the pages show in small print. Please keep the credits.
 
 ## The admin page (/admin)

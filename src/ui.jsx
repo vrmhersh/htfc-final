@@ -59,28 +59,39 @@ export const Pic = ({ src, alt = "", label, hint, ratio, className = "", ...p })
 
 /* ---------- page banner (the picture behind each page title) ---------- */
 const noMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Loads pictures in the background and returns only the ones that really arrived (so a missing picture never shows as a broken box).
+// Loads pictures one after another, in order, and returns the ones that really arrived (so the first picture always shows
+// first, a missing picture never shows as a broken box, and phones aren't asked to load them all at once).
 function useLoaded(urls) {
   const key = urls.join("|"); const [ok, setOk] = useState([]);
   useEffect(() => {
     let live = true; setOk([]);
-    urls.forEach((u) => { const im = new Image(); im.onload = () => live && setOk((a) => urls.filter((x) => x === u || a.includes(x))); im.src = u; });
-    return () => { live = false; };
+    const next = (k) => {
+      if (!live || k >= urls.length) return;
+      const im = new Image();
+      im.onload = () => { if (live) { setOk((a) => [...a, urls[k]]); next(k + 1); } };
+      im.onerror = () => next(k + 1);
+      im.src = urls[k];
+    };
+    next(0); return () => { live = false; };
   }, [key]);
   return ok;
 }
+// Seconds each banner picture stays. The first change comes sooner, so people notice that the pictures move.
+const FIRST_CHANGE = 4.3, NEXT_CHANGES = 6.5;
 // imgs = several pictures: they fade into one another behind the title (used by the tour pages).
 export function Banner({ title, img, imgs, tall, focus, hint, children }) {
   const many = !img && imgs && imgs.length > 0;
   const slides = useLoaded(many ? imgs : []); const n = slides.length; const [i, setI] = useState(0);
+  const count = useRef(0); count.current = n; const ready = n > 1; const set = many ? imgs.join("|") : "";
   useEffect(() => {
-    if (n < 2 || noMotion()) return;
-    const id = setInterval(() => setI((x) => x + 1), 6500); return () => clearInterval(id);
-  }, [n]);
+    setI(0); if (!ready || noMotion()) return;
+    let id; const step = () => { setI((x) => (x + 1) % count.current); id = setTimeout(step, NEXT_CHANGES * 1000); };
+    id = setTimeout(step, FIRST_CHANGE * 1000); return () => clearTimeout(id);
+  }, [ready, set]);
   const has = img || n > 0;
   return (
     <section className={`pagehead${has ? "" : " noimg"}${tall ? " tall" : ""}`} style={img ? { backgroundImage: `url("${img}")`, backgroundPosition: focus } : undefined}>
-      {slides.map((u, k) => <div key={u} className={`slide kb${k === i % n ? " on" : ""}`} style={{ backgroundImage: `url("${u}")` }} />)}
+      {slides.map((u, k) => <div key={u} className={`slide kb${k === i ? " on" : ""}`} style={{ backgroundImage: `url("${u}")` }} />)}
       <div className="shade" />
       <div className="pagehead-in"><h1 className="serif">{title}</h1>{children}</div>
       {!has && !many && site.showPlaceholders && hint && <span className="phtag"><ImageIcon size={14} aria-hidden="true" /> Banner picture goes here · {hint}</span>}

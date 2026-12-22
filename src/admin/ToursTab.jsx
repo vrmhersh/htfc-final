@@ -195,7 +195,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       </section>
 
       <section className="asec"><h3>Your own photos</h3>
-        <p className="anote">Shown on the tour page with the other place pictures, with a gold place name and a caption if you add them. Press the star to make one the big banner picture behind the heading and the picture on the Tours page card, instead of the place pictures.</p>
+        <p className="anote">Shown on the tour page with the other place pictures, with a gold place name and a caption if you add them. They also join the moving pictures behind the heading. Press the star to make one the first banner picture and the picture on the Tours page card.</p>
         {t.image && !gallery.some((g) => g.img === t.image) && <div className="abanner"><Thumb p={{ img: t.image }} /><span>Banner picture</span>
           <button type="button" className="askip" onClick={() => change({ image: "" })}><X size={14} /> Stop using it</button></div>}
         {gallery.length > 0 && <ul className="apics">{gallery.map((g, k) => <li key={g.img + k}>
