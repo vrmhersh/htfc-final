@@ -109,7 +109,7 @@ export function TourPage() {
               <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
             <p className="tgroup"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>}
       </>}
-      <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>
+      {(priv || over) && <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>}
     </div></section>
 
     {!priv && grid.length > 0 && <section className="band green"><div className="wrap">
