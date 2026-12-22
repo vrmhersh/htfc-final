@@ -7,16 +7,10 @@
       "match": ["paris"],
       "pictures": [
         {
-          "file": "Eiffel Tower @ Seine @ Paris (34343462864).jpg",
-          "caption": "The Eiffel Tower and the Seine",
-          "by": "Guilhem Vellut"
-        },
-        {
           "file": "Jewish quarter, rue des Rosiers, Le Marais, Paris 2016.jpg",
           "caption": "Rue des Rosiers in the Marais, the old Jewish quarter",
           "by": "Guilhem Vellut"
-        },
-        { "file": "Rue des Rosiers, Paris, France 01.jpg", "caption": "Rue des Rosiers", "by": "ninara" }
+        }
       ]
     },
     {

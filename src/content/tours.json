@@ -46,7 +46,30 @@
     "start": "2027-03-29",
     "end": "2027-04-01",
     "status": "open",
-    "details": []
+    "details": [],
+    "gallery": [
+      {
+        "img": "/img/uploads/synagogue-de-la-victoire-92cec9.webp",
+        "caption": "Synagogue de la Victoire",
+        "place": "Paris"
+      },
+      {
+        "img": "/img/uploads/hotel-des-invalides-cour-d-honneur-e724bd.webp",
+        "caption": "Hôtel des Invalides",
+        "place": "Cour d'Honneur"
+      },
+      {
+        "img": "/img/uploads/arc-de-triomphe-2325bd.webp",
+        "place": "Champs-Élysées",
+        "caption": "Arc de Triomphe"
+      },
+      {
+        "img": "/img/uploads/davening-by-the-chateau-de-la-roche-guyon-2c457e.webp",
+        "caption": "Davening by the Château de La Roche-Guyon",
+        "place": "Île-de-France"
+      }
+    ],
+    "image": "/img/uploads/davening-by-the-chateau-de-la-roche-guyon-2c457e.webp"
   },
   {
     "id": "provence",
