@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Routes, Route, useLocation } from "react-router-dom";
 import { Menu, X, Linkedin } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
@@ -49,6 +49,17 @@ function Supporter() {
   );
 }
 
+// The footer's small version of the gold sponsorship button: fills with gold on hover, or by itself when it comes on screen
+function FootSponsor() {
+  const ref = useRef(null); const [lit, setLit] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= 0.99) setLit(true); else if (!e.isIntersecting) setLit(false); }, { threshold: [0, 1] });
+    io.observe(ref.current); return () => io.disconnect();
+  }, []);
+  return <Link ref={ref} to="/sponsor" className={`fsponsor${lit ? " lit" : ""}`}>Sponsor the podcast</Link>;
+}
+
 function Footer() {
   return (
     <footer className="footer"><div className="wrap">
@@ -58,7 +69,8 @@ function Footer() {
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={24} /></a>
           </div></div>
         <div className="flinks">
-          {[["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/about", "About"], ["/contact", "Contact"], ["/sponsor", "Sponsor the podcast"]].map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}
+          {[["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/about", "About"], ["/contact", "Contact"]].map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}
+          <FootSponsor />
         </div>
       </div>
       <div className="fbot"><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span></div>
