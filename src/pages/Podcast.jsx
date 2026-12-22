@@ -83,6 +83,12 @@ export function Podcast() {
     {site.podcastPhoto && <section className="band green"><Reveal className="wrap narrow2">
       <img className="pphoto" src={site.podcastPhoto} alt="Three men recording an episode around a table in the podcast studio, with a poster of hostage Ori Danino" width="1840" height="1427" loading="lazy" />
     </Reveal></section>}
+
+    {/* the listener number comes from site.js > stats (the same number as on the home page) */}
+    <section className="band navy center"><Reveal className="wrap narrow">
+      <h2 className="serif">Stats</h2>
+      <div className="stats">{site.stats.filter(([, l]) => /podcast|listener/i.test(l)).map(([n, l]) => <div key={l}><b className="serif">{n}</b><span>{l}</span></div>)}</div>
+    </Reveal></section>
   </Page>);
 }
 
