@@ -232,14 +232,10 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 /* two bands of the same colour next to each other: a faint gold line between them */
 .band.navy+.band.navy,.band.green+.band.green{border-top:1px solid rgba(217,184,120,.28)}
 
-/* Home page: the podcast heading's gold underline, drawn as you scroll (the pause itself is in Home.jsx) */
-.homepage{position:sticky}
-.podlink{position:relative;display:inline-block;color:inherit;text-decoration:none;padding-bottom:.3em;transition:color .5s}
-.podlink:hover,.podlink.drawn{color:#f5e3b8}.podlink:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
-.uline{position:absolute;left:-3%;right:-3%;bottom:0;height:14px;pointer-events:none}
-.uline::before{content:"";position:absolute;left:3%;right:3%;top:7px;height:1px;background:rgba(217,184,120,.35)}
-.uline svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-12px calc(100% - var(--u,0)*100%) -12px -12px);transition:clip-path .22s linear,filter .8s}
-.uline path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.uline i{position:absolute;left:calc(var(--u,0)*100%);top:calc(var(--y,7)*10%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff6dc;box-shadow:0 0 10px 4px rgba(248,231,180,.85),0 0 28px 10px rgba(217,184,120,.5);opacity:0;transition:left .22s linear,top .22s linear,opacity .35s}
-.podlink.drawing .uline i{opacity:1}.podlink.drawn .uline svg{clip-path:inset(-12px);filter:drop-shadow(0 0 7px rgba(240,208,135,.8))}
-@media(prefers-reduced-motion:reduce){.homepage{position:static}}
+/* Home page: the podcast heading is a link: gold, with an arrow, and a thin underline that draws once when it comes into view */
+.podlink{display:inline-flex;align-items:center;gap:.35em;color:var(--gold);text-decoration:none;transition:color .3s}
+.podlink span{padding-bottom:.12em;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size 1.1s cubic-bezier(.4,0,.2,1) .5s}
+.reveal.in .podlink span{background-size:100% 2px}
+.podlink svg{width:.6em;height:.6em;flex:none;transition:transform .3s}
+.podlink:hover{color:#f5e3b8}.podlink:hover svg{transform:translateX(6px)}.podlink:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.podlink span{background-size:100% 2px;transition:none}}

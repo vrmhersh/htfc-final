@@ -8,42 +8,8 @@ import { Btn, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } fr
 // HOW LONG the poster picture stays on screen before the video fades in over it (seconds):
 const POSTER_SECONDS = 3;
 
-// THE PODCAST HEADING: while its gold underline is being drawn, the page holds still. This is how much scrolling
-// the pause lasts, as a share of the screen height (0 = no pause):
-const UNDERLINE_PAUSE = 0.4;
-
-// The whole home page is "sticky": it stops when the podcast heading reaches the middle of the screen, the underline
-// follows the scrolling, and once it is complete the page moves on. (Not used for people who ask for less motion.)
-function useUnderlinePause() {
-  const hold = useRef(null), page = useRef(null), head = useRef(null);
-  useEffect(() => {
-    const H = hold.current, P = page.current, A = head.current;
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) { A.style.setProperty("--u", 1); return; }
-    let stop = 0, extra = 0, raf = 0;
-    const draw = () => {
-      raf = 0;
-      const u = extra ? Math.min(1, Math.max(0, (-H.getBoundingClientRect().top - stop) / extra)) : 1;
-      A.style.setProperty("--u", u.toFixed(4));
-      A.style.setProperty("--y", (7 * (1 - u) ** 2 + 2 * u * (1 - u) + 6 * u ** 2).toFixed(3)); // height of the curve at the tip
-      A.classList.toggle("drawing", u > 0 && u < 1); A.classList.toggle("drawn", u >= 1);
-    };
-    const measure = () => {
-      const vh = document.documentElement.clientHeight;
-      let y = A.offsetHeight / 2; for (let n = A; n && n !== P; n = n.offsetParent) y += n.offsetTop;
-      stop = Math.min(y - vh * 0.45, P.offsetHeight - vh); // never stops with an empty gap showing under the page
-      extra = stop > 0 ? Math.round(vh * UNDERLINE_PAUSE) : 0;
-      P.style.top = extra ? `${-stop}px` : "auto"; H.style.height = extra ? `${P.offsetHeight + extra}px` : "auto"; draw();
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    const ro = new ResizeObserver(measure); ro.observe(P); measure();
-    addEventListener("scroll", queue, { passive: true }); addEventListener("resize", measure);
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); removeEventListener("scroll", queue); removeEventListener("resize", measure); };
-  }, []);
-  return { hold, page, head };
-}
-
 export default function Home() {
-  useTitle(""); const pin = useUnderlinePause();
+  useTitle("");
   const [i, setI] = useState(0); const [pause, setPause] = useState(false);
   const video = !!site.heroVideo;
   // Poster first: the picture stays for POSTER_SECONDS, then the video starts playing and fades in over it.
@@ -63,7 +29,7 @@ export default function Home() {
   }, [pause, video]);
   const next = upcoming().slice(0, 5);
 
-  return (<div ref={pin.hold}><div ref={pin.page} className="homepage">
+  return (<>
     {/* HERO: background video if site.heroVideo is set, otherwise the slideshow */}
     <section className="hero" onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)}
       style={video && site.heroPoster ? { backgroundImage: `url("${site.heroPoster}")` } : undefined}>
@@ -125,10 +91,9 @@ export default function Home() {
     </Reveal></section>
 
     <section className="band green center"><Reveal className="wrap">
-      <h2 className="serif"><Link to="/podcast" className="podlink" ref={pin.head}>Listen to the podcast
-        <span className="uline" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 7Q50 1 100 6" /></svg><i /></span></Link></h2><Platforms />
+      <h2 className="serif"><Link to="/podcast" className="podlink"><span>Listen to the podcast</span> <ArrowRight aria-hidden="true" /></Link></h2><Platforms />
       <div className="btns mid"><Btn to="/podcast">Play episodes <ArrowRight size={18} /></Btn></div>
     </Reveal></section>
     <Quote />
-  </div></div>);
+  </>);
 }
