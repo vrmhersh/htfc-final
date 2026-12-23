@@ -161,5 +161,14 @@
     "status": "soldout",
     "details": [],
     "note": "Ohel Moshe Shul Tour"
+  },
+  {
+    "id": "menorah-poland-2027",
+    "title": "Poland",
+    "start": "2027-06-28",
+    "end": "2027-07-01",
+    "status": "private",
+    "details": [],
+    "note": "Warsaw, Lublin, Lizhensk, Krakow & Auschwitz"
   }
 ]
