@@ -29,7 +29,7 @@ function Header() {
           {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"}>{t}</NavLink>)}
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
-          <span>With thanks to</span><img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}
+          <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>

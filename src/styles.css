@@ -34,8 +34,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .logo img{height:64px;width:auto;transition:height .35s}.header.scrolled .logo img{height:46px}
 nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0;border-bottom:2px solid transparent;text-shadow:0 1px 6px rgba(0,0,0,.35)}nav a:hover,nav a.active{opacity:1;border-color:var(--gold)}
 .burger{background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
-.thanks{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin-left:auto;opacity:.82;transition:opacity .25s}.thanks:hover{opacity:1}
-.thanks span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;white-space:nowrap}.thanks img{width:96px;height:auto;transition:width .35s}.header.scrolled .thanks img{width:78px}
+.thanks{display:flex;align-items:center;margin-left:auto;opacity:.82;transition:opacity .25s}.thanks:hover{opacity:1}
+.thanks img{width:96px;height:auto;transition:width .35s}.header.scrolled .thanks img{width:78px}
 @media(max-width:360px){.thanks img{width:84px}}
 nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
 @media(min-width:1020px){nav{display:flex;margin-left:auto}.thanks{margin-left:.6rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.18)}.burger{display:none}}
@@ -205,9 +205,9 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 /* ---------- "With thanks to" banner above the footer ---------- */
 .supporter{background:#381731;color:#fff;text-align:center;font-family:"Gill Sans","Gill Sans MT",Lato,"Trebuchet MS",sans-serif}
 .supporter a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem 3rem;padding-top:1rem;padding-bottom:1rem}
-.supporter span{display:block;line-height:1.35}.sby{font-size:.95rem}.sby img{display:block;width:130px;height:auto;margin:.15rem auto 0}
+.supporter span{display:block;line-height:1.35}.supporter .sby{display:flex;align-items:center;gap:1rem;font-size:1.1rem;white-space:nowrap}.sby img{display:block;width:170px;height:auto}
 .stext{flex:0 1 520px;min-width:0}.stext b{display:block;font-weight:400;font-size:1rem}.stext>span{font-size:.85rem;opacity:.85}.stext img{display:block;width:100%;height:auto;margin-top:.55rem}
-@media(max-width:640px){.sby img{width:112px}.stext{flex-basis:100%}.stext b{font-size:.88rem}.stext>span{font-size:.78rem}}
+@media(max-width:640px){.sby img{width:145px}.stext{flex-basis:100%}.stext b{font-size:.88rem}.stext>span{font-size:.78rem}}
 
 /* ---------- gold accents on the Writings page ---------- */
 .writings h2{color:var(--gold);padding-bottom:.8rem;border-bottom:1px solid rgba(217,184,120,.4);position:relative}
