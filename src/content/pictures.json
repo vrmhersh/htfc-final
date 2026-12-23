@@ -390,6 +390,18 @@
    "by": "Igor123121",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Miodowa .street,.. 2026, Warsaw, Poland.jpg": {
+   "src": "/img/places/miodowa-.street-..-2026-warsaw-poland.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Topiel street,. 2026, Warsaw, Poland.jpg": {
+   "src": "/img/places/topiel-street-.-2026-warsaw-poland.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
   }
  },
  "auto": {
@@ -466,11 +478,11 @@
     "caption": "warsaw"
    },
    {
-    "file": "Marszałkowska street.., 2026, Warsaw, Poland.jpg",
+    "file": "Miodowa .street,.. 2026, Warsaw, Poland.jpg",
     "caption": "warsaw"
    },
    {
-    "file": "Kapucyńska Street, Warsaw ,2026.jpg",
+    "file": "Topiel street,. 2026, Warsaw, Poland.jpg",
     "caption": "warsaw"
    }
   ]
