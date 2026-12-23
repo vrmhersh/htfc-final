@@ -252,3 +252,18 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .treg h3{margin:0 0 .3rem;font-size:1.7rem}.treg p{margin:0;opacity:.85}.treg .btns{margin-top:1.2rem}
 @media(max-width:560px){.treg{padding:1.2rem}.treg .btn{width:100%;padding-left:1rem;padding-right:1rem}}
 .treg .tgroup{margin-top:1.1rem;font-size:.95rem}.tgroup a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* full-screen picture viewer (src/Lightbox.jsx) */
+.gallery a{cursor:zoom-in}
+.lbox{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(16,17,30,.96);color:#fff;overflow:hidden}
+.lbox::backdrop{background:rgba(16,17,30,.6)}
+.lbox figure{height:100%;margin:0;padding:3.6rem 5rem 1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem}
+.lbox img{flex:0 1 auto;min-height:0;max-width:100%;object-fit:contain;border-radius:3px;animation:lbin .3s ease}
+.lbox figcaption{flex:none;max-width:46rem;text-align:center;line-height:1.45}.lbox figcaption b{display:block;font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--gold)}
+.lbox figcaption small{display:block;margin-top:.25rem;font-size:.82rem;opacity:.7}
+.lbtn{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(217,184,120,.5);border-radius:50%;background:rgba(16,17,30,.65);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+@media(hover:hover){.lbtn:hover{background:var(--gold);color:var(--ink)}}.lbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lbx{top:12px;right:14px;width:42px;height:42px}.lbprev{left:14px;top:calc(50% - 24px)}.lbnext{right:14px;top:calc(50% - 24px)}
+@keyframes lbin{from{opacity:0}}
+@media(max-width:700px){.lbox figure{padding:4rem .8rem 5rem}.lbprev,.lbnext{top:auto;bottom:16px}.lbprev{left:calc(50% - 60px)}.lbnext{right:calc(50% - 60px)}}
+@media(prefers-reduced-motion:reduce){.lbox img{animation:none}}

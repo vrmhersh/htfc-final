@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
+import { Lightbox } from "./Lightbox.jsx";
 import { site } from "./content/site.js";
 import { tours } from "./content/tours.js";
 import { platforms } from "./content/podcast.js";
@@ -132,37 +133,45 @@ export function Slideshow({ items, label, hint }) {
   );
 }
 
+// A normal click opens the picture viewer; Ctrl/Cmd/Shift-click still opens the picture itself in a new tab.
+const viewer = (open) => (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(); };
+
 /* ---------- picture gallery with captions (region pages) ---------- */
 export function Gallery({ items, hint }) {
-  return (
+  const [at, setAt] = useState(null); const real = items.filter((p) => p.img);
+  return (<>
     <ul className="gallery wall">
       {items.map((p, k) => (
         <li key={k}><figure>
           {p.img
-            ? <a href={p.img} target="_blank" rel="noopener noreferrer" aria-label={`Open picture: ${p.caption || k + 1}`}><img src={p.img} alt={p.caption || ""} loading="lazy" /></a>
+            ? <a href={p.img} onClick={viewer(() => setAt(real.indexOf(p)))} aria-label={`Open picture: ${p.caption || k + 1}`}><img src={p.img} alt={p.caption || ""} loading="lazy" /></a>
             : <Ph label={`Photo ${k + 1}`} hint={k === 0 ? hint : undefined} ratio="4/3" />}
           {p.caption && <figcaption>{p.caption}</figcaption>}
         </figure></li>
       ))}
     </ul>
-  );
+    {at !== null && <Lightbox pics={real.map((p) => ({ src: p.img, caption: p.caption }))} start={at} onClose={() => setAt(null)} />}
+  </>);
 }
 
 /* ---------- pictures from the picture library (src/content/places.js) ---------- */
 // A grid of place pictures with the place name and a caption. A picture that fails to load simply disappears.
 export function PlaceGrid({ pics, names = true }) {
-  const [bad, setBad] = useState([]);
-  return (
+  const [bad, setBad] = useState([]); const [at, setAt] = useState(null);
+  const shown = pics.filter((p) => !bad.includes(p.key));
+  return (<>
     <ul className="gallery places">
-      {pics.filter((p) => !bad.includes(p.key)).map((p) => (
+      {shown.map((p, k) => (
         <li key={p.key}><figure>
-          <a href={p.src(1920)} target="_blank" rel="noopener noreferrer" aria-label={`Open picture: ${p.caption}`}>
+          <a href={p.src(1920)} onClick={viewer(() => setAt(k))} aria-label={`Open picture: ${p.caption || p.place || k + 1}`}>
             <img src={p.src(960)} alt={p.caption} loading="lazy" onError={() => setBad((b) => [...b, p.key])} /></a>
           <figcaption>{names && <b>{p.place}</b>}{p.caption}</figcaption>
         </figure></li>
       ))}
     </ul>
-  );
+    {at !== null && <Lightbox start={at} onClose={() => setAt(null)} pics={shown.map((p) => ({ src: p.src(1920), caption: p.caption, place: names ? p.place : "",
+      credit: p.by ? `Photo: ${p.by}${p.licence ? ` (${p.licence})` : ""}` : "" }))} />}
+  </>);
 }
 // The photographer credits the free-licence pictures require. Your own photos need none, so they are skipped.
 export function Credits({ pics }) {
