@@ -198,5 +198,16 @@
       { "img": "/img/uploads/whatsapp-image-2024-07-04-at-10-40-12-14c4ef.webp", "place": "Lizhensk" }
     ],
     "image": "/img/uploads/remah-synagogue-interior-40-szeroka-street-kazimie-7b4c59.webp"
+  },
+  {
+    "id": "france-wine-tour-2027",
+    "title": "France Wine Tour",
+    "start": "2027-06-01",
+    "end": "2027-06-30",
+    "status": "open",
+    "details": [],
+    "note": "Dates to be advised",
+    "summary": "Wine tasting & Jewish history tour",
+    "places": ["carpentras"]
   }
 ]
