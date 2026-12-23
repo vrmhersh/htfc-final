@@ -312,6 +312,24 @@
    "by": "kallerna",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Vieux-Port de Marseille, France.jpg": {
+   "src": "/img/places/vieux-port-de-marseille-france.jpg",
+   "by": "Clément Bardot",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Place Villeneuve-Bargemon and Hôtel-Dieu, Marseille, 2015 (1).jpg": {
+   "src": "/img/places/place-villeneuve-bargemon-and-hotel-dieu-marseille-2015-1.jpg",
+   "by": "DimiTalen",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "Marseille metro 1.jpg": {
+   "src": "/img/places/marseille-metro-1.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
@@ -340,7 +358,20 @@
    }
   ],
   "tourqay": [],
-  "marseille": [],
+  "marseille": [
+   {
+    "file": "Marseille metro 1.jpg",
+    "caption": "Marseille"
+   },
+   {
+    "file": "Vieux-Port de Marseille, France.jpg",
+    "caption": "Marseille"
+   },
+   {
+    "file": "Place Villeneuve-Bargemon and Hôtel-Dieu, Marseille, 2015 (1).jpg",
+    "caption": "Marseille"
+   }
+  ],
   "calanques": [
    {
     "file": "En-Vau calanque 1.jpg",
