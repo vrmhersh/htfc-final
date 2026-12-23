@@ -30,7 +30,15 @@
     "start": "2027-03-29",
     "end": "2027-04-01",
     "status": "open",
-    "details": [],
+    "details": [
+      "The four day tour will be based around Paris, which will be our main hub, however the itinerary will lead us outside the city too.",
+      "Monday will take us to the magnificent Rue de la Victorie synagogue - the second largest in Europe and the seat of the Chief Rabbi of Paris, with original work from Gustav Eiffel. We also visit the grave of Baron Rothschild in the cemetery where Oscar Wilde & Frederic Chopin are buried.",
+      "Tuesday will see us travel east to Troyes: Rashi’s birthplace and Ramerupt, the village of Rabbeinu Tam & Rashbam as well as the surrounding Champagne region. We will have the opportunity to take a guided tour of a kosher Champagne winery and enjoy a tasting in the grounds of the vineyard.",
+      "We will be accompanied by our two experienced International Speakers & Explorers: Historian Rabbi Aubrey Hersh & Lecturer Rabbi Dr Akiva Tatz who will enlighten, inform and entertain.",
+      "In Paris we will cover the area known as ‘The Pletzel’ which actually has a 600 year Jewish history, as well the Hotel de Ville and the location of the infamous ‘Vikuach’ in 1240 and Napoleon’s Sanhedrin in 1806. We will visit the Musée de l’Armée and also have occasion to sample the city’s most famous sights and enjoy its atmosphere in your own time.",
+      "Thursday will focus on history and art, with a guided visit to Giverny and Monet’s art and Field Marshal Rommel’s hideout.",
+      "We are offering an early bird rate of $2060 p.p. available until 1st December. (excl. flights). The price after that date is $2180 p.p. in a twin room. The single supplement is $445."
+    ],
     "gallery": [
       {
         "img": "/img/uploads/synagogue-de-la-victoire-92cec9.webp",
@@ -53,7 +61,9 @@
         "place": "Île-de-France"
       }
     ],
-    "image": "/img/uploads/davening-by-the-chateau-de-la-roche-guyon-2c457e.webp"
+    "image": "/img/uploads/davening-by-the-chateau-de-la-roche-guyon-2c457e.webp",
+    "note": "8 Spaces Left",
+    "summary": "History, Art, Wine & Torah"
   },
   {
     "id": "provence",
