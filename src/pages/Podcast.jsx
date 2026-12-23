@@ -71,7 +71,8 @@ export function Podcast() {
 
     <section className="band green center"><div className="wrap">
       <Reveal><h2 className="serif">Listen on</h2><Platforms />
-        <p className="phones">{phones.map(([c, n], i) => <span key={c}>{i ? <i aria-hidden="true">  |  </i> : null}{c}: <a href={`tel:${n.replace(/\s/g, "")}`}>{n}</a></span>)}</p>
+        <div className="phones"><h3 className="serif">By Telephone</h3>
+          <p>{phones.map(([c, n]) => <span key={c}>{c}: <a href={`tel:${n.replace(/\s/g, "")}`}>{n}</a></span>)}</p></div>
       </Reveal>
     </div></section>
 

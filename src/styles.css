@@ -98,7 +98,7 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 .eplist li>a{display:grid;place-items:center;width:44px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85)}.eplist li>a:hover{border-color:var(--gold);color:var(--gold)}
 .plat{display:inline-flex;align-items:center;gap:.7rem;min-height:56px;padding:.6rem 1.4rem;background:#fff;color:var(--ink);border-radius:999px;font-weight:600;transition:transform .3s,box-shadow .3s}
 .plat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}.plat svg{flex:none}.plat24{height:28px;width:auto}
-.phones{margin-top:1.8rem;font-size:1.05rem;letter-spacing:.02em}.phones a{text-decoration:underline;text-underline-offset:3px}.phones i{font-style:normal;opacity:.6;white-space:pre}
+.phones i{font-style:normal;opacity:.6;white-space:pre}
 
 /* ---------- lectures ---------- */
 .audios{display:grid;gap:1.6rem;margin-top:1.5rem}.audios figure{margin:0;text-align:center}.audios audio{width:100%;max-width:640px}.audios figcaption{margin-top:.3rem}.soon{display:inline-block;border:1px dashed rgba(255,255,255,.45);padding:.5rem 1.2rem;font-size:.92rem;opacity:.85;margin:0!important}
@@ -267,3 +267,8 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 @keyframes lbin{from{opacity:0}}
 @media(max-width:700px){.lbox figure{padding:4rem .8rem 5rem}.lbprev,.lbnext{top:auto;bottom:16px}.lbprev{left:calc(50% - 60px)}.lbnext{right:calc(50% - 60px)}}
 @media(prefers-reduced-motion:reduce){.lbox img{animation:none}}
+
+/* podcast page: phone numbers to listen by telephone */
+.phones{margin-top:2.6rem}.phones h3{font-size:2rem;margin:0 0 .7rem}
+.phones p{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 3rem;margin:0;font-size:clamp(1.45rem,3.2vw,2rem);font-weight:600;line-height:1.35}
+.phones span{white-space:nowrap}.phones a{color:var(--gold);text-decoration:none}.phones a:hover{text-decoration:underline;text-underline-offset:5px}
