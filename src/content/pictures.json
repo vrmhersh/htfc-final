@@ -330,6 +330,18 @@
    "by": "kallerna",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Port-Miou calanque 2.jpg": {
+   "src": "/img/places/port-miou-calanque-2.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "En-Vau calanque 4.jpg": {
+   "src": "/img/places/en-vau-calanque-4.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
@@ -375,6 +387,14 @@
   "calanques": [
    {
     "file": "En-Vau calanque 1.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "En-Vau calanque 4.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "Port-Miou calanque 2.jpg",
     "caption": "The Calanques"
    }
   ],
