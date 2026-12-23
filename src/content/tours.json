@@ -102,8 +102,16 @@
       "Our maximum is 30 people and the tour is open to any age range. Our accommodation is at a premier brand new hotel, where every guest will be in a suite. The hotel has 2 kosher restaurants on location, which will facilitate our stay. For more details about kashrus or for any food requirements, please email us.",
       "The costs are $2,060 per person in a double room. The single supplement will be $395. This price excludes flights."
     ],
-    "gallery": [{ "img": "/img/uploads/tulips-in-holland-86d0c3.webp", "place": "Holland", "caption": "Tulips" }],
-    "note": "Amsterdam, The Hague & Leiden"
+    "gallery": [
+      { "img": "/img/uploads/tulips-in-holland-86d0c3.webp", "place": "Holland", "caption": "Tulips" },
+      { "img": "/img/uploads/photo-2026-04-28-15-08-55-7a0707.webp", "place": "Oudekerk" },
+      { "img": "/img/uploads/photo-2026-04-29-16-45-03-46a729.webp", "place": "Leiden" },
+      { "img": "/img/uploads/photo-2026-04-29-16-43-11-4cade2.webp", "place": "Manuscripts" },
+      { "img": "/img/uploads/photo-2026-12-23-11-03-22-9a8019.webp", "place": "Charity Box" },
+      { "img": "/img/uploads/egyptian-tombs-in-leiden-3a3fe4.webp", "place": "Egyptian Tomb" }
+    ],
+    "note": "Amsterdam, The Hague & Leiden",
+    "places": ["amsterdam"]
   },
   {
     "id": "worms",
