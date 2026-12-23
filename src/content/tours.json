@@ -147,7 +147,11 @@
     "details": [],
     "places": [],
     "note": "Scholar in Residence",
-    "gallery": [{ "img": "/img/uploads/photo-2026-12-21-21-14-55-b14f1e.webp" }]
+    "gallery": [
+      { "img": "/img/uploads/photo-2026-12-21-21-14-55-b14f1e.webp" },
+      { "img": "/img/uploads/hersh-shabbaton-6029e3.webp" }
+    ],
+    "image": "/img/uploads/hersh-shabbaton-6029e3.webp"
   },
   {
     "id": "baltimore-2027",
