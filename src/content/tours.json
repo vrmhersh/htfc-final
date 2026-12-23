@@ -5,7 +5,8 @@
     "start": "2026-05-10",
     "end": "2026-05-11",
     "status": "open",
-    "details": []
+    "details": [],
+    "episodes": [201, 19, 34]
   },
   {
     "id": "danube-cruise-2026",
@@ -22,7 +23,8 @@
     "start": "2026-11-08",
     "end": "2026-11-12",
     "status": "open",
-    "details": []
+    "details": [],
+    "episodes": [196, 143, 51]
   },
   {
     "id": "paris-beyond",
@@ -63,7 +65,8 @@
     ],
     "image": "/img/uploads/davening-by-the-chateau-de-la-roche-guyon-2c457e.webp",
     "note": "Only 8 Spaces Left ",
-    "summary": "History, Art, Wine & Torah"
+    "summary": "History, Art, Wine & Torah",
+    "episodes": [170, 92, 94, 18]
   },
   {
     "id": "provence",
@@ -83,7 +86,8 @@
     ],
     "summary": "Spend 4 days in the beautiful & historical Provencal area",
     "note": "Only 12 Spaces Left",
-    "places": ["roussillon", "avignon", "carpentras", "montpellier", "calanques"]
+    "places": ["roussillon", "avignon", "carpentras", "montpellier", "calanques"],
+    "episodes": [24, 25, 26, 27]
   },
   {
     "id": "holland",
@@ -111,7 +115,8 @@
       { "img": "/img/uploads/egyptian-tombs-in-leiden-3a3fe4.webp", "place": "Egyptian Tomb" }
     ],
     "note": "Amsterdam, The Hague & Leiden",
-    "places": ["amsterdam"]
+    "places": ["amsterdam"],
+    "episodes": [11, 35, 75]
   },
   {
     "id": "worms",
@@ -120,7 +125,8 @@
     "end": "2027-01-07",
     "status": "open",
     "details": [],
-    "hidden": true
+    "hidden": true,
+    "episodes": [84, 85]
   },
   {
     "id": "philadelphia-2026",
@@ -173,7 +179,8 @@
       { "img": "/img/uploads/img-6084-2c209e.webp", "place": "Yachal Tzedaka Box" }
     ],
     "summary": "2-Day tour",
-    "image": "/img/uploads/warszawa-synagoga-nozykow-03-38e344.webp"
+    "image": "/img/uploads/warszawa-synagoga-nozykow-03-38e344.webp",
+    "episodes": [31, 33]
   },
   {
     "id": "menorah-poland-2027",
@@ -197,7 +204,8 @@
       { "img": "/img/uploads/images-ec4379.webp", "place": "Auschwitz" },
       { "img": "/img/uploads/whatsapp-image-2024-07-04-at-10-40-12-14c4ef.webp", "place": "Lizhensk" }
     ],
-    "image": "/img/uploads/remah-synagogue-interior-40-szeroka-street-kazimie-7b4c59.webp"
+    "image": "/img/uploads/remah-synagogue-interior-40-szeroka-street-kazimie-7b4c59.webp",
+    "episodes": [30, 31, 33]
   },
   {
     "id": "france-wine-tour-2027",
@@ -208,6 +216,7 @@
     "details": [],
     "note": "Dates to be advised",
     "summary": "Wine tasting & Jewish history tour",
-    "places": ["carpentras"]
+    "places": ["carpentras"],
+    "episodes": [184, 185]
   }
 ]

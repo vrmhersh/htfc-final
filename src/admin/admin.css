@@ -144,3 +144,9 @@
 .acalgrid button:hover:not(:disabled){background:#f3e6c8}.acalgrid button:disabled{color:#cfc9bd;cursor:default}
 .acalgrid button.today{box-shadow:inset 0 0 0 1px var(--gold-d)}.acalgrid button.mid{background:#fbf1dc;border-radius:0}
 .acalgrid button.from{background:#f3e6c8}.acalgrid button.sel{background:var(--navy);color:#fff;font-weight:600}
+
+/* podcast episodes on a tour */
+.aeps ol,.aephits{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.4rem}
+.aeps ol li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.45rem .7rem;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+.aeps .tools{flex-wrap:nowrap}.aeps .asearch{max-width:30rem}.aephits{margin:.5rem 0 0;gap:2px}
+.aephits button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;font:inherit;color:inherit;padding:.45rem .6rem;border:0;border-radius:6px;background:none;cursor:pointer}.aephits button:hover{background:#fbf1dc}.aephits svg{flex:none;color:var(--gold-d)}

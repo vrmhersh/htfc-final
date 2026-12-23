@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { Rich } from "../rich.jsx";
+import { MiniPlayer } from "../Player.jsx";
+import { tourEpisodes } from "../episodes.js";
 import { useRef } from "react";
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail } from "lucide-react";
 import { site } from "../content/site.js";
 import { tours } from "../content/tours.js";
 import { regions } from "../content/regions.js";
@@ -91,6 +93,8 @@ export function TourPage() {
   const mine = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g))
     .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: g.place || "", own: true }));
   const grid = [...lib.cards, ...mine];
+  const eps = priv ? [] : tourEpisodes(t); // podcast episodes chosen for this tour
+  let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
     <section className="band navy"><div className="wrap narrow">
@@ -114,18 +118,25 @@ export function TourPage() {
       {(priv || over) && <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>}
     </div></section>
 
-    {!priv && grid.length > 0 && <section className="band green"><div className="wrap">
+    {!priv && grid.length > 0 && <section className={`band ${tone()}`}><div className="wrap">
       <Reveal><h2 className="serif center">Where we go</h2></Reveal>
       <PlaceGrid pics={grid} /><Credits pics={[...lib.banner, ...lib.cards]} />
     </div></section>}
     {/* register interest: after the last photo; the button at the top scrolls down to it */}
-    {open && <section className={`band ${grid.length ? "navy" : "green"}`}><div className="wrap narrow">
+    {open && <section className={`band ${tone()}`}><div className="wrap narrow">
       <div className="treg" id="register" ref={cardRef} tabIndex={-1}><h3 className="serif">{full ? "Join the waiting list" : "Register your interest"}</h3>
             <p>Send us a message and we'll reply with the details. There's no commitment.</p>
             <div className="btns"><Btn href={waLink}><WhatsAppLogo size={20} className="wa-ic dark" /> Message us on WhatsApp</Btn>
               <a className="btn ghost" href={mailLink}><Mail size={18} /> Send an email</a></div>
             <p className="tgroup"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a> for news of future tours.</p></div>
     </div></section>}
-    {!priv && <Voices tour={t} tone={(grid.length > 0) === open ? "green" : "navy"} />}
+    {eps.length > 0 && <section className={`band ${tone()} center`}><div className="wrap narrow">
+      <Reveal><h2 className="serif">{over ? "The history behind this tour" : "Listen before you travel"}</h2>
+        <p className="sub2">From our History for the Curious podcast</p></Reveal>
+      <div className="minis">{eps.map((e) => <MiniPlayer key={e.link} preload="none" src={e.audio} title={`${e.n ? `#${e.n} ` : ""}${e.title}`}
+        sub={e.date ? new Date(e.date).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "Press play to listen"} />)}</div>
+      <div className="btns mid"><Btn to="/podcast" className="ghost">All podcast episodes <ArrowRight size={18} /></Btn></div>
+    </div></section>}
+    {!priv && <Voices tour={t} tone={tone()} />}
   </Page>);
 }

@@ -5,6 +5,7 @@ import { site } from "../content/site.js";
 import { placesFor } from "../match.js";
 import { DatePick, Field, IconBtn, PhotoDrop, RichBox, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
+import { EpisodePicker } from "./EpisodePicker.jsx";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
 import { NewPlaceForm } from "./PlacesTab.jsx";
 
@@ -41,7 +42,7 @@ export function tourProblems(tours) {
 function tidy(t) {
   const out = { ...t };
   for (const k of ["note", "summary", "leaders", "image", "price", "flights"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
-  for (const k of ["prices", "gallery"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
+  for (const k of ["prices", "gallery", "episodes"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
   if (!out.hidden) delete out.hidden; if (!out.priceOnRequest) delete out.priceOnRequest;
   if (!Array.isArray(out.details)) out.details = [];
   return out;
@@ -212,6 +213,11 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
         </li>)}</ul>}
         <datalist id="aplacenames">{placesData.places.map((p) => <option key={p.key} value={p.name} />)}</datalist>
         <PhotoDrop onAdd={(g) => change((cur) => ({ gallery: [...(cur.gallery || []), g] }))} />
+      </section>
+
+      <section className="asec"><h3>Podcast episodes</h3>
+        <p className="anote">Episodes that go with this tour appear on its page as small players under "Listen before you travel". Two to four works best. Leave it empty to show nothing.</p>
+        <EpisodePicker value={t.episodes || []} onChange={(episodes) => change({ episodes })} />
       </section>
     </>}
   </div>);
