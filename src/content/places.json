@@ -210,7 +210,8 @@
         }
       ]
     },
-    { "key": "tourqay", "name": "Tourqay", "country": "England", "match": ["tourqay"] }
+    { "key": "tourqay", "name": "Tourqay", "country": "England", "match": ["tourqay"] },
+    { "key": "warsaw", "name": "warsaw", "country": "poland", "match": ["warsaw"] }
   ],
   "groups": [
     {

@@ -152,5 +152,15 @@
     "details": [],
     "places": [],
     "note": "Bnei Jacob Shaarei Zion "
+  },
+  {
+    "id": "warsaw-and-lublin-2027",
+    "title": "Warsaw & Lublin",
+    "start": "2027-02-28",
+    "end": "2027-03-01",
+    "status": "soldout",
+    "details": [],
+    "note": "Ohel Moshe Shul Tour",
+    "places": ["warsaw"]
   }
 ]
