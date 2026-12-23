@@ -294,6 +294,24 @@
    "by": "Gaspar van Wittel",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Signac - La Calanque edit.jpg": {
+   "src": "/img/places/signac-la-calanque-edit.jpg",
+   "by": "ed by Szilas , edited by Thegreenj",
+   "licence": "Public domain",
+   "licenceUrl": ""
+  },
+  "02 Calanche Piana.jpg": {
+   "src": "/img/places/02-calanche-piana.jpg",
+   "by": "Myrabella",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "En-Vau calanque 1.jpg": {
+   "src": "/img/places/en-vau-calanque-1.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
@@ -321,6 +339,21 @@
     "caption": "Worms"
    }
   ],
-  "tourqay": []
+  "tourqay": [],
+  "marseille": [],
+  "calanques": [
+   {
+    "file": "En-Vau calanque 1.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "Signac - La Calanque edit.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "02 Calanche Piana.jpg",
+    "caption": "The Calanques"
+   }
+  ]
  }
 }
