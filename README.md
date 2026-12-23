@@ -90,7 +90,7 @@ The Tours page shows the upcoming tours, then the past tours, then three picture
 Until a link is added, the spot shows a dashed placeholder labelled with where to put it. When everything is filled in, set `showPlaceholders: false` in `site.js` to hide the labels.
 
 ## Home page video (instead of the slideshow)
-Upload a short, silent-friendly `.mp4` (10 to 20 seconds, under 8 MB is best) to the **`public`** folder, e.g. `public/hero.mp4`, then in `site.js` set `heroVideo: "/hero.mp4"`. Optionally add `heroPoster` (a still picture shown while it loads). Leave `heroVideo` empty to keep the slideshow.
+The banner is a slideshow of pictures and short silent videos, listed in order in `site.js` > `heroSlides`. To add a video, upload a short `.mp4` (10 to 20 seconds, under 8 MB is best) to the **`public`** folder and add a line such as `{ video: "/my-video.mp4", img: "/still-picture.webp" },`. The picture shows while the video loads.
 
 ## Articles and musings: where the files go
 Upload each file into **`public/docs`**. The file name must match the name in `src/content/writings.js` exactly (see `public/docs/README.txt` for the full list). To add a new one, upload it and add one line to `writings.js`.

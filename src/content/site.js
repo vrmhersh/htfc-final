@@ -17,8 +17,17 @@ export const site = {
   whatsapp: "https://chat.whatsapp.com/DY9iLSyR8rI12AVxXi2bs7",
   linkedin: "https://www.linkedin.com/in/rabbi-aubrey-hersh-0135578/",
   whatsappPm: "https://wa.me/18483525744", whatsappPmDisplay: "+1 (848) 352 5744",
-  // HOME VIDEO (optional): put a short .mp4 in the "public" folder (e.g. public/hero.mp4) and set heroVideo: "/hero.mp4". Leave "" to use the slideshow instead.
-  heroVideo: "/hero.mp4", heroPoster: "/hero-poster.webp", heroTitle: "Step In To The Past",
+  // HOME PAGE BANNER: a slideshow of pictures and short silent videos, shown in this order. img = a picture; or video = an .mp4 in
+  // the "public" folder, with img as the still shown while it loads. focus = the part to keep when trimmed (focusPhone on phones).
+  // whole: true shows a tall picture in full beside the heading. Pictures stay 5 seconds; a video plays once to its end.
+  heroTitle: "Step In To The Past",
+  heroSlides: [
+    { img: "/hero-poster.webp", focusPhone: "left center" },
+    { img: "/img/old/header-slider-ifxpxgsxhr.webp", focus: "center 45%" }, // Roussillon
+    { video: "/hero-speaker.mp4", img: "/hero-speaker.webp", focus: "center 30%" },
+    { img: "/img/old/tour-image-4ne0vrzzsnzd.webp", focus: "center" }, // gravestones by the Chasam Sofer
+    { img: "/img/old/tour-image-l81dnjscrfch.webp", focus: "center 60%", whole: true }, // the Rambam
+  ],
   // BANNER IMAGE behind each page title. Paste an image link (e.g. "/img/about.jpg"). Empty = plain colour for now.
   pageImages: { tours: "/img/header-tours.jpg", podcast: "/img/header-podcast.jpg", lectures: "/img/header-lectures.jpg", writings: "/img/header-writings.jpg", testimonials: "/img/header-testimonials.jpg", about: "/img/header-about.jpg", contact: "/img/header-contact.jpg", sponsor: "" },
   // PODCAST PLAYER. By default the Podcast page plays the episodes listed in src/content/podcast.js.
@@ -38,11 +47,6 @@ export const site = {
   privateImage: "",
   privateText: "For all future open tours, please consult further upcoming tours list or contact us by whatsapp +1 (848) 352 5744 or email to: giana.elav@gmail.com.",
   // Home page slideshow: add or remove lines
-  slides: [
-    { img: "/img/old/header-slider-ifxpxgsxhr.webp", text: "Step In To The Past" },
-    { img: "/img/old/header-slider-chjdswsqdy.webp", text: "Walk Through Time" },
-    { img: "/img/old/header-slider-9iwr6zqybn.webp", text: "Bring History To Life" },
-  ],
   images: {
     tours: "/img/old/tours-header-image-pjzufb6nlk.webp",
     writings: "/img/old/writing-header-image-uokss1toof.webp",

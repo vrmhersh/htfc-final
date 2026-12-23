@@ -1,52 +1,62 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, MessageCircle, Image as ImageIcon } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
 import { Btn, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } from "../ui.jsx";
 
-// HOW LONG the poster picture stays on screen before the video fades in over it (seconds):
-const POSTER_SECONDS = 3;
+// HOW LONG each picture stays in the banner (seconds). A video plays once to its end.
+const PICTURE_SECONDS = 5;
+
+// The banner's moving pictures and videos (list: site.js > heroSlides). Each is loaded just before its turn.
+function HeroSlides({ i, setI }) {
+  const slides = site.heroSlides, n = slides.length; const vids = useRef({});
+  const [seen, setSeen] = useState(1); // how many slides may load
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => { // the first picture gets the connection to itself for a moment
+    const id = setTimeout(() => setSeen((x) => Math.max(x, i + 2)), i ? 0 : 1200); return () => clearTimeout(id);
+  }, [i]);
+  useEffect(() => {
+    const v = vids.current[i], next = () => setI((x) => (x + 1) % n);
+    if (still || n < 2) return;
+    let id;
+    if (v) { // play from the start; if the browser won't play it, its still picture shows for the usual time
+      const giveUp = () => { clearTimeout(id); id = setTimeout(next, PICTURE_SECONDS * 1000); };
+      v.currentTime = 0; v.addEventListener("ended", next); id = setTimeout(next, 20000);
+      const p = v.play(); if (p && p.catch) p.catch(giveUp);
+      return () => { clearTimeout(id); v.removeEventListener("ended", next); setTimeout(() => v.pause(), 1500); };
+    }
+    id = setTimeout(next, PICTURE_SECONDS * 1000); return () => clearTimeout(id);
+  }, [i]);
+  return slides.map((s, k) => {
+    const cls = `hslide${s.whole ? " whole" : ""}${k === i ? " on" : ""}`, pos = { "--f": s.focus || "center", "--fp": s.focusPhone || s.focus || "center" };
+    if (k >= seen && k !== i) return <div key={k} className={cls} />;
+    return (<div key={k} className={cls} style={pos} aria-hidden="true">
+      {s.whole && <img className="blur" src={s.img} alt="" />}
+      {s.video ? <video ref={(el) => { vids.current[k] = el; }} src={s.video} poster={s.img} muted playsInline preload="auto" /> : <img className="pic" src={s.img} alt="" />}
+    </div>);
+  });
+}
 
 export default function Home() {
   useTitle("");
-  const [i, setI] = useState(0); const [pause, setPause] = useState(false);
-  const video = !!site.heroVideo;
-  // Poster first: the picture stays for POSTER_SECONDS, then the video starts playing and fades in over it.
-  const vref = useRef(null); const [wait, setWait] = useState(true); const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (!video) return;
-    const id = setTimeout(() => setWait(false), POSTER_SECONDS * 1000); return () => clearTimeout(id);
-  }, [video]);
-  useEffect(() => {
-    if (wait || !vref.current) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // keep the still picture
-    const p = vref.current.play(); if (p && p.catch) p.catch(() => {}); // if the browser blocks playback, the poster simply stays
-  }, [wait]);
-  useEffect(() => {
-    if (pause || video) return;
-    const id = setInterval(() => setI((x) => (x + 1) % site.slides.length), 6000); return () => clearInterval(id);
-  }, [pause, video]);
+  const [i, setI] = useState(0);
   const next = upcoming().slice(0, 5);
 
   return (<>
-    {/* HERO: background video if site.heroVideo is set, otherwise the slideshow */}
-    <section className="hero" onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)}
-      style={video && site.heroPoster ? { backgroundImage: `url("${site.heroPoster}")` } : undefined}>
-      {video
-        ? <video ref={vref} className="herovid" style={{ opacity: !wait && playing ? 1 : 0, transition: "opacity 1.8s ease" }} src={site.heroVideo} poster={site.heroPoster || undefined} onPlaying={() => setPlaying(true)} muted loop playsInline preload="auto" aria-hidden="true" />
-        : site.slides.map((s, k) => <div key={k} className={`slide ${k === i ? "on" : ""}`} style={{ backgroundImage: `url("${s.img}")` }} />)}
+    {/* HERO: the pictures and videos in site.js > heroSlides */}
+    <section className="hero">
+      <HeroSlides i={i} setI={setI} />
       <div className="shade" />
-      {!video && site.showPlaceholders && <span className="phtag"><ImageIcon size={14} aria-hidden="true" /> Optional: a short background video can go here · site.js → heroVideo</span>}
       <div className="wrap hero-in">
         <p className="eyebrow">Rabbi Aubrey Hersh</p>
-        <h1 className="serif">{video ? site.heroTitle : site.slides[i].text}</h1>
+        <h1 className="serif">{site.heroTitle}</h1>
         <p className="sub">Jewish heritage tours, lectures and the History for the Curious podcast.</p>
         <div className="btns">
           <Btn to="/tours">View upcoming tours <ArrowRight size={18} /></Btn>
           <Btn href={site.whatsapp} className="ghost"><MessageCircle size={18} /> Join our WhatsApp group</Btn>
         </div>
-        {!video && <div className="dots">{site.slides.map((_, k) => <button key={k} aria-label={`Slide ${k + 1}`} className={k === i ? "on" : ""} onClick={() => setI(k)} />)}</div>}
+        <div className="dots">{site.heroSlides.map((_, k) => <button key={k} type="button" aria-label={`Banner picture ${k + 1}`} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => setI(k)} />)}</div>
       </div>
     </section>
 
