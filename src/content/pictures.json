@@ -402,6 +402,24 @@
    "by": "Igor123121",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Miodowa street,.. 2026, Warsaw, Poland.jpg": {
+   "src": "/img/places/miodowa-street-..-2026-warsaw-poland.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Wybrzeże Szczecińskie Street., 2026, Warsaw, Poland.jpg": {
+   "src": "/img/places/wybrzeze-szczecinskie-street.-2026-warsaw-poland.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Kruczkowskiego street,.. 2026, Warsaw, Poland.jpg": {
+   "src": "/img/places/kruczkowskiego-street-..-2026-warsaw-poland.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
   }
  },
  "auto": {
@@ -472,6 +490,19 @@
     "caption": "Arles"
    }
   ],
-  "warsaw": []
+  "warsaw": [
+   {
+    "file": "Miodowa street,.. 2026, Warsaw, Poland.jpg",
+    "caption": "warsaw"
+   },
+   {
+    "file": "Kruczkowskiego street,.. 2026, Warsaw, Poland.jpg",
+    "caption": "warsaw"
+   },
+   {
+    "file": "Wybrzeże Szczecińskie Street., 2026, Warsaw, Poland.jpg",
+    "caption": "warsaw"
+   }
+  ]
  }
 }
