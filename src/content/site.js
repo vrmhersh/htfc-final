@@ -14,7 +14,7 @@ export const site = {
   email: "historyforthecurious@gmail.com",
   adminEmail: "giana.elav@gmail.com",
   phone: "+44 7973 178 236",
-  whatsapp: "https://chat.whatsapp.com/FEgoaCOQoyU2VX49SwA8Aw",
+  whatsapp: "https://chat.whatsapp.com/DY9iLSyR8rI12AVxXi2bs7",
   linkedin: "https://www.linkedin.com/in/rabbi-aubrey-hersh-0135578/",
   whatsappPm: "https://wa.me/18483525744", whatsappPmDisplay: "+1 (848) 352 5744",
   // HOME VIDEO (optional): put a short .mp4 in the "public" folder (e.g. public/hero.mp4) and set heroVideo: "/hero.mp4". Leave "" to use the slideshow instead.
