@@ -151,3 +151,7 @@
 .aeps .tools{flex-wrap:nowrap}.aeps .asearch{max-width:30rem}.aephits{margin:.5rem 0 0;gap:2px}
 .aephits button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;font:inherit;color:inherit;padding:.45rem .6rem;border:0;border-radius:6px;background:none;cursor:pointer}.aephits button:hover{background:#fbf1dc}.aephits svg{flex:none;color:var(--gold-d)}
 .aepmode{margin:0 0 .7rem;font-size:.93rem}
+
+/* podcast numbers */
+.anums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem}.anums .acard{display:grid;gap:.7rem;margin:0}.adm .anum{font-size:1.3rem;font-weight:600}
+@media(max-width:700px){.atabs{flex-wrap:wrap}.atabs button{flex:1 1 40%}}

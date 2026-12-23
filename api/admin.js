@@ -12,8 +12,8 @@ import { toFile } from "../src/admin/format.js";
 const REPO = process.env.GITHUB_REPO || "vrmhersh/htfc-final";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
 const API = process.env.GITHUB_API || "https://api.github.com"; // only changed for testing
-const DATA = { tours: "src/content/tours.json", places: "src/content/places.json", testimonials: "src/content/testimonials.json", pictures: "src/content/pictures.json" };
-const EDITABLE = [DATA.tours, DATA.places, DATA.testimonials];
+const DATA = { tours: "src/content/tours.json", places: "src/content/places.json", testimonials: "src/content/testimonials.json", numbers: "src/content/numbers.json", pictures: "src/content/pictures.json" };
+const EDITABLE = [DATA.tours, DATA.places, DATA.testimonials, DATA.numbers];
 const UPLOAD = /^public\/img\/uploads\/[a-z0-9][a-z0-9-]{0,80}\.(webp|jpg|png)$/;
 const COOKIE = "htfc_admin";
 const DAYS = 14;
@@ -112,6 +112,10 @@ function check(path, data) {
   } else if (path === DATA.testimonials) {
     if (!data || !Array.isArray(data.testimonials) || !Array.isArray(data.featuredNames)) bad("The testimonials list is damaged.");
     for (const y of data.testimonials) if (!Number.isInteger(y.year) || !Array.isArray(y.quotes)) bad("A testimonials year is damaged.");
+  } else if (path === DATA.numbers) {
+    const text = (v) => typeof v === "string" && v.length <= 200;
+    if (!data || !text(data.title) || !text(data.week) || !Array.isArray(data.cards) || data.cards.length > 12
+      || !data.cards.every((c) => c && text(c.value) && text(c.label) && text(c.change))) bad("The podcast numbers are damaged.");
   }
 }
 

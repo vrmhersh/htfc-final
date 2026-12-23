@@ -12,6 +12,7 @@
 | **Articles and musings** (the download buttons) | `src/content/writings.js` |
 | **Lectures**: recordings, links, lecture list | `src/content/lectures.js` |
 | **Podcast sponsorship** page wording | `src/content/sponsor.js` |
+| **Podcast numbers** (the cards at the bottom of the podcast page) | the admin page (`/admin`, Podcast numbers), or `src/content/numbers.json` |
 | **Testimonials** | the admin page (`/admin`, Testimonials), or `src/content/testimonials.json` |
 
 ## One-time setup on GitHub (two buttons)
@@ -36,7 +37,7 @@ So a tour called "Paris & Beyond" shows Paris; a summary that lists "Avignon, Ca
 - The photos come from Wikimedia Commons under free licences that require a credit, which the pages show in small print. Please keep the credits.
 
 ## The admin page (/admin)
-A private page on the website itself for **tours**, **places** (with their pictures) and **testimonials**. Open `https://historyforthecurious.com/admin` (or the Vercel address followed by `/admin`) and log in with your password. Make your changes, then press **Save and publish** at the bottom. The website updates in about a minute; pictures for new or skipped places arrive a few minutes after that. Every save is recorded on GitHub ("Saved by <name> on the website's admin page"), so any change can be undone from the history. The page is not linked from the website and search engines are told to ignore it.
+A private page on the website itself for **tours**, **places** (with their pictures), **testimonials** and the **podcast numbers**. Open `https://historyforthecurious.com/admin` (or the Vercel address followed by `/admin`) and log in with your password. Make your changes, then press **Save and publish** at the bottom. The website updates in about a minute; pictures for new or skipped places arrive a few minutes after that. Every save is recorded on GitHub ("Saved by <name> on the website's admin page"), so any change can be undone from the history. The page is not linked from the website and search engines are told to ignore it.
 
 ### Switching it on (one time, about 10 minutes)
 1. **Make a GitHub key.** On GitHub: your picture (top right) > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.

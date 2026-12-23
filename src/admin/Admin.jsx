@@ -9,14 +9,16 @@ import { Ctx } from "./bits.jsx";
 import ToursTab, { tourKey, tourProblems } from "./ToursTab.jsx";
 import PlacesTab from "./PlacesTab.jsx";
 import TestimonialsTab, { quoteProblems } from "./TestimonialsTab.jsx";
+import NumbersTab, { numberProblems } from "./NumbersTab.jsx";
 
-const PATHS = { tours: "src/content/tours.json", places: "src/content/places.json", testimonials: "src/content/testimonials.json" };
-const TABS = [["tours", "Tours"], ["places", "Places"], ["testimonials", "Testimonials"]];
+const PATHS = { tours: "src/content/tours.json", places: "src/content/places.json", testimonials: "src/content/testimonials.json", numbers: "src/content/numbers.json" };
+const TABS = [["tours", "Tours"], ["places", "Places"], ["testimonials", "Testimonials"], ["numbers", "Podcast numbers"]];
 // What actually gets saved: helper fields (starting with _) and empty leftovers are taken out
 const prepare = {
   tours: (ts) => ts.map((t) => Object.fromEntries(Object.entries(t).filter(([k]) => !k.startsWith("_")))),
   places: (d) => ({ ...d, groups: d.groups.filter((g) => g.match.length && g.places.length) }),
   testimonials: (d) => ({ ...d, testimonials: d.testimonials.filter((y) => y.quotes.length) }),
+  numbers: (d) => d,
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -37,6 +39,7 @@ function describe(base, next, dirty) { // the commit message, in plain words
     parts.push(`Places: ${[added.length && `added ${added.join(", ")}`, changed.length && `changed ${changed.join(", ")}`, gone.length && `removed ${gone.join(", ")}`].filter(Boolean).join("; ") || "wider names updated"}`);
   }
   if (dirty.testimonials) parts.push("Testimonials updated");
+  if (dirty.numbers) parts.push(`Podcast numbers: ${next.numbers.week}`);
   return parts.join(". ");
 }
 
@@ -61,11 +64,11 @@ export default function Admin() {
     try {
       const d = await call("load"); setLoadErr("");
       setBase(d);
-      if (!keepDraft) setDraft({ tours: d.files.tours.map((t) => ({ ...t, _k: tourKey() })), places: clone(d.files.places), testimonials: clone(d.files.testimonials) });
+      if (!keepDraft) setDraft({ tours: d.files.tours.map((t) => ({ ...t, _k: tourKey() })), places: clone(d.files.places), testimonials: clone(d.files.testimonials), numbers: clone(d.files.numbers) });
     } catch (e) { if (e.status === 401) setMe(null); else setLoadErr(e.message); }
   }
 
-  const prepared = useMemo(() => draft && { tours: prepare.tours(draft.tours), places: prepare.places(draft.places), testimonials: prepare.testimonials(draft.testimonials) }, [draft]);
+  const prepared = useMemo(() => draft && { tours: prepare.tours(draft.tours), places: prepare.places(draft.places), testimonials: prepare.testimonials(draft.testimonials), numbers: prepare.numbers(draft.numbers) }, [draft]);
   const dirty = useMemo(() => prepared && base ? Object.fromEntries(Object.keys(PATHS).map((k) => [k, !same(prepared[k], base.files[k])])) : {}, [prepared, base]);
   const anyDirty = Object.values(dirty).some(Boolean);
   const tProblems = useMemo(() => draft ? tourProblems(draft.tours) : [], [draft]);
@@ -73,6 +76,7 @@ export default function Admin() {
     ...(dirty.tours ? draft.tours.flatMap((t, i) => tProblems[i].map((p) => `${t.title || "New tour"}: ${p}`)) : []),
     ...(dirty.places ? draft.places.places.filter((p) => !p.name.trim()).map(() => "A place has no name.") : []),
     ...(dirty.testimonials ? quoteProblems(draft.testimonials) : []),
+    ...(dirty.numbers ? numberProblems(draft.numbers) : []),
   ], [draft, dirty, tProblems]);
 
   useEffect(() => { // warn before leaving with unsaved changes
@@ -150,6 +154,7 @@ export default function Admin() {
           setTours={(fn) => setDraft((d) => ({ ...d, tours: typeof fn === "function" ? fn(d.tours) : fn }))} />}
         {draft && tab === "testimonials" && <TestimonialsTab data={draft.testimonials} tours={draft.tours}
           setData={(fn) => setDraft((d) => ({ ...d, testimonials: typeof fn === "function" ? fn(d.testimonials) : fn }))} />}
+        {draft && tab === "numbers" && <NumbersTab data={draft.numbers} setData={(fn) => setDraft((d) => ({ ...d, numbers: fn(d.numbers) }))} />}
       </main>
 
       {draft && <footer className={`asave${anyDirty ? " dirty" : ""}`}>
@@ -159,7 +164,7 @@ export default function Admin() {
             {blocking.length > 0 && <span className="aerr"><AlertTriangle size={15} /> {blocking[0]}{blocking.length > 1 && ` (and ${blocking.length - 1} more)`}</span>}
           </> : <Progress track={track} />}
         </div>
-        {anyDirty && <button type="button" className="abtn ghost" disabled={saving} onClick={() => { if (window.confirm("Undo all the changes you haven't saved?")) setDraft({ tours: base.files.tours.map((t) => ({ ...t, _k: tourKey() })), places: clone(base.files.places), testimonials: clone(base.files.testimonials) }); }}><RotateCcw size={16} /> Undo changes</button>}
+        {anyDirty && <button type="button" className="abtn ghost" disabled={saving} onClick={() => { if (window.confirm("Undo all the changes you haven't saved?")) setDraft({ tours: base.files.tours.map((t) => ({ ...t, _k: tourKey() })), places: clone(base.files.places), testimonials: clone(base.files.testimonials), numbers: clone(base.files.numbers) }); }}><RotateCcw size={16} /> Undo changes</button>}
         <button type="button" className="abtn gold" disabled={!anyDirty || saving || blocking.length > 0} onClick={save}>
           {saving ? <><Loader2 size={18} className="spin" /> Saving…</> : <><Save size={18} /> Save and publish</>}</button>
       </footer>}

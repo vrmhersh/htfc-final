@@ -1,0 +1,10 @@
+{
+  "title": "Our podcast in numbers",
+  "week": "Week of 9th November 2026",
+  "cards": [
+    { "value": "25.6K", "label": "Listens", "change": "" },
+    { "value": "21.2K", "label": "Unique listeners", "change": "+12%" },
+    { "value": "826", "label": "New followers", "change": "+6%" },
+    { "value": "49", "label": "Interactions", "change": "+11%" }
+  ]
+}

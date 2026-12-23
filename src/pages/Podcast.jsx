@@ -5,6 +5,7 @@ import { Player, toggle } from "../Player.jsx";
 import { site } from "../content/site.js";
 import { podcastIntro, podcastSub, featured, guests, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
+import numbers from "../content/numbers.json";
 import { sponsor } from "../content/sponsor.js";
 import { Btn, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
 
@@ -85,10 +86,10 @@ export function Podcast() {
       <img className="pphoto" src={site.podcastPhoto} alt="Three men recording an episode around a table in the podcast studio, with a poster of hostage Ori Danino" width="1840" height="1427" loading="lazy" />
     </Reveal></section>}
 
-    {/* the listener number comes from site.js > stats (the same number as on the home page) */}
-    <section className="band navy center"><Reveal className="wrap narrow">
-      <h2 className="serif">Stats</h2>
-      <div className="stats">{site.stats.filter(([, l]) => /podcast|listener/i.test(l)).map(([n, l]) => <div key={l}><b className="serif">{n}</b><span>{l}</span></div>)}</div>
+    {/* edited on the admin page (Podcast numbers), stored in src/content/numbers.json */}
+    <section className="band navy center"><Reveal className="wrap">
+      <h2 className="serif">{numbers.title}</h2>{numbers.week && <p className="nweek">{numbers.week}</p>}
+      <ul className="ncards">{numbers.cards.filter((c) => c.value.trim()).map((c, k) => <li key={k}><b className="serif">{c.value}</b><span>{c.label}</span>{c.change && <small>{c.change}</small>}</li>)}</ul>
     </Reveal></section>
   </Page>);
 }
