@@ -194,16 +194,6 @@
       "match": ["krakow", "kraków", "cracow", "kazimierz"],
       "pictures": [
         {
-          "file": "Stara Synagoga na krakowskim Kazimierzu, XV w..jpg",
-          "caption": "The Old Synagogue in Kazimierz (15th century)",
-          "by": "Kamil Durda"
-        },
-        {
-          "file": "Inside old synagogue Krakow.JPG",
-          "caption": "Inside the Old Synagogue",
-          "by": "Bart Van den Bosch"
-        },
-        {
           "file": "Krakow - Kazimierz IMG 7531 Stara Synagoga ul Szeroka 24.jpg",
           "caption": "Szeroka Street, Kazimierz",
           "by": "Bjoertvedt"
