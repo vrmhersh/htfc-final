@@ -163,6 +163,7 @@
     "note": "Ohel Moshe Shul Tour",
     "places": [],
     "gallery": [
+      { "img": "/img/uploads/warszawa-synagoga-nozykow-03-38e344.webp" },
       { "img": "/img/uploads/miodowa-street-warsaw-2026-40dd98.webp", "place": "Warsaw" },
       { "img": "/img/uploads/img-4778-573959.webp", "place": "Yeshivas Chachmei Lublin" },
       { "img": "/img/uploads/img-0261-54ee19.webp", "place": "Majdanek" },
@@ -171,7 +172,8 @@
       { "img": "/img/uploads/img-4226-eef71b.webp", "place": "Siddur from Treblinka" },
       { "img": "/img/uploads/img-6084-2c209e.webp", "place": "Yachal Tzedaka Box" }
     ],
-    "summary": "2-Day tour"
+    "summary": "2-Day tour",
+    "image": "/img/uploads/warszawa-synagoga-nozykow-03-38e344.webp"
   },
   {
     "id": "menorah-poland-2027",
