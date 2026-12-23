@@ -6,6 +6,7 @@ import { placesFor } from "../match.js";
 import { DatePick, Field, IconBtn, PhotoDrop, RichBox, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
 import { EpisodePicker } from "./EpisodePicker.jsx";
+import { episodeId, suggestEpisodes } from "../episodes.js";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
 import { NewPlaceForm } from "./PlacesTab.jsx";
 
@@ -42,7 +43,7 @@ export function tourProblems(tours) {
 function tidy(t) {
   const out = { ...t };
   for (const k of ["note", "summary", "leaders", "image", "price", "flights"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
-  for (const k of ["prices", "gallery", "episodes"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
+  for (const k of ["prices", "gallery"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
   if (!out.hidden) delete out.hidden; if (!out.priceOnRequest) delete out.priceOnRequest;
   if (!Array.isArray(out.details)) out.details = [];
   return out;
@@ -216,8 +217,9 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       </section>
 
       <section className="asec"><h3>Podcast episodes</h3>
-        <p className="anote">Episodes that go with this tour appear on its page as small players under "Listen before you travel". Two to four works best. Leave it empty to show nothing.</p>
-        <EpisodePicker value={t.episodes || []} onChange={(episodes) => change({ episodes })} />
+        <p className="anote">Episodes that go with this tour appear on its page as small players under "Listen before you travel". Two to four works best.</p>
+        <EpisodePicker auto={!Array.isArray(t.episodes)} value={(Array.isArray(t.episodes) ? t.episodes : suggestEpisodes(t, { places: placesData.places, groups: placesData.groups, tours: all }).map(episodeId))}
+          onChange={(episodes) => change({ episodes })} />
       </section>
     </>}
   </div>);

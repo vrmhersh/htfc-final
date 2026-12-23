@@ -12,7 +12,7 @@
 //   prices    lines such as { "label": "Per person", "amount": "$2,085" };  flights  "included" or "not included";
 //             priceOnRequest: true  shows "Price on request".  (Older tours may have a single  price  sentence instead.)
 //   gallery   your own photos: { "img": "/img/uploads/photo.webp", "place": "gold place name", "caption": "..." };  image  the banner picture
-//   episodes  podcast episodes to offer on the tour's page, by number, e.g. [201, 196]; leave it out for none
+//   episodes  podcast episodes to offer on the tour's page, by number, e.g. [201, 196]; leave it out to match them automatically, or [] for none
 //   places    which places' pictures to show, e.g. ["paris", "amsterdam"]; leave it out to pick them from the
 //             heading and description automatically, or [] for none. Places live in places.json.
 // PRIVATE tours (status "private") automatically show the shared private picture and sentence (site.js).

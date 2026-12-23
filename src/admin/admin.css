@@ -150,3 +150,4 @@
 .aeps ol li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.45rem .7rem;background:var(--soft);border:1px solid var(--line);border-radius:6px}
 .aeps .tools{flex-wrap:nowrap}.aeps .asearch{max-width:30rem}.aephits{margin:.5rem 0 0;gap:2px}
 .aephits button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;font:inherit;color:inherit;padding:.45rem .6rem;border:0;border-radius:6px;background:none;cursor:pointer}.aephits button:hover{background:#fbf1dc}.aephits svg{flex:none;color:var(--gold-d)}
+.aepmode{margin:0 0 .7rem;font-size:.93rem}

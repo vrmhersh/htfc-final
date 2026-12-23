@@ -7,11 +7,15 @@ import { IconBtn } from "./bits.jsx";
 import { move } from "./api.js";
 
 const name = (e) => `${e.n ? `#${e.n} ` : ""}${e.title}`;
-export function EpisodePicker({ value, onChange }) {
+// auto = nothing chosen by hand yet: "value" is the automatic choice, and any change turns it into your own list.
+export function EpisodePicker({ value, onChange, auto }) {
   const [q, setQ] = useState("");
   const words = norm(q).trim().split(/\s+/).filter(Boolean);
   const hits = words.length ? allEpisodes.filter((e) => e.audio && !value.includes(episodeId(e)) && words.every((w) => norm(name(e)).includes(w))) : [];
   return (<div className="aeps">
+    <p className="aepmode">{auto ? (value.length ? <><b>Chosen automatically</b> from the tour's places and heading. Change anything below to make it your own list.</>
+        : <><b>No matching episodes found yet.</b> They are looked for by the tour's places and heading. You can also add your own below.</>)
+      : <><b>Your own list.</b>{!value.length && " It's empty, so the section won't show on the tour page."} <button type="button" className="alink" onClick={() => onChange(undefined)}>Choose automatically instead</button></>}</p>
     {value.length > 0 && <ol>{value.map((id, k) => { const e = findEpisode(id); return <li key={id}>
       <span>{e ? name(e) : `Episode ${id} (not found, so it won't show)`}</span>
       <span className="tools">

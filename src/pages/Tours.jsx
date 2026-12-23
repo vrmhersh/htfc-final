@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { Rich } from "../rich.jsx";
 import { MiniPlayer } from "../Player.jsx";
 import { tourEpisodes } from "../episodes.js";
+import { places, groups } from "../content/places.js";
 import { useRef } from "react";
 import { ArrowDown, ArrowRight, Mail } from "lucide-react";
 import { site } from "../content/site.js";
@@ -93,7 +94,7 @@ export function TourPage() {
   const mine = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g))
     .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: g.place || "", own: true }));
   const grid = [...lib.cards, ...mine];
-  const eps = priv ? [] : tourEpisodes(t); // podcast episodes chosen for this tour
+  const eps = priv ? [] : tourEpisodes(t, { places, groups, tours }); // podcast episodes: chosen on the admin page, otherwise matched automatically
   let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint={priv ? "site.js → privateImage (shared by all private tours)" : "this tour's image in src/content/tours.js"}>
