@@ -18,9 +18,8 @@ export default function Contact() {
         <h2 className="serif">Get in touch</h2>
         <p className="lead2">Whether you are enquiring about a heritage tour, arranging a speaking engagement or exploring a podcast sponsorship, we would love to hear from you. Reach us directly below.</p>
         <ul className="clist">
-          <li><Mail size={20} /><span>Email: <a href={mail(site.email)}>{site.email}</a></span></li>
-          <li><Mail size={20} /><span>Speaking arrangements: <a href={mail(site.email)}>{site.email}</a></span></li>
-          <li><Mail size={20} /><span>Admin: <a href={mail(site.adminEmail)}>{site.adminEmail}</a></span></li>
+          <li><Mail size={20} /><span>Email / Speaking arrangements: <a href={mail(site.email)}>{site.email}</a></span></li>
+          <li><Mail size={20} /><span>Admin / Tours: <a href={mail(site.adminEmail)}>{site.adminEmail}</a></span></li>
           <li><Phone size={20} /><span>Phone: <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></span></li>
           <li><WhatsAppLogo size={22} /><span><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a></span></li>
           <li><WhatsAppLogo size={22} /><span>Message us on WhatsApp: <a href={site.whatsappPm} target="_blank" rel="noopener noreferrer">{site.whatsappPmDisplay}</a></span></li>
