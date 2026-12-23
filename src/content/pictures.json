@@ -360,6 +360,24 @@
    "by": "Alberto-g-rovi",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Warsaw 07-13 img29 View from Palace of Culture and Science.jpg": {
+   "src": "/img/places/warsaw-07-13-img29-view-from-palace-of-culture-and-science.jpg",
+   "by": "A.Savin",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Warszawa - synagoga z Gwoźdźca 2.JPG": {
+   "src": "/img/places/warszawa-synagoga-z-gwozdzca-2.jpg",
+   "by": "Pudelek",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Miodowa Street Warsaw 2026.jpg": {
+   "src": "/img/places/miodowa-street-warsaw-2026.jpg",
+   "by": "Igor123121",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
   }
  },
  "auto": {
@@ -430,6 +448,19 @@
     "caption": "Arles"
    }
   ],
-  "warsaw": []
+  "warsaw": [
+   {
+    "file": "Warsaw 07-13 img29 View from Palace of Culture and Science.jpg",
+    "caption": "warsaw"
+   },
+   {
+    "file": "Warszawa - synagoga z Gwoźdźca 2.JPG",
+    "caption": "warsaw"
+   },
+   {
+    "file": "Miodowa Street Warsaw 2026.jpg",
+    "caption": "warsaw"
+   }
+  ]
  }
 }
