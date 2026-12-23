@@ -175,7 +175,7 @@
   },
   {
     "id": "menorah-poland-2027",
-    "title": "Poland",
+    "title": "Poland (private tour)",
     "start": "2027-06-28",
     "end": "2027-07-01",
     "status": "open",
@@ -184,16 +184,12 @@
     "summary": "Menorah High Girls School",
     "places": [],
     "gallery": [
-      {
-        "img": "/img/uploads/krakow-kazimierz-img-7531-stara-synagoga-ul-szerok-1888fb.webp",
-        "place": "Krakow"
-      },
       { "img": "/img/uploads/miodowa-street-warsaw-2026-042641.webp", "place": "Warsaw" },
       { "img": "/img/uploads/img-0162-d377ae.webp", "place": "Belzec" },
       { "img": "/img/uploads/img-4778-ff3d91.webp", "place": "Yeshivas Chachmei Lublin" },
-      { "img": "/img/uploads/img-4180-7b9464.webp", "place": "Former Jewish Quarter" },
-      { "img": "/img/uploads/img-0261-97bee7.webp", "place": "Majdanek" },
-      { "img": "/img/uploads/img-1668-c665d6.webp", "place": "Oneg Shabbos Archive" }
+      { "img": "/img/uploads/img-1668-c665d6.webp", "place": "Oneg Shabbos Archive" },
+      { "img": "/img/uploads/whatsapp-image-2024-07-04-at-10-40-12-4a599e.webp", "place": "Lizhensk" },
+      { "img": "/img/uploads/images-ec4379.webp", "place": "Auschwitz" }
     ]
   }
 ]
