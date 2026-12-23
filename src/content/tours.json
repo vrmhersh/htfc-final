@@ -155,7 +155,7 @@
   },
   {
     "id": "warsaw-and-lublin-2027",
-    "title": "Warsaw, Treblinka, Gur, Majdanek & Lublin",
+    "title": "2-Day tour",
     "start": "2027-02-28",
     "end": "2027-03-01",
     "status": "soldout",
@@ -169,7 +169,8 @@
       { "img": "/img/uploads/img-9150-5ad9d1.webp", "place": "Treblinka" },
       { "img": "/img/uploads/img-1668-022850.webp", "place": "Oneg Shabbos Archive" },
       { "img": "/img/uploads/img-4226-eef71b.webp", "place": "Siddur from Treblinka" }
-    ]
+    ],
+    "summary": "Warsaw, Gur, Treblinka, Lublin & Majdanek"
   },
   {
     "id": "menorah-poland-2027",
@@ -179,5 +180,13 @@
     "status": "private",
     "details": [],
     "note": "Warsaw, Lublin, Lizhensk, Krakow & Auschwitz"
+  },
+  {
+    "id": "poland-2027",
+    "title": "Poland",
+    "start": "2027-06-28",
+    "end": "2027-07-01",
+    "status": "private",
+    "details": []
   }
 ]
