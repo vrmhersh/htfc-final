@@ -161,7 +161,15 @@
     "status": "soldout",
     "details": [],
     "note": "Ohel Moshe Shul Tour",
-    "places": ["warsaw"]
+    "places": ["warsaw"],
+    "gallery": [
+      { "img": "/img/uploads/img-4778-573959.webp", "place": "Yeshivas Chachmei Lublin" },
+      { "img": "/img/uploads/img-6084-2c209e.webp", "place": "Yachal Tzedaka Box" },
+      { "img": "/img/uploads/img-0261-54ee19.webp", "place": "Majdanek" },
+      { "img": "/img/uploads/img-9150-5ad9d1.webp", "place": "Treblinka" },
+      { "img": "/img/uploads/img-1668-022850.webp", "place": "Oneg Shabbos Archive" },
+      { "img": "/img/uploads/img-4226-eef71b.webp", "place": "Siddur from Treblinka" }
+    ]
   },
   {
     "id": "menorah-poland-2027",
