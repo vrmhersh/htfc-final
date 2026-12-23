@@ -59,15 +59,15 @@
         }
       ]
     },
-    {
-      "key": "arles",
-      "name": "Arles",
-      "country": "France",
-      "match": ["arles"],
-      "pictures": [{ "file": "Les Arènes d'Arles.jpg", "caption": "The Roman amphitheatre", "by": "Oakenchips" }]
-    },
+    { "key": "arles", "name": "Arles", "country": "France", "match": ["arles"] },
     { "key": "marseille", "name": "Marseille", "country": "France", "match": ["marseille", "marseilles"] },
-    { "key": "calanques", "name": "The Calanques", "country": "France", "match": ["calanques", "calanque"] },
+    {
+      "key": "calanques",
+      "name": "The Calanques",
+      "country": "France",
+      "match": ["calanques", "calanque"],
+      "skip": ["02 Calanche Piana.jpg", "Signac - La Calanque edit.jpg"]
+    },
     {
       "key": "amsterdam",
       "name": "Amsterdam",
