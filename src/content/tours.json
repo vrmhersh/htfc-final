@@ -121,7 +121,9 @@
     "end": "2027-01-11",
     "status": "open",
     "details": [],
-    "places": []
+    "places": [],
+    "note": "Scholar in Residence",
+    "gallery": [{ "img": "/img/uploads/photo-2026-12-21-21-14-55-e82c2c.webp" }]
   },
   {
     "id": "baltimore-2027",
