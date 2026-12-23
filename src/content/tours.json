@@ -78,13 +78,13 @@
       "**Price:** $2,085 per person (flights not included; single supplement $475)"
     ],
     "gallery": [
-      { "img": "/img/old/upcoming-tour-7k9uglcj8h.webp" },
-      { "img": "/img/old/upcoming-tour-krlmcigc6f.webp" },
-      { "img": "/img/old/upcoming-tour-lo6twqbhwj.webp", "caption": "collosuem" },
-      { "img": "/img/old/upcoming-tour-bxuzevu3gu.webp" }
+      { "img": "/img/old/upcoming-tour-7k9uglcj8h.webp", "place": "Calanques" },
+      { "img": "/img/old/upcoming-tour-krlmcigc6f.webp", "place": "Marseille" },
+      { "img": "/img/old/upcoming-tour-lo6twqbhwj.webp", "place": "Arles" }
     ],
     "image": "/img/old/upcoming-tour-7k9uglcj8h.webp",
-    "summary": "Spend 4 days in the beautiful & historical Provencal area"
+    "summary": "Spend 4 days in the beautiful & historical Provencal area",
+    "note": "Only 12 Spaces Left"
   },
   {
     "id": "holland",

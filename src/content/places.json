@@ -23,11 +23,6 @@
           "file": "Roussillon - Sentier des Ocres 22.jpg",
           "caption": "Sentier des Ocres, the ochre trail",
           "by": "Christophe.Finot"
-        },
-        {
-          "file": "Roussillon sentier des ocres2.JPG",
-          "caption": "The ochre cliffs of Roussillon",
-          "by": "G CHP"
         }
       ]
     },
@@ -41,8 +36,7 @@
           "file": "Avignon Palais des Papes vu du pont Saint-Bénézet.jpg",
           "caption": "The Palais des Papes seen from the Pont Saint-Bénézet",
           "by": "François de Dijon"
-        },
-        { "file": "Pont Saint-Bénézet (Avignon).jpg", "caption": "Pont Saint-Bénézet, the Pont d’Avignon" }
+        }
       ]
     },
     {
@@ -50,13 +44,7 @@
       "name": "Carpentras",
       "country": "France",
       "match": ["carpentras"],
-      "pictures": [
-        { "file": "Carpentras synagogue 02.jpg", "caption": "The synagogue of Carpentras" },
-        {
-          "file": "Synagogue de Carpentras - salle de prière 1.jpg",
-          "caption": "Prayer hall of the Carpentras synagogue"
-        }
-      ]
+      "pictures": [{ "file": "Carpentras synagogue 02.jpg", "caption": "The synagogue of Carpentras" }]
     },
     {
       "key": "montpellier",
@@ -68,8 +56,7 @@
           "file": "Montpellier Place de la Comédie.jpg",
           "caption": "Place de la Comédie",
           "by": "Wolfgang Staudt"
-        },
-        { "file": "Montpellier Place de la Comédie Opéra 1.jpg", "caption": "The Opéra Comédie" }
+        }
       ]
     },
     {
@@ -77,39 +64,10 @@
       "name": "Arles",
       "country": "France",
       "match": ["arles"],
-      "pictures": [
-        { "file": "Les Arènes d'Arles.jpg", "caption": "The Roman amphitheatre", "by": "Oakenchips" },
-        { "file": "Arles Amphitheatre, Arles, France.jpg", "caption": "Arles Amphitheatre", "by": "Bokeby" }
-      ]
+      "pictures": [{ "file": "Les Arènes d'Arles.jpg", "caption": "The Roman amphitheatre", "by": "Oakenchips" }]
     },
-    {
-      "key": "marseille",
-      "name": "Marseille",
-      "country": "France",
-      "match": ["marseille", "marseilles"],
-      "pictures": [
-        {
-          "file": "Notre Dame de la Garde.jpg",
-          "caption": "Notre-Dame de la Garde seen from the Vieux-Port",
-          "by": "Benh LIEU SONG"
-        },
-        { "file": "Marseille - Vieux-Port2.jpg", "caption": "The Vieux-Port", "by": "Tiia Monto" }
-      ]
-    },
-    {
-      "key": "calanques",
-      "name": "The Calanques",
-      "country": "France",
-      "match": ["calanques", "calanque"],
-      "pictures": [
-        { "file": "Calanque d'En Vau-Cassis.jpg", "caption": "Calanque d’En-Vau" },
-        {
-          "file": "MARSEILLE CALANQUE D'EN VAU.jpg",
-          "caption": "Calanques National Park",
-          "by": "Dolorette BERNARD"
-        }
-      ]
-    },
+    { "key": "marseille", "name": "Marseille", "country": "France", "match": ["marseille", "marseilles"] },
+    { "key": "calanques", "name": "The Calanques", "country": "France", "match": ["calanques", "calanque"] },
     {
       "key": "amsterdam",
       "name": "Amsterdam",
