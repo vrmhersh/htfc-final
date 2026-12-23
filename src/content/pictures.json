@@ -342,6 +342,24 @@
    "by": "kallerna",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Arles - hall Mairie.jpg": {
+   "src": "/img/places/arles-hall-mairie.jpg",
+   "by": "Marianne Casamance",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Detail Arles Roman Arena.jpg": {
+   "src": "/img/places/detail-arles-roman-arena.jpg",
+   "by": "Didier Devèze",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Arles sur tech-2009 (3).JPG": {
+   "src": "/img/places/arles-sur-tech-2009-3.jpg",
+   "by": "Alberto-g-rovi",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  },
  "auto": {
@@ -398,6 +416,19 @@
     "caption": "The Calanques"
    }
   ],
-  "arles": []
+  "arles": [
+   {
+    "file": "Arles - hall Mairie.jpg",
+    "caption": "Arles"
+   },
+   {
+    "file": "Detail Arles Roman Arena.jpg",
+    "caption": "Arles"
+   },
+   {
+    "file": "Arles sur tech-2009 (3).JPG",
+    "caption": "Arles"
+   }
+  ]
  }
 }
