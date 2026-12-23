@@ -21,16 +21,30 @@ function Header() {
     const on = () => setScrolled(window.scrollY > 30); on();
     window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);
   }, []);
+  const bar = useRef(null), burger = useRef(null);
+  useEffect(() => { // while the phone menu is open: Escape, or a tap outside the header, closes it
+    if (!open) return;
+    const key = (e) => { if (e.key === "Escape") { setOpen(false); burger.current.focus(); } };
+    const tap = (e) => {
+      if (bar.current.contains(e.target)) return;
+      setOpen(false); // and that tap does nothing else, so it can't open a link by accident
+      const swallow = (c) => { c.preventDefault(); c.stopPropagation(); };
+      document.addEventListener("click", swallow, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener("click", swallow, true), 400);
+    };
+    document.addEventListener("keydown", key); document.addEventListener("pointerdown", tap);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", tap); };
+  }, [open]);
   return (
-    <header className={`header${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
+    <header ref={bar} className={`header${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
       <div className="bar">
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
-          {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"}>{t}</NavLink>)}
+          {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
           <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}
-        <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <button ref={burger} type="button" className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>
   );
