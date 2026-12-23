@@ -77,7 +77,6 @@
     "start": "2027-05-17",
     "end": "2027-05-20",
     "status": "open",
-    "summary": "Sentier des Ocres, Avignon, Carpentras, Vauvert, Montpellier, Arles and Marseille, ending with a private boat tour of the Calanques.",
     "details": [
       "Monday 17th – Thursday 20th May 2027.",
       "Stunning Sentier des Ocres, medieval Avignon, ancient Carpentras and the village of Vauvert. We will also visit historic Montpellier, Roman remains in Arles and the magnificent shul in Marseille. And an exclusive private boat tour of the Calanques.",
@@ -90,7 +89,8 @@
       { "img": "/img/old/upcoming-tour-lo6twqbhwj.webp", "caption": "collosuem" },
       { "img": "/img/old/upcoming-tour-bxuzevu3gu.webp" }
     ],
-    "image": "/img/old/upcoming-tour-7k9uglcj8h.webp"
+    "image": "/img/old/upcoming-tour-7k9uglcj8h.webp",
+    "summary": "Spend 4 days in the beautiful & historical Provencal area"
   },
   {
     "id": "holland",
