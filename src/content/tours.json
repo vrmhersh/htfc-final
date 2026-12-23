@@ -155,12 +155,13 @@
   },
   {
     "id": "warsaw-and-lublin-2027",
-    "title": "Warsaw & Lublin",
+    "title": "Warsaw, Treblinka, Gur, Majdanek & Lublin",
     "start": "2027-02-28",
     "end": "2027-03-01",
     "status": "soldout",
     "details": [],
-    "note": "Ohel Moshe Shul Tour"
+    "note": "Ohel Moshe Shul Tour",
+    "places": ["warsaw"]
   },
   {
     "id": "menorah-poland-2027",
