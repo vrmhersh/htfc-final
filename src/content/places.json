@@ -151,16 +151,6 @@
           "file": "Karlův most z Kampy.JPG",
           "caption": "Charles Bridge from Malá Strana",
           "by": "David Sedlecký"
-        },
-        {
-          "file": "Staronová synagoga 1.jpg",
-          "caption": "The Old New Synagogue (Altneuschul) at night",
-          "by": "Karelj"
-        },
-        {
-          "file": "Staronová synagoga, interiér.jpg",
-          "caption": "Inside the Old New Synagogue",
-          "by": "Jim Milles"
         }
       ]
     },
@@ -169,23 +159,14 @@
       "name": "Vienna",
       "country": "Central Europe",
       "match": ["vienna", "wien"],
-      "pictures": [
-        { "file": "Stadttempel interieur.jpg", "caption": "Inside the Stadttempel, Vienna’s main synagogue" },
-        { "file": "Wiener Stadttempel - Innenraum.jpg", "caption": "The Stadttempel (1826)" }
-      ]
+      "pictures": [{ "file": "Stadttempel interieur.jpg", "caption": "Inside the Stadttempel, Vienna’s main synagogue" }]
     },
     {
       "key": "budapest",
       "name": "Budapest",
       "country": "Central Europe",
       "match": ["budapest"],
-      "pictures": [
-        { "file": "Synagoge Budapest 2014.jpg", "caption": "The Dohány Street Synagogue", "by": "Choinowski" },
-        {
-          "file": "Dohány Street Synagogue in Pest, Budapest - Hungary (5132509510).jpg",
-          "caption": "Inside the Dohány Street Synagogue"
-        }
-      ]
+      "pictures": [{ "file": "Synagoge Budapest 2014.jpg", "caption": "The Dohány Street Synagogue", "by": "Choinowski" }]
     },
     {
       "key": "krakow",
