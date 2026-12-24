@@ -1,4 +1,4 @@
-// "Advanced options" at the bottom of a tour: one tick box. Unticked, the tour page is a regular one and nothing here is used.
+// "Summary strip" at the bottom of a tour: one tick box. Unticked, the tour page is a regular one and nothing here is used.
 // Ticked, the summary strip opens up. The description itself is never changed or moved.
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
@@ -18,10 +18,9 @@ export function Advanced({ t, change, places }) {
   const said = on ? detect(t, places).dates : null, kept = !on && t.glance;
   return (<section className={`asec aadv${on ? " open" : ""}`}>
     <label className="aadvtick"><input type="checkbox" checked={on} onChange={(e) => tick(e.target.checked)} />
-      <span><b>Advanced options</b><small>{on ? "On: this tour has a summary strip. Untick to go back to a regular tour page."
+      <span><b>Summary strip</b><small>{on ? "On: this tour has a summary strip. Untick to go back to a regular tour page."
         : kept ? "Off: this is a regular tour page. What you filled in before is kept, and comes back if you tick this." : "Off: this is a regular tour page. Tick to add a summary strip."}</small></span></label>
     {on && <div className="aadvin">
-      <h3>Summary strip</h3>
       <p className="anote">{read && <b>Filled in from your description. Please check each box. </b>}Shown across the top of the tour page. The dates and the price come from the sections above. Empty a box to leave it out. Your description stays as it is.</p>
       {said && t.start && (said.start !== t.start || said.end !== t.end) && <div className="abox bad"><AlertTriangle size={18} /><div>The description gives different dates from the ones at the top of this tour. Please check which are right.</div></div>}
       <div className="agrid">

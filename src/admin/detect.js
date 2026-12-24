@@ -1,4 +1,4 @@
-// Reads a tour's own words and suggests what to put in the summary strip (Advanced options > "Turn on and fill in").
+// Reads a tour's own words and suggests what to put in the summary strip (the Summary strip tick box).
 // It only looks for patterns, so its suggestions are always shown for you to check.
 import { norm } from "../match.js";
 

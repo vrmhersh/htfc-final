@@ -97,7 +97,7 @@ export function TourPage() {
   const grid = [...lib.cards, ...mine];
   const eps = tourEpisodes(t, { places, groups, tours }); // podcast episodes: chosen on the admin page, otherwise matched automatically
   let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
-  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.cost;
+  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || (t.cost && !t.cost.off);
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint="this tour's image in src/content/tours.js">
     <section className="band navy">{hasGlance(t) && <div className="wrap"><Glance t={t} /></div>}<div className="wrap narrow">
       {hasGlance(t) ? <p className="eyebrow pillsonly"><Status t={{ ...t, note: t.note && room(t) && norm(t.note.trim()) === norm(room(t)) ? "" : t.note }} /></p> : <p className="eyebrow">{dates(t)} <Status t={t} /></p>}

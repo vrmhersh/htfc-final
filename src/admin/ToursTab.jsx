@@ -44,7 +44,7 @@ function tidy(t) {
   const out = { ...t };
   for (const k of ["note", "summary", "leaders", "image"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
   if (Array.isArray(out.gallery) && !out.gallery.length) delete out.gallery;
-  if (out.cost) { out.cost = Object.fromEntries(Object.entries(out.cost).filter(([, v]) => v)); if (!out.cost.earlyBird) { delete out.cost.earlyPrice; delete out.cost.earlyUntil; } if (!Object.keys(out.cost).length) delete out.cost; }
+  if (out.cost) { out.cost = Object.fromEntries(Object.entries(out.cost).filter(([, v]) => v)); if (!out.cost.earlyBird) { delete out.cost.earlyPrice; delete out.cost.earlyUntil; } if (!Object.keys(out.cost).some((k) => k !== "off")) delete out.cost; }
   if (out.glance) { out.glance = Object.fromEntries(Object.entries(out.glance).filter(([, v]) => v)); if (!Object.keys(out.glance).length) delete out.glance; }
   if (!out.advanced) delete out.advanced;
   if (!out.hidden) delete out.hidden;
@@ -78,7 +78,7 @@ export default function ToursTab({ tours, setTours, publishedIds, placesData, se
     return next;
   }));
   const add = (t) => { setTours((ts) => [...ts, t]); setSel(t._k); setTimeout(() => (innerWidth < 960 ? document.querySelector(".aedit")?.scrollIntoView({ behavior: "smooth" }) : window.scrollTo({ top: 0, behavior: "smooth" })), 50); };
-  const newTour = () => add({ _k: tourKey(), _auto: true, id: "", title: "", start: "", end: "", status: "open", details: [] });
+  const newTour = () => add({ _k: tourKey(), _auto: true, id: "", title: "", start: "", end: "", status: "open", details: [], cost: {} });
 
   return (<div className="atours">
     <aside className="alist">
