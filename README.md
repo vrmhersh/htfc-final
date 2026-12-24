@@ -33,7 +33,7 @@ So a tour called "Paris & Beyond" shows Paris; a summary that lists "Avignon, Ca
 - **New place, no picture hunting:** on the admin page, Places > Add a place (or, while editing a tour, "A place that isn't in the list"). After you save, the Save pictures helper finds up to three good free-licence photos for it and saves them.
 - **Don't like an automatic picture?** Press Skip under it and save: it is replaced on the helper's next run.
 - **Your own photo:** Places > that place > Add your own photo. It becomes the place's main picture.
-- **Per tour:** on the tour, "Places and their pictures" lets you find the places automatically, choose them yourself, or switch them off. Star one of the tour's own photos to make it the first banner picture; the tour's other photos and the place pictures follow it.
+- **Per tour:** on the tour, "Places and their pictures" lets you find the places automatically or switch them off. Star one of the tour's own photos to make it the first banner picture; the tour's other photos and the place pictures follow it.
 - The photos come from Wikimedia Commons under free licences that require a credit, which the pages show in small print. Please keep the credits.
 
 ## The admin page (/admin)
@@ -65,7 +65,7 @@ On the admin page (Testimonials), the star chooses the three shown on the home p
 On the admin page, press **New tour**, fill in the boxes and press **Save and publish**. The admin page explains each box.
 - Tours sort themselves by start date, and move to "Past tours" by themselves after the end date.
 - **Every tour gets its own web page automatically** (`/tours/your-address`). The address is made from the heading and year.
-- Status: Open, Sold out, Waiting list or Private. Tick "Hide this tour" to keep it as a draft.
+- Status: Open, Sold out/Waiting list or Private. Tick "Hide this tour" to keep it as a draft.
 - **Private tours** show their description, photos and podcast episodes like any other tour. Instead of the "Register your interest" card they show a private-trip message (`site.js`: `privateTitle` and `privateText`).
 - You can still edit `src/content/tours.json` by hand on GitHub. Keep the quotes and commas exactly as they are; `src/content/tours.js` explains each part.
 

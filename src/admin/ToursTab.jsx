@@ -11,7 +11,7 @@ import { episodeId, suggestEpisodes } from "../episodes.js";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
 import { NewPlaceForm } from "./PlacesTab.jsx";
 
-const STATUS = [["open", "Open"], ["soldout", "Sold out"], ["waitlist", "Waiting list"], ["private", "Private"]];
+const STATUS = [["open", "Open"], ["soldout", "Sold out/Waiting list"], ["private", "Private"]];
 const DETAILS_HINT = `For example:
 
 Sunday 17th – Wednesday 20th May 2027.
@@ -101,15 +101,15 @@ export default function ToursTab({ tours, setTours, publishedIds, placesData, se
 
 function TourEditor({ t, problems, published, all, change, duplicate, remove, placesData, setPlacesData }) {
   const { pictures } = useAdmin();
-  const [sure, setSure] = useState(false); const [editId, setEditId] = useState(false); const [adding, setAdding] = useState(false); const [pick, setPick] = useState(false); const openEnd = useRef(null);
-  const priv = t.status === "private";
+  const [sure, setSure] = useState(false); const [editId, setEditId] = useState(false); const [adding, setAdding] = useState(false); const openEnd = useRef(null);
+  const priv = t.status === "private", status = t.status === "waitlist" ? "soldout" : t.status; // "waitlist" is an older word for the same thing
   const host = site.url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const dateErr = t.start && t.end && t.end < t.start ? "The end date is before the start date." : "";
 
   // places and their pictures
-  const mode = Array.isArray(t.places) ? (t.places.length || pick ? "choose" : "none") : "auto";
+  const mode = Array.isArray(t.places) ? (t.places.length ? "choose" : "none") : "auto";
   const shown = placesFor(t, placesData.places, placesData.groups);
-  const setMode = (m) => { setPick(m === "choose"); change({ places: m === "auto" ? undefined : m === "none" ? [] : shown.map((p) => p.key) }); };
+  const setMode = (m) => change({ places: m === "auto" ? undefined : [] });
   const chosen = Array.isArray(t.places) ? t.places : [];
   const moveChosen = (k, d) => { const out = [...chosen]; const j = k + d; [out[k], out[j]] = [out[j], out[k]]; change({ places: out }); };
 
@@ -154,7 +154,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
 
     <section className="asec"><h3>Status</h3>
       <div className="aseg" role="radiogroup" aria-label="Status">
-        {STATUS.map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={t.status === v} className={t.status === v ? "on" : ""} onClick={() => change({ status: v })}>{l}</button>)}
+        {STATUS.map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={status === v} className={status === v ? "on" : ""} onClick={() => change({ status: v })}>{l}</button>)}
       </div>
       <label className="acheck"><input type="checkbox" checked={!!t.hidden} onChange={(e) => change({ hidden: e.target.checked })} /> Hide this tour from the website (keep it as a draft)</label>
       {priv && <p className="anote">Private tours show their description, photos and podcast episodes as usual. Instead of the "Register your interest" card, visitors see a message that this is a private trip and how to arrange one. Leave out prices and anything else meant only for the group.</p>}
@@ -170,10 +170,11 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
       <section className="asec"><h3>Places and their pictures</h3>
         <p className="anote">The places' pictures make the slideshow behind the heading and the "Where we go" pictures. Skip a picture you don't like: pictures that were found automatically are replaced after you save. Use the arrows to change the order: the first picture of the first place is the one on the Tours page card (unless you star one of your own photos below). Changes to a place's pictures apply to every tour that visits it.</p>
         <div className="aseg small" role="radiogroup" aria-label="How places are chosen">
-          {[["auto", "Find them from the heading and description"], ["choose", "Choose them myself"], ["none", "No place pictures"]].map(([v, l]) =>
+          {[["auto", "Find them from the heading and description"], ["none", "No place pictures"]].map(([v, l]) =>
             <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? "on" : ""} onClick={() => setMode(v)}>{l}</button>)}
         </div>
-        {mode === "auto" && !shown.length && <p className="anote">No places found yet. Mention a place by name in the heading or description, or choose them yourself.</p>}
+        {mode === "choose" && <p className="anote"><b>This tour uses a list of places picked by hand.</b> You can still change the list here. Pressing one of the two buttons above replaces it.</p>}
+        {mode === "auto" && !shown.length && <p className="anote">No places found yet. Mention a place by name in the heading or description, or add your own photos below.</p>}
         {mode !== "none" && <ul className="aplaces">{shown.map((p, k) => <li key={p.key}>
           <div className="aphead"><b>{p.name}</b>{p.country && <span className="muted"> · {p.country}</span>}
             {mode === "choose" && <span className="tools">
