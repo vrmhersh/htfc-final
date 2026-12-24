@@ -13,7 +13,7 @@ const player = (id) => `https://www.podbean.com/player-v2/?i=${id}-pb&from=pb6ad
 
 const episodes = feed.episodes || [];
 const count = Math.max(episodes.length, ...episodes.map((e) => e.n || 0)); // the highest episode number, or how many there are
-const when = (d) => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const when = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""; // midday, so no time zone shifts it to the day before
 const FIRST = 12; // how many episodes show before "Show more"
 
 export function Podcast() {

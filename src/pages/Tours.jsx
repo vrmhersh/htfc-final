@@ -135,7 +135,7 @@ export function TourPage() {
       <Reveal><h2 className="serif">{over ? "The history behind this tour" : "Listen before you travel"}</h2>
         <p className="sub2">From our History for the Curious podcast</p></Reveal>
       <div className="minis">{eps.map((e) => <MiniPlayer key={e.link} preload="none" src={e.audio} title={`${e.n ? `#${e.n} ` : ""}${e.title}`}
-        sub={e.date ? new Date(e.date).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "Press play to listen"} />)}</div>
+        sub={e.date ? new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "Press play to listen"} />)}</div>
       <div className="btns mid"><Btn to="/podcast" className="ghost">All podcast episodes <ArrowRight size={18} /></Btn></div>
     </div></section>}
     {!priv && <Voices tour={t} tone={tone()} />}
