@@ -1,7 +1,7 @@
 // "Advanced options" at the bottom of a tour: one tick box. Unticked, the tour page is a regular one and nothing here is used.
 // Ticked, the summary strip opens up. The description itself is never changed or moved.
 import { useState } from "react";
-import { AlertTriangle, Wand2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { Glance, earlyBird, hasGlance } from "../TourGlance.jsx";
 import { detect } from "./detect.js";
 import { DatePick, Field } from "./bits.jsx";
@@ -9,12 +9,12 @@ import { DatePick, Field } from "./bits.jsx";
 export function Advanced({ t, change, places }) {
   const [read, setRead] = useState(false); const g = t.glance || {}, on = !!t.advanced;
   const set = (f) => change((cur) => ({ glance: { ...(cur.glance || {}), ...f } }));
-  const fill = (extra) => { // read the description; boxes you have already filled in are kept
+  const fill = () => { // read the description; boxes you have already filled in are kept
     const f = detect(t, places); setRead(true);
-    change((cur) => ({ ...extra, glance: { ...f.glance, ...Object.fromEntries(Object.entries(cur.glance || {}).filter(([, v]) => v !== "")) }, ...(f.dates && !cur.start && !cur.end ? f.dates : {}) }));
+    change((cur) => ({ advanced: true, glance: { ...f.glance, ...Object.fromEntries(Object.entries(cur.glance || {}).filter(([, v]) => v !== "")) }, ...(f.dates && !cur.start && !cur.end ? f.dates : {}) }));
   };
   // the first tick fills the boxes in; after that, what you typed is kept even while it is unticked
-  const tick = (yes) => { if (!yes) { setRead(false); change({ advanced: false }); } else if (t.glance) change({ advanced: true }); else fill({ advanced: true }); };
+  const tick = (yes) => { if (!yes) { setRead(false); change({ advanced: false }); } else if (Object.values(g).some(Boolean)) change({ advanced: true }); else fill(); };
   const said = on ? detect(t, places).dates : null, kept = !on && t.glance;
   return (<section className={`asec aadv${on ? " open" : ""}`}>
     <label className="aadvtick"><input type="checkbox" checked={on} onChange={(e) => tick(e.target.checked)} />
@@ -35,7 +35,6 @@ export function Advanced({ t, change, places }) {
         <Field label="Availability"><input value={g.places || ""} placeholder="e.g. Open, or Only 8 places left" onChange={(e) => set({ places: e.target.value })} /></Field>
       </div>
       {hasGlance(t) && <div className="aprev"><span>How it will look</span><Glance t={t} /></div>}
-      <div className="aacts"><button type="button" className="abtn small ghost" onClick={() => fill()}><Wand2 size={15} /> Fill in the empty boxes from the description</button></div>
     </div>}
   </section>);
 }
