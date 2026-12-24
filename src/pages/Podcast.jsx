@@ -99,7 +99,7 @@ export function Sponsor() {
   return (<Page title="Sponsor the Podcast" tab="Sponsor the podcast" img={site.pageImages.sponsor} hint="site.js → pageImages.sponsor">
     <section className="band navy"><Reveal className="wrap narrow center">
       <p className="lead">{sponsor.intro}</p>
-      <div className="stats">{sponsor.numbers.map(([n, l]) => <div key={l}><b className="serif">{n}</b><span>{l}</span></div>)}</div>
+      <div className="stats">{sponsor.numbers.map(([n, l]) => <div key={l}><b className="serif">{n.replace("{count}", count)}</b><span>{l}</span></div>)}</div>
     </Reveal></section>
 
     <section className="band green"><div className="wrap">
