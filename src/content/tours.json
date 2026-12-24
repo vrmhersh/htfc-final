@@ -229,5 +229,15 @@
     "status": "open",
     "details": [],
     "note": "Guest Speaker"
+  },
+  {
+    "id": "holland-tour-2026",
+    "title": "Holland Tour",
+    "start": "2026-06-15",
+    "end": "2026-06-18",
+    "status": "open",
+    "details": [],
+    "gallery": [{ "img": "/img/uploads/img-4199-12a351.webp" }],
+    "image": "/img/uploads/img-4199-12a351.webp"
   }
 ]
