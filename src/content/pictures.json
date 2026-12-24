@@ -466,14 +466,6 @@
    {
     "file": "En-Vau calanque 1.jpg",
     "caption": "The Calanques"
-   },
-   {
-    "file": "En-Vau calanque 4.jpg",
-    "caption": "The Calanques"
-   },
-   {
-    "file": "Port-Miou calanque 2.jpg",
-    "caption": "The Calanques"
    }
   ],
   "arles": [
@@ -503,6 +495,7 @@
     "file": "Wybrzeże Szczecińskie Street., 2026, Warsaw, Poland.jpg",
     "caption": "warsaw"
    }
-  ]
+  ],
+  "carpentras": []
  }
 }
