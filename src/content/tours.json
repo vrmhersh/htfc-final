@@ -220,5 +220,14 @@
     "episodes": [184, 185],
     "gallery": [{ "img": "/img/uploads/wine-regional-guide-bordeaux-2-ft-blog1022-2000-04-155b20.webp" }],
     "image": "/img/uploads/wine-regional-guide-bordeaux-2-ft-blog1022-2000-04-155b20.webp"
+  },
+  {
+    "id": "pesach-in-rimini-2026",
+    "title": "Pesach in Rimini",
+    "start": "2026-04-01",
+    "end": "2026-04-12",
+    "status": "open",
+    "details": [],
+    "note": "Guest Speaker"
   }
 ]
