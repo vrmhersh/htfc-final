@@ -420,6 +420,18 @@
    "by": "Igor123121",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Carpentras - Hôtel Dieu 5.jpg": {
+   "src": "/img/places/carpentras-hotel-dieu-5.jpg",
+   "by": "Marianne Casamance",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Carpentras - Hôtel Dieu 6.jpg": {
+   "src": "/img/places/carpentras-hotel-dieu-6.jpg",
+   "by": "Marianne Casamance",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  },
  "auto": {
@@ -496,6 +508,15 @@
     "caption": "warsaw"
    }
   ],
-  "carpentras": []
+  "carpentras": [
+   {
+    "file": "Carpentras - Hôtel Dieu 5.jpg",
+    "caption": "Carpentras"
+   },
+   {
+    "file": "Carpentras - Hôtel Dieu 6.jpg",
+    "caption": "Carpentras"
+   }
+  ]
  }
 }
