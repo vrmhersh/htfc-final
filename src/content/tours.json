@@ -217,6 +217,8 @@
     "note": "Dates to be advised",
     "summary": "Wine tasting & Jewish history tour",
     "places": ["carpentras"],
-    "episodes": [184, 185]
+    "episodes": [184, 185],
+    "gallery": [{ "img": "/img/uploads/wine-regional-guide-bordeaux-2-ft-blog1022-2000-04-155b20.webp" }],
+    "image": "/img/uploads/wine-regional-guide-bordeaux-2-ft-blog1022-2000-04-155b20.webp"
   }
 ]
