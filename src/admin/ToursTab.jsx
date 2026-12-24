@@ -5,6 +5,7 @@ import { site } from "../content/site.js";
 import { placesFor } from "../match.js";
 import { DatePick, Field, IconBtn, PhotoDrop, RichBox, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
+import { Advanced } from "./Advanced.jsx";
 import { EpisodePicker } from "./EpisodePicker.jsx";
 import { episodeId, suggestEpisodes } from "../episodes.js";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
@@ -44,6 +45,8 @@ function tidy(t) {
   const out = { ...t };
   for (const k of ["note", "summary", "leaders", "image", "price", "flights"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
   for (const k of ["prices", "gallery"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
+  if (out.glance) { out.glance = Object.fromEntries(Object.entries(out.glance).filter(([, v]) => v)); if (!out.glance.earlyBird) delete out.glance.earlyBirdUntil; if (!Object.keys(out.glance).length) delete out.glance; }
+  if (!out.advanced) delete out.advanced;
   if (!out.hidden) delete out.hidden; if (!out.priceOnRequest) delete out.priceOnRequest;
   if (!Array.isArray(out.details)) out.details = [];
   return out;
@@ -221,6 +224,8 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
         <EpisodePicker auto={!Array.isArray(t.episodes)} value={(Array.isArray(t.episodes) ? t.episodes : suggestEpisodes(t, { places: placesData.places, groups: placesData.groups, tours: all }).map(episodeId))}
           onChange={(episodes) => change({ episodes })} />
       </section>
+
+      <Advanced t={t} change={change} places={placesData.places} />
     </>
   </div>);
 }

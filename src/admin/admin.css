@@ -155,3 +155,10 @@
 /* podcast numbers */
 .anums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem}.anums .acard{display:grid;gap:.7rem;margin:0}.adm .anum{font-size:1.3rem;font-weight:600}
 @media(max-width:700px){.atabs{flex-wrap:wrap}.atabs button{flex:1 1 40%}}
+
+/* advanced options on a tour */
+.aadv{padding:0}.aadvtick{display:flex;gap:.9rem;align-items:flex-start;padding:1.05rem 1.3rem;cursor:pointer}.aadvtick>input{flex:none;width:1.35rem;height:1.35rem;margin:.2rem 0 0;accent-color:var(--gold-d)}
+.aadvtick b{display:block;font:600 1.45rem/1.15 "Cormorant Garamond",Georgia,serif}.aadvtick small{display:block;margin-top:.2rem;color:var(--muted);font-size:.9rem;line-height:1.45}
+.aadvin{padding:1.1rem 1.3rem 1.3rem;border-top:1px solid var(--line)}.aadvin h3{font-size:1.25rem;margin:0 0 .3rem}.aadvin .acheck{margin:.4rem 0 0}
+.aprev{margin:1.2rem 0 1.6rem;padding:1rem 1.2rem 1.2rem;border-radius:8px;background:var(--navy);color:#fff}.aprev>span{display:block;margin-bottom:.8rem;font-size:.78rem;opacity:.7}.aprev .glance{margin:0}.aprev .glance b{font-size:1.15rem}
+.adm .aprev .glance dd{margin:0}

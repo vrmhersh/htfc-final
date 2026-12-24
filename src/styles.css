@@ -284,3 +284,13 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 @media(min-width:820px){.ncards{grid-template-columns:repeat(4,1fr);gap:1.1rem}}
 .ncards li{display:grid;align-content:start;gap:.1rem;padding:1.05rem 1.2rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px}
 .ncards b{font-size:2.5rem;line-height:1.1;font-weight:600;color:var(--gold)}.ncards span{font-size:.95rem}.ncards small{font-size:.86rem;opacity:.75}
+
+/* tour page: "at a glance" strip (src/TourGlance.jsx) */
+.glance{display:grid;grid-template-columns:repeat(2,1fr);margin:0 0 2.6rem;border-top:1px solid rgba(217,184,120,.55);border-bottom:1px solid rgba(217,184,120,.55)}
+.glance>div{padding:1.05rem 1rem 1.15rem 0}.glance>div:nth-child(even){padding-left:1rem;border-left:1px solid rgba(217,184,120,.28)}.glance>div:nth-child(n+3){border-top:1px solid rgba(217,184,120,.28)}
+.glance dt{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}.glance dd{margin:0}
+.glance b{display:block;font-size:1.3rem;line-height:1.2;font-weight:600}.glance span{display:block;margin-top:.3rem;font-size:.86rem;line-height:1.4;opacity:.8}
+@media(min-width:860px){.glance{grid-template-columns:repeat(var(--n),1fr);margin-bottom:3.4rem}.glance>div,.glance>div:nth-child(even){padding:1.5rem 1.4rem 1.6rem}.glance>div:nth-child(n+3){border-top:0}.glance>div+div{border-left:1px solid rgba(217,184,120,.28)}.glance>div:first-child{padding-left:0}.glance b{font-size:1.5rem}}
+
+.glance em{display:block;margin-top:.35rem;font-style:normal;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--gold)}.pillsonly .pill:first-child{margin-left:0}.glance dd b{text-wrap:balance}@media(max-width:700px){.band:has(.glance){padding-top:2.4rem}.glance b{font-size:1.15rem}}
+.pillsonly:empty{display:none}

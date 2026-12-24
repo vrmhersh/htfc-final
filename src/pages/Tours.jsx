@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
+import { norm } from "../match.js";
 import { Rich } from "../rich.jsx";
+import { Glance, hasGlance, room } from "../TourGlance.jsx";
 import { MiniPlayer } from "../Player.jsx";
 import { tourEpisodes } from "../episodes.js";
 import { places, groups } from "../content/places.js";
@@ -99,8 +101,8 @@ export function TourPage() {
   let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint="this tour's image in src/content/tours.js">
-    <section className="band navy"><div className="wrap narrow">
-      <p className="eyebrow">{dates(t)} <Status t={t} /></p>
+    <section className="band navy">{hasGlance(t) && <div className="wrap"><Glance t={t} /></div>}<div className="wrap narrow">
+      {hasGlance(t) ? <p className="eyebrow pillsonly"><Status t={{ ...t, note: t.note && room(t) && norm(t.note.trim()) === norm(room(t)) ? "" : t.note }} /></p> : <p className="eyebrow">{dates(t)} <Status t={t} /></p>}
         {t.summary && <p className="lead">{t.summary}</p>}
         {(t.details || []).map((p, k) => <p key={k}><Rich text={p} /></p>)}
         {t.leaders && <p><b>Accompanied by:</b> {t.leaders}</p>}
