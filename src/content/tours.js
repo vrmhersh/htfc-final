@@ -15,7 +15,7 @@
 //   episodes  podcast episodes to offer on the tour's page, by number, e.g. [201, 196]; leave it out to match them automatically, or [] for none
 //   places    which places' pictures to show, e.g. ["paris", "amsterdam"]; leave it out to pick them from the
 //             heading and description automatically, or [] for none. Places live in places.json.
-// PRIVATE tours (status "private") automatically show the shared private picture and sentence (site.js).
+// PRIVATE tours (status "private") show everything except the "Register your interest" card, which becomes a private-trip message (site.js).
 import data from "./tours.json" with { type: "json" };
 
 export const tours = data;

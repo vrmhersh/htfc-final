@@ -43,9 +43,11 @@ export const site = {
   logo24: "/img/old/24six-logo.avif",
   // While you are still collecting pictures, empty picture spots show a labelled placeholder. Set to false before you go live to hide the labels.
   showPlaceholders: true,
-  // PRIVATE TOURS all share this picture and text
+  // PRIVATE TOURS show their own description, photos and episodes, with this message in place of the "Register your interest" card.
+  // privateImage (optional) is used only when a private tour has no starred photo of its own.
   privateImage: "",
-  privateText: "For all future open tours, please consult further upcoming tours list or contact us by whatsapp +1 (848) 352 5744 or email to: giana.elav@gmail.com.",
+  privateTitle: "This is a private group trip",
+  privateText: "Interested in joining an upcoming open tour or arranging one for your community?",
   // Home page slideshow: add or remove lines
   images: {
     tours: "/img/old/tours-header-image-pjzufb6nlk.webp",

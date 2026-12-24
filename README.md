@@ -66,7 +66,7 @@ On the admin page, press **New tour**, fill in the boxes and press **Save and pu
 - Tours sort themselves by start date, and move to "Past tours" by themselves after the end date.
 - **Every tour gets its own web page automatically** (`/tours/your-address`). The address is made from the heading and year.
 - Status: Open, Sold out, Waiting list or Private. Tick "Hide this tour" to keep it as a draft.
-- **Private tours** automatically show the shared private picture and the sentence about future open tours (both set in `site.js`: `privateImage` and `privateText`).
+- **Private tours** show their description, photos and podcast episodes like any other tour. Instead of the "Register your interest" card they show a private-trip message (`site.js`: `privateTitle` and `privateText`).
 - You can still edit `src/content/tours.json` by hand on GitHub. Keep the quotes and commas exactly as they are; `src/content/tours.js` explains each part.
 
 The Tours page shows the upcoming tours, then the past tours, then three picture links (Western, Eastern and Central Europe). Tours are not grouped by region. Each picture opens its own page with a gallery of 20 pictures and captions, which you fill in `src/content/regions.js`.
@@ -81,7 +81,7 @@ The Tours page shows the upcoming tours, then the past tours, then three picture
 | The three region pictures on the Tours page (also the banner of each region page) | `regions.js` > `img` |
 | The 20 gallery pictures and captions on each region page | `regions.js` > `gallery` (replace `img: ""` and the caption on each line) |
 | The "Articles" and "Musings" pictures on the home page (both link to Writings) | `site.js` > `homeWritings` |
-| Picture shared by all private tours | `site.js` > `privateImage` |
+| Picture for private tours without a starred photo (optional) | `site.js` > `privateImage` |
 | A single tour's own picture | admin page > the tour > Your own photos > star |
 | Podcast episode names graphic | `site.js` > `podcastGraphic` |
 | Photo at the bottom of the Podcast page | `site.js` > `podcastPhoto` |

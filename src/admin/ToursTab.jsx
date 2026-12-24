@@ -154,10 +154,10 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
         {STATUS.map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={t.status === v} className={t.status === v ? "on" : ""} onClick={() => change({ status: v })}>{l}</button>)}
       </div>
       <label className="acheck"><input type="checkbox" checked={!!t.hidden} onChange={(e) => change({ hidden: e.target.checked })} /> Hide this tour from the website (keep it as a draft)</label>
-      {priv && <p className="anote">Private tours show the shared private picture and the sentence about future open tours (set in site.js), so the description, price and photos below are not shown.</p>}
+      {priv && <p className="anote">Private tours show their description, photos and podcast episodes as usual. Instead of the "Register your interest" card, visitors see a message that this is a private trip and how to arrange one. Leave out prices and anything else meant only for the group.</p>}
     </section>
 
-    {!priv && <>
+    <>
       <section className="asec"><h3>Description</h3>
         <Field label="One-line summary" hint="Shown in large type at the top of the tour page.">
           <textarea rows={2} value={t.summary || ""} onChange={(e) => change({ summary: e.target.value })} /></Field>
@@ -221,6 +221,6 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
         <EpisodePicker auto={!Array.isArray(t.episodes)} value={(Array.isArray(t.episodes) ? t.episodes : suggestEpisodes(t, { places: placesData.places, groups: placesData.groups, tours: all }).map(episodeId))}
           onChange={(episodes) => change({ episodes })} />
       </section>
-    </>}
+    </>
   </div>);
 }

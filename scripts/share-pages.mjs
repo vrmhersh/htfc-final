@@ -42,9 +42,9 @@ const pages = [
   ...regions.map((r) => [`/tours/region/${r.slug}`, `${r.title} photos`, `Pictures from our Jewish heritage tours in ${r.title}.`, r.img]),
   ...tours.filter((t) => !t.hidden).map((t) => {
     const priv = t.status === "private";
-    const lead = priv ? "Private trip." : t.summary || "Jewish heritage tour with Rabbi Aubrey Hersh.";
-    return [`/tours/${t.id}`, `${t.title}, ${dates(t)}`, `${dates(t)}. ${lead}${t.leaders && !priv ? ` With ${t.leaders}.` : ""}`,
-      (priv ? site.privateImage : t.image) || libPic(placesFor(t, places, groups))];
+    const lead = t.summary ? `${priv ? "Private trip. " : ""}${t.summary}` : priv ? "Private trip." : "Jewish heritage tour with Rabbi Aubrey Hersh.";
+    return [`/tours/${t.id}`, `${t.title}, ${dates(t)}`, `${dates(t)}. ${lead}${t.leaders ? ` With ${t.leaders}.` : ""}`,
+      t.image || (priv && site.privateImage) || libPic(placesFor(t, places, groups))];
   }),
 ];
 
