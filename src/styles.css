@@ -94,7 +94,7 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 
 /* ---------- podcast ---------- */
 .sub2{font-size:1.25rem;margin:-.4rem 0 1.5rem;opacity:.9}.pgraphic{max-width:920px;margin:0 auto}.pgraphic img{width:100%;height:auto}.pphoto{display:block;width:100%;height:auto;border-radius:3px}
-.guests{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.2;max-width:960px;margin:2.8rem auto 0}
+.nhead{margin-top:3.2rem}
 .player{display:block;width:100%;border:0;border-radius:6px;background:#fff;margin-top:1.5rem}
 .nowplaying{margin:1.2rem 0 .6rem;opacity:.9;font-size:.98rem}
 .eplist{list-style:none;display:grid;gap:.45rem;margin-top:.6rem}.eplist li{display:flex;gap:.5rem;align-items:stretch}
@@ -278,7 +278,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .phones p{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 3rem;margin:0;font-size:clamp(1.45rem,3.2vw,2rem);font-weight:600;line-height:1.35}
 .phones span{white-space:nowrap}.phones a{color:var(--gold);text-decoration:none}.phones a:hover{text-decoration:underline;text-underline-offset:5px}
 
-/* podcast page: "Our podcast in numbers" cards */
+/* podcast page: "Our podcast in numbers" cards, under the first graphic */
 .nweek{margin-top:.5rem;color:var(--gold);letter-spacing:.03em}
 .ncards{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;max-width:940px;margin:2rem auto 0;padding:0;text-align:left}
 @media(min-width:820px){.ncards{grid-template-columns:repeat(4,1fr);gap:1.1rem}}

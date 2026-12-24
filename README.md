@@ -12,7 +12,7 @@
 | **Articles and musings** (the download buttons) | `src/content/writings.js` |
 | **Lectures**: recordings, links, lecture list | `src/content/lectures.js` |
 | **Podcast sponsorship** page wording | `src/content/sponsor.js` |
-| **Podcast numbers** (the cards at the bottom of the podcast page) | the admin page (`/admin`, Podcast numbers), or `src/content/numbers.json` |
+| **Podcast numbers** (the cards near the top of the podcast page) | the admin page (`/admin`, Podcast numbers), or `src/content/numbers.json` |
 | **Testimonials** | the admin page (`/admin`, Testimonials), or `src/content/testimonials.json` |
 
 ## One-time setup on GitHub (two buttons)

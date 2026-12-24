@@ -13,7 +13,6 @@ export const podcastIntro = "Tune in to the fastest growing Jewish History podca
 export const podcastSub = "{count} episodes including:";
 // Text version of the episode graphic. It only shows until you add the real graphic (site.js > podcastGraphic).
 export const featured = ["Yishmael vs Yisrael", "Ramchal", "The French Revolution", "Where is the Menorah?", "Oral Law", "The Rothschilds", "Holocaust Shadows", "Origins of Christianity", "American Beginnings", "Rabbi Akiva Eger"];
-export const guests = "Guest speakers include Rabbi Zev Leff, Ambassador David Friedman, Alex Clare, Rabbi Akiva Tatz, Yoichi Herzog and Lord David Wolfson.";
 
 // THE EPISODE LIST IS AUTOMATIC. It lives in src/content/episodes.json and is rewritten from the podcast feed
 // (site.js > podcastFeed) by the "Update podcast" job a few times a day, so new episodes appear by themselves.

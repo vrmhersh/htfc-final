@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { ArrowRight, ExternalLink, Pause, Play } from "lucide-react";
 import { Player, toggle } from "../Player.jsx";
 import { site } from "../content/site.js";
-import { podcastIntro, podcastSub, featured, guests, phones } from "../content/podcast.js";
+import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
 import numbers from "../content/numbers.json";
 import { sponsor } from "../content/sponsor.js";
@@ -39,7 +39,9 @@ export function Podcast() {
             label="Podcast episode names graphic" hint="site.js → podcastGraphic" ratio="16/9" />
         </div>
         {!site.podcastGraphic && <div className="chips">{featured.map((f) => <span key={f}>{f}</span>)}</div>}
-        <h2 className="serif guests">{guests}</h2>
+        {/* edited on the admin page (Podcast numbers), stored in src/content/numbers.json */}
+        <h2 className="serif nhead">{numbers.title}</h2>{numbers.week && <p className="nweek">{numbers.week}</p>}
+        <ul className="ncards">{numbers.cards.filter((c) => c.value.trim()).map((c, k) => <li key={k}><b className="serif">{c.value}</b><span>{c.label}</span>{c.change && <small>{c.change}</small>}</li>)}</ul>
       </Reveal>
     </div></section>
 
@@ -85,12 +87,6 @@ export function Podcast() {
     {site.podcastPhoto && <section className="band green"><Reveal className="wrap narrow2">
       <img className="pphoto" src={site.podcastPhoto} alt="Three men recording an episode around a table in the podcast studio, with a poster of hostage Ori Danino" width="1840" height="1427" loading="lazy" />
     </Reveal></section>}
-
-    {/* edited on the admin page (Podcast numbers), stored in src/content/numbers.json */}
-    <section className="band navy center"><Reveal className="wrap">
-      <h2 className="serif">{numbers.title}</h2>{numbers.week && <p className="nweek">{numbers.week}</p>}
-      <ul className="ncards">{numbers.cards.filter((c) => c.value.trim()).map((c, k) => <li key={k}><b className="serif">{c.value}</b><span>{c.label}</span>{c.change && <small>{c.change}</small>}</li>)}</ul>
-    </Reveal></section>
   </Page>);
 }
 

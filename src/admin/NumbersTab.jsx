@@ -1,4 +1,4 @@
-// The Podcast numbers tab: the "Our podcast in numbers" cards at the bottom of the podcast page.
+// The Podcast numbers tab: the "Our podcast in numbers" cards near the top of the podcast page.
 import { DatePick, Field } from "./bits.jsx";
 
 export function numberProblems(d) {
@@ -20,7 +20,7 @@ export default function NumbersTab({ data, setData }) {
   const set = (f) => setData((d) => ({ ...d, ...f }));
   const card = (k, f) => setData((d) => ({ ...d, cards: d.cards.map((c, j) => (j === k ? { ...c, ...f } : c)) }));
   return (<div>
-    <p className="anote big">These cards show at the bottom of the podcast page. Each week, choose the new date and type in the new numbers.</p>
+    <p className="anote big">These cards show near the top of the podcast page, under the first picture. Each week, choose the new date and type in the new numbers.</p>
     <section className="asec"><h3>Heading and week</h3>
       <div className="agrid">
         <Field label="Week starting" hint="Choosing a date writes the subtitle for you."><DatePick label="Week starting" value={isoOf(data.week)} onChange={(d) => set({ week: weekOf(d) })} /></Field>
