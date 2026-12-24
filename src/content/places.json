@@ -39,13 +39,7 @@
         }
       ]
     },
-    {
-      "key": "carpentras",
-      "name": "Carpentras",
-      "country": "France",
-      "match": ["carpentras"],
-      "pictures": [{ "file": "Carpentras synagogue 02.jpg", "caption": "The synagogue of Carpentras" }]
-    },
+    { "key": "carpentras", "name": "Carpentras", "country": "France", "match": ["carpentras"] },
     {
       "key": "montpellier",
       "name": "Montpellier",
@@ -66,7 +60,12 @@
       "name": "The Calanques",
       "country": "France",
       "match": ["calanques", "calanque"],
-      "skip": ["02 Calanche Piana.jpg", "Signac - La Calanque edit.jpg"]
+      "skip": [
+        "02 Calanche Piana.jpg",
+        "Signac - La Calanque edit.jpg",
+        "En-Vau calanque 4.jpg",
+        "Port-Miou calanque 2.jpg"
+      ]
     },
     {
       "key": "amsterdam",
