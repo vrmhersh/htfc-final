@@ -38,8 +38,7 @@
       "Tuesday will see us travel east to Troyes: Rashi’s birthplace and Ramerupt, the village of Rabbeinu Tam & Rashbam as well as the surrounding Champagne region. We will have the opportunity to take a guided tour of a kosher Champagne winery and enjoy a tasting in the grounds of the vineyard.",
       "We will be accompanied by our two experienced International Speakers & Explorers: Historian Rabbi Aubrey Hersh & Lecturer Rabbi Dr Akiva Tatz who will enlighten, inform and entertain.",
       "In Paris we will cover the area known as ‘The Pletzel’ which actually has a 600 year Jewish history, as well the Hotel de Ville and the location of the infamous ‘Vikuach’ in 1240 and Napoleon’s Sanhedrin in 1806. We will visit the Musée de l’Armée and also have occasion to sample the city’s most famous sights and enjoy its atmosphere in your own time.",
-      "Thursday will focus on history and art, with a guided visit to Giverny and Monet’s art and Field Marshal Rommel’s hideout.",
-      "We are offering an early bird rate of $2060 p.p. available until 1st December. (excl. flights). The price after that date is $2180 p.p. in a twin room. The single supplement is $445."
+      "Thursday will focus on history and art, with a guided visit to Giverny and Monet’s art and Field Marshal Rommel’s hideout."
     ],
     "gallery": [
       {
@@ -68,13 +67,13 @@
     "summary": "History, Art, Wine & Torah",
     "episodes": [170, 92, 94, 18],
     "advanced": true,
-    "glance": {
-      "itinerary": "Paris, Troyes, Champagne & Giverny",
+    "glance": { "itinerary": "Paris, Troyes, Champagne & Giverny", "places": "Only 8 spaces left" },
+    "cost": {
       "price": "$2,180 per person",
-      "priceNote": "Twin room, flights not included",
+      "extra": "Twin room, flights not included. Single supplement $445",
       "earlyBird": true,
-      "earlyBirdUntil": "2026-12-01",
-      "places": "Only 8 spaces left"
+      "earlyPrice": "$2,060 per person",
+      "earlyUntil": "2026-12-01"
     }
   },
   {
@@ -86,8 +85,7 @@
     "details": [
       "Monday 17th – Thursday 20th May 2027.",
       "Stunning Sentier des Ocres, medieval Avignon, ancient Carpentras and the village of Vauvert. We will also visit historic Montpellier, Roman remains in Arles and the magnificent shul in Marseille. And an exclusive private boat tour of the Calanques.",
-      "**Accompanied by:** Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz",
-      "**Price:** $2,085 per person (flights not included; single supplement $475)"
+      "**Accompanied by:** Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz"
     ],
     "gallery": [
       { "img": "/img/old/upcoming-tour-krlmcigc6f.webp", "place": "Marseille" },
@@ -96,7 +94,8 @@
     "summary": "Spend 4 days in the beautiful & historical Provencal area",
     "note": "Only 12 Spaces Left",
     "places": ["roussillon", "avignon", "carpentras", "montpellier", "calanques"],
-    "episodes": [24, 25, 26, 27]
+    "episodes": [24, 25, 26, 27],
+    "cost": { "price": "$2,085 per person", "extra": "Flights not included. Single supplement $475" }
   },
   {
     "id": "holland",
@@ -112,8 +111,7 @@
       "THE HAGUE",
       "•The Mauritshuis Musuem where Vermeer's Girl with a Pearl Earing is located, and a walking tour of the former Jewish quarter and its350 year history We will also cover the darker element of The Hague: Spinoza, the Holocaust and the ICJ.",
       "As usual, our international speakers will be Rabbi Aubrey Hersh - who will be guiding and discussing the history, alongside Rabbi Akiva Tatz – who will be challenging the audience to do some lateral thinking.",
-      "Our maximum is 30 people and the tour is open to any age range. Our accommodation is at a premier brand new hotel, where every guest will be in a suite. The hotel has 2 kosher restaurants on location, which will facilitate our stay. For more details about kashrus or for any food requirements, please email us.",
-      "The costs are $2,060 per person in a double room. The single supplement will be $395. This price excludes flights."
+      "Our maximum is 30 people and the tour is open to any age range. Our accommodation is at a premier brand new hotel, where every guest will be in a suite. The hotel has 2 kosher restaurants on location, which will facilitate our stay. For more details about kashrus or for any food requirements, please email us."
     ],
     "gallery": [
       { "img": "/img/uploads/tulips-in-holland-86d0c3.webp", "place": "Holland", "caption": "Tulips" },
@@ -125,7 +123,8 @@
     ],
     "note": "Amsterdam, The Hague & Leiden",
     "places": ["amsterdam"],
-    "episodes": [11, 35, 75]
+    "episodes": [11, 35, 75],
+    "cost": { "price": "$2,060 per person", "extra": "Double room, flights not included. Single supplement $395" }
   },
   {
     "id": "worms",

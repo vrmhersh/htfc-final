@@ -6,6 +6,7 @@ import { placesFor } from "../match.js";
 import { DatePick, Field, IconBtn, PhotoDrop, RichBox, PlacePictures, Thumb, useAdmin } from "./bits.jsx";
 import { length, niceDates, placePics, slug } from "./api.js";
 import { Advanced } from "./Advanced.jsx";
+import { Price } from "./Price.jsx";
 import { EpisodePicker } from "./EpisodePicker.jsx";
 import { episodeId, suggestEpisodes } from "../episodes.js";
 import { newPlace, removePic, reorderPic, skipPic, unskipPic } from "./places.js";
@@ -18,9 +19,7 @@ Sunday 17th – Wednesday 20th May 2027.
 
 Including Avignon, Arles and the magnificent shul in Marseille. To end, a private boat tour of the Calanques.
 
-Accompanied by: Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz
-
-Price: $2,085 per person (flights not included; single supplement $475)`;
+Accompanied by: Rabbi Aubrey Hersh & Rabbi Dr Akiva Tatz`;
 const today = () => new Date().toISOString().slice(0, 10);
 let counter = 0; export const tourKey = () => `t${++counter}`;
 
@@ -43,11 +42,12 @@ export function tourProblems(tours) {
 // Leave optional boxes out of the file when they are empty
 function tidy(t) {
   const out = { ...t };
-  for (const k of ["note", "summary", "leaders", "image", "price", "flights"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
-  for (const k of ["prices", "gallery"]) if (Array.isArray(out[k]) && !out[k].length) delete out[k];
-  if (out.glance) { out.glance = Object.fromEntries(Object.entries(out.glance).filter(([, v]) => v)); if (!out.glance.earlyBird) delete out.glance.earlyBirdUntil; if (!Object.keys(out.glance).length) delete out.glance; }
+  for (const k of ["note", "summary", "leaders", "image"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
+  if (Array.isArray(out.gallery) && !out.gallery.length) delete out.gallery;
+  if (out.cost) { out.cost = Object.fromEntries(Object.entries(out.cost).filter(([, v]) => v)); if (!out.cost.earlyBird) { delete out.cost.earlyPrice; delete out.cost.earlyUntil; } if (!Object.keys(out.cost).length) delete out.cost; }
+  if (out.glance) { out.glance = Object.fromEntries(Object.entries(out.glance).filter(([, v]) => v)); if (!Object.keys(out.glance).length) delete out.glance; }
   if (!out.advanced) delete out.advanced;
-  if (!out.hidden) delete out.hidden; if (!out.priceOnRequest) delete out.priceOnRequest;
+  if (!out.hidden) delete out.hidden;
   if (!Array.isArray(out.details)) out.details = [];
   return out;
 }
@@ -157,7 +157,7 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
         {STATUS.map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={status === v} className={status === v ? "on" : ""} onClick={() => change({ status: v })}>{l}</button>)}
       </div>
       <label className="acheck"><input type="checkbox" checked={!!t.hidden} onChange={(e) => change({ hidden: e.target.checked })} /> Hide this tour from the website (keep it as a draft)</label>
-      {priv && <p className="anote">Private tours show their description, photos and podcast episodes as usual. Instead of the "Register your interest" card, visitors see a message that this is a private trip and how to arrange one. Leave out prices and anything else meant only for the group.</p>}
+      {priv && <p className="anote">Private tours show their description, photos and podcast episodes as usual. Instead of the "Register your interest" card, visitors see a message that this is a private trip and how to arrange one. Leave out anything meant only for the group.</p>}
     </section>
 
     <>
@@ -166,6 +166,8 @@ function TourEditor({ t, problems, published, all, change, duplicate, remove, pl
           <textarea rows={2} value={t.summary || ""} onChange={(e) => change({ summary: e.target.value })} /></Field>
         <Field label="Details"><RichBox value={t.details || []} onChange={(details) => change({ details })} placeholder={DETAILS_HINT} /></Field>
       </section>
+
+      <Price t={t} change={change} />
 
       <section className="asec"><h3>Places and their pictures</h3>
         <p className="anote">The places' pictures make the slideshow behind the heading and the "Where we go" pictures. Skip a picture you don't like: pictures that were found automatically are replaced after you save. Use the arrows to change the order: the first picture of the first place is the one on the Tours page card (unless you star one of your own photos below). Changes to a place's pictures apply to every tour that visits it.</p>

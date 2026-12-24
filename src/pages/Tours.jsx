@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { norm } from "../match.js";
 import { Rich } from "../rich.jsx";
-import { Glance, hasGlance, room } from "../TourGlance.jsx";
+import { Cost, Glance, hasGlance, room } from "../TourGlance.jsx";
 import { MiniPlayer } from "../Player.jsx";
 import { tourEpisodes } from "../episodes.js";
 import { places, groups } from "../content/places.js";
@@ -91,24 +91,20 @@ export function TourPage() {
     : full ? `Hello, please add me to the waiting list for this tour: ${tourName}.` : `Hello, I'm interested in this tour: ${tourName}. Please send me more details.`;
   const waLink = `${site.whatsappPm}?text=${encodeURIComponent(hello)}`;
   const mailLink = `mailto:${site.adminEmail}?subject=${encodeURIComponent(`${priv ? "A tour like" : full ? "Waiting list:" : "Tour enquiry:"} ${tourName}`)}&body=${encodeURIComponent(hello)}`;
-  // price: "on request", separate lines (admin page), or one written sentence (older tours)
-  const priceLines = t.priceOnRequest ? [] : [...(t.prices || []).filter((l) => l.amount).map((l) => (l.label ? `${l.label}: ${l.amount}` : l.amount)), ...(t.flights ? [`Flights ${t.flights}`] : [])];
   // your own photos sit in the same "Where we go" grid as the picture-library photos, after them
   const mine = (t.gallery || []).map((g) => (typeof g === "string" ? { img: g } : g))
     .map((g) => ({ key: g.img, src: () => g.img, caption: g.caption || "", place: g.place || "", own: true }));
   const grid = [...lib.cards, ...mine];
   const eps = tourEpisodes(t, { places, groups, tours }); // podcast episodes: chosen on the admin page, otherwise matched automatically
   let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
-  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.price || priceLines.length || t.priceOnRequest;
+  const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || t.cost;
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint="this tour's image in src/content/tours.js">
     <section className="band navy">{hasGlance(t) && <div className="wrap"><Glance t={t} /></div>}<div className="wrap narrow">
       {hasGlance(t) ? <p className="eyebrow pillsonly"><Status t={{ ...t, note: t.note && room(t) && norm(t.note.trim()) === norm(room(t)) ? "" : t.note }} /></p> : <p className="eyebrow">{dates(t)} <Status t={t} /></p>}
         {t.summary && <p className="lead">{t.summary}</p>}
         {(t.details || []).map((p, k) => <p key={k}><Rich text={p} /></p>)}
         {t.leaders && <p><b>Accompanied by:</b> {t.leaders}</p>}
-        {priv ? null : t.priceOnRequest ? <p><b>Price:</b> on request</p>
-          : priceLines.length ? <div className="plines"><b>Price</b><ul>{priceLines.map((l) => <li key={l}>{l}</li>)}</ul></div>
-          : t.price && <p><b>Price:</b> {t.price}</p>}
+        <Cost t={t} />
         {!hasInfo && !priv && <p>Full details for this tour will be added soon. To ask a question or register your interest, please get in touch.</p>}
         {over && <p className="muted">This tour has taken place.{!priv && " See the upcoming tours for what is next."}</p>}
         {!open && !priv ? null

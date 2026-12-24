@@ -7,7 +7,6 @@ const MONTH = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?
 const DAY = "(?:(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|satur)(?:day)?,? )?(?:the )?(\\d{1,2})(?:st|nd|rd|th)?";
 const iso = (y, m, d) => { const x = new Date(Date.UTC(y, m, d)); return x.getUTCMonth() === m && x.getUTCDate() === d ? x.toISOString().slice(0, 10) : ""; };
 const mon = (s) => MON.indexOf(s.slice(0, 3).toLowerCase());
-const shift = (day, n) => { const x = new Date(day + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 
 // "Monday 17th – Thursday 20th May 2027", "29 March to 1 April 2027"
 export function findDates(text) {
@@ -16,32 +15,6 @@ export function findDates(text) {
   const y2 = Number(m[6]), m2 = mon(m[5]), m1 = m[2] ? mon(m[2]) : m2, y1 = m[3] ? Number(m[3]) : m1 > m2 ? y2 - 1 : y2;
   const start = iso(y1, m1, Number(m[1])), end = iso(y2, m2, Number(m[4]));
   return start && end && end >= start ? { start, end } : null;
-}
-
-function findPrice(text) {
-  const main = [], early = [];
-  for (const part of text.replace(/\b(excl|incl|p\.p|approx)\./gi, "$1").split(/[;()]|\.(?!\d)|,(?!\d)|\n/)) {
-    for (const m of part.matchAll(/([$£€])\s?(\d{1,3}(?:,\d{3})+|\d{3,6})(?:\.\d\d)?/g)) {
-      if (/supplement|deposit|surcharge|tip\b|optional|discount|save|saving|child/i.test(part)) continue;
-      (/early[\s-]*bird/i.test(part) ? early : main).push(m[1] + Number(m[2].replace(/,/g, "")).toLocaleString("en-GB"));
-    }
-  }
-  const p = main[0] || early[0]; if (!p) return "";
-  return /per person|\bp\.?\s?p\b|\beach\b/i.test(text) ? `${p} per person` : p;
-}
-function findSmallPrint(text) {
-  const room = text.match(/\b(twin|double|shared|triple)[ -](?:bed(?:ded)? )?room/i);
-  const no = /(?:excl\w*|not incl\w*|without)\.?[^.;\n]{0,25}flights?|flights?[^.;\n]{0,20}(?:not incl|excl|extra)/i.test(text), yes = !no && /(?:incl\w*)\.?[^.;\n]{0,25}flights?|flights?[^.;\n]{0,15}incl/i.test(text);
-  const s = [room && `${room[1].toLowerCase()} room`, no ? "flights not included" : yes ? "flights included" : ""].filter(Boolean).join(", ");
-  return s && s[0].toUpperCase() + s.slice(1);
-}
-function findEarlyBird(text, start) {
-  const at = text.search(/early[\s-]*bird/i); if (at < 0) return {};
-  const m = text.slice(at, at + 200).match(new RegExp(`(until|till|before|by|ends?(?: on)?|to)\\s+${DAY}\\s+(?:of )?${MONTH}(?:,? (\\d{4}))?`, "i"));
-  if (!m) return { earlyBird: true };
-  const k = mon(m[3]), d = Number(m[2]); let y = Number(m[4]) || Number((start || new Date().toISOString()).slice(0, 4));
-  let day = iso(y, k, d); if (!m[4] && start && day > start) day = iso(y - 1, k, d); // the last such day before the tour
-  return { earlyBird: true, ...(day ? { earlyBirdUntil: /before/i.test(m[1]) ? shift(day, -1) : day } : {}) };
 }
 
 const NOT = new Set(("europe european jewish jews rabbi rabbeinu rav baron dr chief lecturer historian international speakers explorers holocaust torah talmud shul synagogue early price prices our we the this and monday tuesday wednesday thursday friday sunday saturday shabbos january february march april may june july august september october november december roman winter tour tours day single flights hotel " +
@@ -75,8 +48,7 @@ function findItinerary(t, places) {
 export function detect(t, places) {
   const text = [t.summary, ...(t.details || [])].filter(Boolean).join("\n").replace(/\*\*|__|\*/g, "");
   const left = String(t.note || "").match(/(only )?\d+ (?:spaces?|places?|spots?|seats?) (?:left|remaining|available)/i);
-  const said = findDates(text), start = t.start || (said && said.start);
-  const glance = { itinerary: findItinerary(t, places), price: t.priceOnRequest ? "On request" : findPrice(text), priceNote: findSmallPrint(text), ...findEarlyBird(text, start),
-    places: left ? left[0][0].toUpperCase() + left[0].slice(1).toLowerCase() : "Open" };
+  const said = findDates(text);
+  const glance = { itinerary: findItinerary(t, places), places: left ? left[0][0].toUpperCase() + left[0].slice(1).toLowerCase() : "Open" };
   return { glance, dates: said };
 }

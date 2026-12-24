@@ -9,8 +9,8 @@
 //   start, end   dates written as YYYY-MM-DD. Tours sort themselves and move to "Past tours" after the end date.
 //   status    "open" | "soldout" | "waitlist" | "private".  hidden: true  keeps a tour off the website (a draft).
 //   summary   one line at the top of the tour page;  details  the paragraphs underneath (**bold**, *italic*, __underlined__)
-//   prices    lines such as { "label": "Per person", "amount": "$2,085" };  flights  "included" or "not included";
-//             priceOnRequest: true  shows "Price on request".  (Older tours may have a single  price  sentence instead.)
+//   cost      { price, extra, earlyBird: true, earlyPrice, earlyUntil: "2026-12-01" }: the price, shown under the details.
+//             The early bird price disappears by itself after earlyUntil.
 //   gallery   your own photos: { "img": "/img/uploads/photo.webp", "place": "gold place name", "caption": "..." };  image  the banner picture
 //   advanced  true = the tour shows the summary strip (the tick box at the bottom of a tour on the admin page)
 //   glance    what the summary strip says (admin page > a tour > Advanced options)
