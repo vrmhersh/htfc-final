@@ -126,7 +126,9 @@
     "note": "Amsterdam, The Hague & Leiden",
     "places": ["amsterdam"],
     "episodes": [11, 35, 75],
-    "cost": { "price": "$2,060 per person", "extra": "Double room, flights not included. Single supplement $395" }
+    "cost": { "price": "$2,060 per person", "extra": "Double room, flights not included. Single supplement $395" },
+    "advanced": true,
+    "glance": { "itinerary": "Amsterdam, Leiden & The Hague", "places": "Open" }
   },
   {
     "id": "worms",
