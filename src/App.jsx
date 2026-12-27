@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Routes, Route, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Linkedin } from "lucide-react";
+import { Gift, Menu, X, Linkedin } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { site } from "./content/site.js";
 import { WhatsAppLogo } from "./Logos.jsx";
@@ -29,7 +29,7 @@ function DonateLink({ onDone }) {
   };
   return <NavLink to="/sponsor" className={({ isActive }) => `donate${isActive ? " active" : ""}${lit ? " lit" : ""}`}
     onPointerDown={down} onPointerUp={() => touch.current && off(700)} onPointerCancel={() => off(0)} onClick={click}>
-    Donate<span className="dglide" aria-hidden="true"><i><b>Donate</b></i></span></NavLink>;
+    <Gift aria-hidden="true" />Donate<span className="dglide" aria-hidden="true"><i><b><Gift />Donate</b></i></span></NavLink>;
 }
 
 function Header() {

@@ -298,12 +298,13 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 /* header: the gold Donate button. Softly rounded (3D): light along the top edge, shade along the bottom. On hover, or a tap on a phone,
    a black panel with the same rounded edges and gold letters slides across it. In .dglide, i is the panel and b its letters, which move the opposite way so they stay still */
 @media(min-width:1020px){nav{align-items:center}}
-nav a.donate,nav a.donate.active{--bevel:inset 0 3px 3px rgba(255,255,255,.5),inset 0 -4px 4px rgba(0,0,0,.3);position:relative;opacity:1;text-shadow:none;padding:.7rem 1.6rem;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-size:1.02rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:var(--bevel),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
+nav a.donate,nav a.donate.active{--bevel:inset 0 3px 3px rgba(255,255,255,.5),inset 0 -4px 4px rgba(0,0,0,.3);position:relative;opacity:1;text-shadow:none;padding:.7rem 1.35rem;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-size:1.02rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:var(--bevel),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
 nav a.donate::after{display:none}
 .dglide{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .dglide i,.dglide b{position:absolute;inset:0;font-style:normal;font-weight:inherit;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 .dglide i{overflow:hidden;border-radius:inherit;background:#15171c;color:#f0d293;box-shadow:inset 0 3px 3px rgba(255,255,255,.38),inset 0 -4px 4px rgba(0,0,0,.4),inset 0 0 2px rgba(255,255,255,.35);transform:translateX(-101%)}
-.dglide b{display:grid;place-items:center;transform:translateX(101%)}
+nav a.donate,.dglide b{display:flex;align-items:center;justify-content:center;gap:.55rem}nav a.donate svg{flex:none;width:1.2em;height:1.2em}
+.dglide b{transform:translateX(101%)}
 nav a.donate:focus-visible .dglide :is(i,b),nav a.donate.lit .dglide :is(i,b){transform:none}
 nav a.donate.lit .dglide :is(i,b){transition-duration:.38s}
 @media(hover:hover){nav a.donate:hover .dglide :is(i,b){transform:none}}
