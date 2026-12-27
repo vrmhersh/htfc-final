@@ -55,7 +55,7 @@ export default function Home() {
         <p className="sub">Jewish heritage tours, lectures and the History for the Curious podcast.</p>
         <div className="btns">
           <Btn to="/tours">View upcoming tours <ArrowRight size={18} /></Btn>
-          <Btn href={site.whatsapp} className="ghost"><MessageCircle size={18} /> Join our WhatsApp group</Btn>
+          <Btn href={site.whatsapp} className="ghost"><MessageCircle size={20} fill="#25D366" /> Join our WhatsApp group</Btn>
         </div>
         <div className="dots">{site.heroSlides.map((_, k) => <button key={k} type="button" aria-label={`Banner picture ${k + 1}`} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => setI(k)} />)}</div>
       </div>
