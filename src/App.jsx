@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Link, NavLink, Routes, Route, useLocation } from "react-router-dom";
+import { Link, NavLink, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Linkedin } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { site } from "./content/site.js";
@@ -12,6 +12,25 @@ import Contact from "./pages/Contact.jsx";
 const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin) is loaded only when someone opens it
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
+
+// The gold Donate button. On a computer the black glides across on hover (styles: nav a.donate).
+// On a phone a tap plays the same glide first, then opens the page, so it is seen before the menu closes.
+const GLIDE = 420;
+function DonateLink({ onDone }) {
+  const [lit, setLit] = useState(false); const touch = useRef(false), timer = useRef(0); const go = useNavigate();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const off = (ms) => { clearTimeout(timer.current); timer.current = setTimeout(() => setLit(false), ms); };
+  const down = (e) => { touch.current = e.pointerType !== "mouse"; if (touch.current) { clearTimeout(timer.current); setLit(true); } };
+  const click = (e) => {
+    const plain = !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+    if (!touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) { onDone(); return; }
+    e.preventDefault(); clearTimeout(timer.current);
+    timer.current = setTimeout(() => { setLit(false); onDone(); go("/sponsor"); }, GLIDE);
+  };
+  return <NavLink to="/sponsor" className={({ isActive }) => `donate${isActive ? " active" : ""}${lit ? " lit" : ""}`}
+    onPointerDown={down} onPointerUp={() => touch.current && off(700)} onPointerCancel={() => off(0)} onClick={click}>
+    Donate<span className="dglide" aria-hidden="true">Donate</span></NavLink>;
+}
 
 function Header() {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
@@ -41,7 +60,7 @@ function Header() {
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
           {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
-          <NavLink to="/sponsor" className="donate" onClick={() => setOpen(false)}>Donate</NavLink>
+          <DonateLink onDone={() => setOpen(false)} />
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
           <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}

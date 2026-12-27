@@ -295,8 +295,14 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .glance em{display:block;margin-top:.35rem;font-style:normal;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--gold)}.pillsonly .pill:first-child{margin-left:0}.glance dd b{text-wrap:balance}@media(max-width:700px){.band:has(.glance){padding-top:2.4rem}.glance b{font-size:1.15rem}}
 .pillsonly:empty{display:none}
 .cost{margin:1.4rem 0}.cost p{margin:0 0 .3rem}.cost .early b,.cost .early{color:var(--gold)}.cost .xtra{opacity:.8}
-/* header: the gold Donate button */
+/* header: the gold Donate button. Raised (3D); on hover, or a tap on a phone, black with gold letters glides across it (.dglide is that black copy) */
 @media(min-width:1020px){nav{align-items:center}}
-nav a.donate,nav a.donate.active{opacity:1;text-shadow:none;padding:.5rem 1.05rem;border:1px solid var(--gold);border-radius:4px;background:var(--gold);color:var(--navy);font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
-nav a.donate::after{display:none}nav a.donate:hover,nav a.donate:focus-visible{background:transparent;color:var(--gold)}
-@media(max-width:1019px){nav a.donate,nav a.donate.active{align-self:stretch;margin:.8rem 0 .4rem;padding:.85rem 1rem;text-align:center}}
+nav a.donate,nav a.donate.active{position:relative;opacity:1;text-shadow:0 1px 0 rgba(255,255,255,.45);padding:.65rem 1.45rem;border:0;border-radius:8px;background:linear-gradient(180deg,#f6e2ae,#e2c17f 45%,#c99f58);color:var(--ink);font-size:1.02rem;font-weight:700;letter-spacing:.03em;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(110,78,28,.35),0 5px 0 #86632b,0 9px 16px rgba(0,0,0,.45);transition:transform .16s,box-shadow .3s}
+nav a.donate::after{display:none}
+.dglide{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(180deg,#2b2b36,#101016 50%,#050508);color:#f0d293;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(217,184,120,.6);clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1);pointer-events:none}
+nav a.donate:focus-visible .dglide,nav a.donate.lit .dglide{clip-path:inset(0)}
+nav a.donate.lit .dglide{transition-duration:.38s}
+@media(hover:hover){nav a.donate:hover .dglide{clip-path:inset(0)}}
+nav a.donate:active,nav a.donate.lit{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(110,78,28,.35),0 1px 0 #86632b,0 3px 7px rgba(0,0,0,.45)}
+@media(max-width:1019px){nav a.donate,nav a.donate.active{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem;text-align:center}}
+@media(prefers-reduced-motion:reduce){nav a.donate,.dglide,nav a.donate.lit .dglide{transition:none}}
