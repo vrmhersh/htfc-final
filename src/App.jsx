@@ -29,7 +29,7 @@ function DonateLink({ onDone }) {
   };
   return <NavLink to="/sponsor" className={({ isActive }) => `donate${isActive ? " active" : ""}${lit ? " lit" : ""}`}
     onPointerDown={down} onPointerUp={() => touch.current && off(700)} onPointerCancel={() => off(0)} onClick={click}>
-    Donate<span className="dglide" aria-hidden="true">Donate</span></NavLink>;
+    Donate<span className="dglide" aria-hidden="true"><i><b>Donate</b></i></span></NavLink>;
 }
 
 function Header() {
