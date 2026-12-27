@@ -3,7 +3,7 @@
 // With a mouse they open on hover; on phones and tablets the arrow beside "Tours" opens and closes them.
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { LABEL, dates, upcoming } from "./ui.jsx";
 import { cardPic } from "./pictures.js";
 
@@ -48,6 +48,7 @@ export default function ToursMenu({ children, menuOpen }) {
             <span className="d">{dates(t)}</span><span className="n serif">{t.title}</span>
             {LABEL[t.status] && <span className={`pill ${t.status}`}>{LABEL[t.status]}</span>}
           </Link>))}
+        <Link className="tall" to="/tours">All tours <ArrowRight size={18} aria-hidden="true" /></Link>
       </div>}
     </div>
   );
