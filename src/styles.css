@@ -311,3 +311,8 @@ nav a.donate.lit .dglide :is(i,b){transition-duration:.38s}
 nav a.donate:active,nav a.donate.lit{transform:scale(.98)}
 @media(max-width:1019px){nav a.donate,nav a.donate.active{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem;text-align:center}}
 @media(prefers-reduced-motion:reduce){nav a.donate,.dglide i,.dglide b,nav a.donate.lit .dglide :is(i,b){transition:none}}
+/* sponsorship page: the three numbers, each in its own card, counting up (CountUp in ui.jsx) */
+.statcards{list-style:none;display:grid;gap:1rem;margin:2.5rem 0 0;padding:0}@media(min-width:700px){.statcards{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
+.statcards li{display:grid;align-content:start;gap:.35rem;padding:1.6rem 1.2rem 1.5rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px;text-align:center}
+.statcards b{font-size:3.1rem;line-height:1.1;font-weight:600;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}.statcards li>span{font-size:.98rem;line-height:1.4;opacity:.9}
+.countup{position:relative}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

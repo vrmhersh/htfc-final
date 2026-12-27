@@ -7,7 +7,7 @@ import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.j
 import feed from "../content/episodes.json";
 import numbers from "../content/numbers.json";
 import { sponsor } from "../content/sponsor.js";
-import { Btn, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
+import { Btn, CountUp, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
 
 const player = (id) => `https://www.podbean.com/player-v2/?i=${id}-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=auto&btn-skin=7&size=150`;
 
@@ -95,7 +95,7 @@ export function Sponsor() {
   return (<Page title="Sponsor the Podcast" tab="Sponsor the podcast" img={site.pageImages.sponsor} hint="site.js → pageImages.sponsor">
     <section className="band navy"><Reveal className="wrap narrow center">
       <p className="lead">{sponsor.intro}</p>
-      <div className="stats">{sponsor.numbers.map(([n, l]) => <div key={l}><b className="serif">{n.replace("{count}", count)}</b><span>{l}</span></div>)}</div>
+      <ul className="statcards">{sponsor.numbers.map(([n, l]) => <li key={l}><b className="serif"><CountUp value={n.replace("{count}", count)} /></b><span>{l}</span></li>)}</ul>
     </Reveal></section>
 
     <section className="band green"><div className="wrap">

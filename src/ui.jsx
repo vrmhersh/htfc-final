@@ -31,6 +31,21 @@ export const useTitle = (t) => useEffect(() => {
   document.title = t ? `${t} | ${site.name}` : `${site.name} | Jewish Heritage Tours with Rabbi Aubrey Hersh`;
 }, [t]);
 
+// A number that counts up from 0 once, when it comes on screen. Keeps whatever is around it: "25,000+" counts 0+ ... 25,000+.
+export function CountUp({ value, ms = 2200 }) {
+  const ref = useRef(null); const [part, setPart] = useState(0); // how far along the count is, 0 to 1
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return setPart(1);
+    let frame = 0, from = 0;
+    const step = (t) => { from = from || t; const p = Math.min((t - from) / ms, 1); setPart(1 - (1 - p) ** 3); if (p < 1) frame = requestAnimationFrame(step); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); frame = requestAnimationFrame(step); } }, { threshold: 0.6 });
+    io.observe(ref.current); return () => { io.disconnect(); cancelAnimationFrame(frame); };
+  }, [ms]);
+  const text = String(value);
+  const now = part === 1 ? text : text.replace(/\d[\d,]*/, (n) => { const x = Math.round(+n.replace(/,/g, "") * part); return n.includes(",") ? x.toLocaleString("en-GB") : x; });
+  return <span ref={ref} className="countup"><span aria-hidden="true">{now}</span><span className="unseen">{text}</span></span>; // screen readers get the real number only
+}
+
 export function Reveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null); const [on, setOn] = useState(false);
   useEffect(() => {
