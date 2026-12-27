@@ -23,9 +23,9 @@ export const donate = {
   // A different link for each amount or currency (the closest match is used, "other" is for everything else):
   //   link: { "GBP 26": "https://...", "GBP 52": "https://...", "USD": "https://...", "other": "https://..." }
   // link is for one-time donations, monthly is for monthly ones (a separate link, set up as a repeating payment). Both work the same way.
-  // icon: "google" is Google's own button (its link must lead to a page that takes Google Pay), "card" is a plain one
+  // icon: wallet or card
   payments: [
-    { name: "Google Pay", icon: "google", link: "", monthly: "" },
+    { name: "Google Pay", icon: "wallet", link: "", monthly: "" },
     { name: "Card", icon: "card", link: "", monthly: "" },
   ],
 

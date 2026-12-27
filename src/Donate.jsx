@@ -3,11 +3,12 @@
 // The browser's own <dialog> keeps the keyboard inside it and returns it to the button that opened it.
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ChevronDown, CreditCard, EyeOff, Flame, Heart, Lightbulb, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, CreditCard, EyeOff, Flame, Heart, Lightbulb, Wallet, X } from "lucide-react";
 import { donate } from "./content/donate.js";
 import { site } from "./content/site.js";
 import { GoldButton } from "./ui.jsx";
 
+const ICONS = { wallet: Wallet, card: CreditCard };
 const SLIDE = 380; // how long the sidebar takes to leave; the same as in styles.css
 const show = (cur, n) => cur.sign + n.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 // "52", "52.50", "£1,000" -> a number; anything else, or less than the minimum -> 0
@@ -27,26 +28,6 @@ function homeCurrency() {
   return donate.currencies.some((c) => c.code === code) ? code : donate.currencies[0].code;
 }
 let chosen = ""; // the visitor's own choice, kept while they look around the site
-
-// ----- Google Pay: the button itself is drawn by Google's own script, so it always looks right. Until it is there (or if it is blocked), a plain black one
-let google;
-const loadGoogle = () => google = google || new Promise((ok, no) => {
-  const s = document.createElement("script"); s.src = "https://pay.google.com/gp/p/js/pay.js"; s.async = true;
-  s.onload = () => ok(window.google.payments.api); s.onerror = () => { google = null; s.remove(); no(); }; document.head.append(s);
-});
-function GooglePay({ onPress }) {
-  const spot = useRef(null), press = useRef(onPress); press.current = onPress; const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let here = true;
-    loadGoogle().then((api) => {
-      if (!here) return;
-      spot.current.replaceChildren(new api.PaymentsClient({ environment: "TEST" }).createButton({ onClick: () => press.current(), buttonColor: "black", buttonType: "plain", buttonSizeMode: "fill", buttonRadius: 12, buttonLocale: "en" }));
-      setReady(true);
-    }).catch(() => {});
-    return () => { here = false; };
-  }, []);
-  return <>{!ready && <button type="button" className="dn-pay dn-gplain" onClick={onPress}>Google Pay</button>}<div ref={spot} className="dn-google" hidden={!ready} /></>;
-}
 
 function Extra({ icon: Icon, title, on, set, children }) {
   const ref = useRef(null);
@@ -75,14 +56,14 @@ export function DonatePanel({ onClose }) {
   const leave = () => { if (window.history.state && window.history.state.donate) window.history.back(); else shut(); };
   useEffect(() => {
     const root = document.documentElement, bar = window.innerWidth - root.clientWidth, was = [root.style.overflow, document.body.style.paddingRight];
-    box.current.showModal(); head.current.focus(); loadGoogle().catch(() => {}); // fetched now, so it is ready by the last step
+    box.current.showModal(); head.current.focus();
     root.style.overflow = "hidden"; document.body.style.paddingRight = bar ? `${bar}px` : ""; // the page behind stays where it was
     window.history.pushState({ ...window.history.state, donate: true }, "");
     window.addEventListener("popstate", shut);
     return () => { window.removeEventListener("popstate", shut); clearTimeout(timer.current); [root.style.overflow, document.body.style.paddingRight] = was; };
   }, []);
   useEffect(() => { if (moved.current) head.current.focus(); moved.current = true; }, [step]); // a new step: start reading from its heading
-  const openSheet = () => { setMissing(""); setPaying(true); setTimeout(() => sum.current && sum.current.focus(), 60); };
+  const openSheet = () => { setMissing(""); setPaying(true); setTimeout(() => sum.current && sum.current.focus({ preventScroll: true }), 60); };
   const closeSheet = () => { setPaying(false); setTimeout(() => donateBtn.current && donateBtn.current.querySelector("button").focus(), 60); };
   const back = () => { if (paying) closeSheet(); else leave(); }; // Escape, or Back on Android: the payment box first, then the sidebar
   const choose = (k) => { setPick(k); setBad(false); };
@@ -152,8 +133,7 @@ export function DonatePanel({ onClose }) {
           <p className="dn-total"><span>{monthly ? "Every month" : "Total"}</span><b>{show(cur, amount)} <small>{cur.code}</small></b></p>
           {dedication && <p className="dn-ded">{dedication}</p>}
           <div className="dn-pays">{donate.payments.map((m) => {
-            const href = payLink(m, monthly, cur, amount), inside = <><CreditCard size={22} aria-hidden="true" />{m.name}</>;
-            if (m.icon === "google") return <GooglePay key={m.name} onPress={() => { if (href) window.location.assign(href); else setMissing(m.name); }} />;
+            const href = payLink(m, monthly, cur, amount), Icon = ICONS[m.icon] || CreditCard, inside = <><Icon size={22} aria-hidden="true" />{m.name}</>;
             return href ? <a key={m.name} className="dn-pay" href={href}>{inside}</a> : <button key={m.name} type="button" className="dn-pay" onClick={() => setMissing(m.name)}>{inside}</button>;
           })}</div>
           {missing ? <p className="dn-note" role="alert">{missing} isn’t available here yet{monthly && " for monthly donations"}. Please <a href={mail(`I would like to donate ${full}.`)}>email us</a> and we will help you donate.</p>
