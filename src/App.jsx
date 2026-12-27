@@ -43,7 +43,7 @@ function Header() {
         <nav className={open ? "open" : ""} aria-label="Main">
           {NAV.map(([to, t]) => {
             const link = <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>;
-            return to === "/tours" ? <ToursMenu key={to}>{link}</ToursMenu> : link;
+            return to === "/tours" ? <ToursMenu key={to} menuOpen={open}>{link}</ToursMenu> : link;
           })}
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">

@@ -32,26 +32,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .header.menu-open{background:rgba(41,42,69,.98)}
 .bar{max-width:1160px;margin:0 auto;padding:.6rem 24px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .logo img{height:64px;width:auto;transition:height .35s}.header.scrolled .logo img{height:46px}
-nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0;border-bottom:2px solid transparent;text-shadow:0 1px 6px rgba(0,0,0,.35)}nav a:hover,nav a.active{opacity:1;border-color:var(--gold)}
+nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0 calc(.3rem + 2px);background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .4s ease,opacity .3s;text-shadow:0 1px 6px rgba(0,0,0,.35)}nav a:hover,nav a:focus-visible,nav a.active{opacity:1;background-size:100% 2px} /* the gold line draws itself from left to right */
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
 .burger{background:none;border:0;color:#fff;cursor:pointer;padding:.4rem}
 .thanks{display:flex;align-items:center;margin-left:auto;opacity:.82;transition:opacity .25s}.thanks:hover{opacity:1}
 .thanks img{width:96px;height:auto;transition:width .35s}.header.scrolled .thanks img{width:78px}
 @media(max-width:360px){.thanks img{width:84px}}
 nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
 @media(min-width:1020px){nav{display:flex;margin-left:auto}.thanks{margin-left:.6rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.18)}.burger{display:none}}
-/* the four tours that drop down from "Tours" (computers only; the phone menu keeps the plain link) */
-.tmenu{display:contents}.tdrop{display:none}
+/* the four tours that drop down from "Tours": on hover with a mouse, with the arrow on phones and tablets */
+.tmenu{display:grid;grid-template-columns:1fr auto;align-items:center}
+.tmore{display:grid;place-items:center;width:48px;height:44px;margin:-4px 0;padding:0;background:none;border:0;color:var(--gold);cursor:pointer}.tmore svg{transition:transform .25s}.tmore[aria-expanded=true] svg{transform:rotate(180deg)}
+.tdrop{display:none;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:.8rem;padding-top:1rem}.tdrop.on{display:grid}
+.tdrop a{display:block;min-width:0;padding:0;opacity:1;text-shadow:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-bottom:2px solid var(--gold);transition:background .3s}.tdrop a:hover{background:rgba(255,255,255,.12)}
+.tdrop .timg{display:block;aspect-ratio:16/9;overflow:hidden}.tdrop img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tdrop .d{display:block;padding:.6rem .8rem 0;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.tdrop .n{display:block;padding:.1rem .8rem .7rem;font-size:1.2rem;line-height:1.25}.tdrop .pill{margin:0 .8rem .8rem}
+@media(max-width:1019px){nav.open{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:560px){.tdrop .d{padding:.5rem .6rem 0;font-size:.68rem;letter-spacing:.04em}.tdrop .n{padding:.1rem .6rem .6rem;font-size:1.05rem}.tdrop .pill{margin:0 .6rem .6rem}}
 @media(min-width:1020px){
-  .tmenu{display:block}.tmenu>a{display:block}
-  .tdrop{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;position:absolute;top:100%;width:580px;margin-left:-1rem;padding:1rem;background:#292a45;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .tmenu{display:flex}.tmenu>a{display:block}.tmore{width:36px;margin:-4px -10px -4px 0}
+  .tdrop{display:grid;gap:.9rem;position:absolute;top:100%;width:580px;margin-left:-1rem;padding:1rem;background:#292a45;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
   .tdrop.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
   .tdrop::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
-  .tdrop a{display:block;padding:0;opacity:1;text-shadow:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-bottom:2px solid var(--gold);transition:background .3s}.tdrop a:hover{background:rgba(255,255,255,.12)}
-  .tdrop .timg{display:block;aspect-ratio:16/9;overflow:hidden}.tdrop img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tdrop a:hover img{transform:scale(1.05)}
-  .tdrop .d{display:block;padding:.6rem .8rem 0;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
-  .tdrop .n{display:block;padding:.1rem .8rem .7rem;font-size:1.2rem;line-height:1.25}.tdrop .pill{margin:0 .8rem .8rem}
+  .tdrop a:hover img{transform:scale(1.05)}
 }
-@media(prefers-reduced-motion:reduce){.tdrop,.tdrop.on,.tdrop img{transition:none}.tdrop{transform:none}.tdrop a:hover img{transform:none}}
+@media(min-width:1020px) and (hover:hover){.tmore{display:none}}
+@media(prefers-reduced-motion:reduce){.tdrop,.tdrop.on,.tdrop img,.tmore svg{transition:none}.tdrop{transform:none}.tdrop a:hover img{transform:none}}
 
 /* ---------- hero and page banners ---------- */
 .hero,.pagehead{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--green) center/cover}
