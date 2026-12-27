@@ -44,7 +44,7 @@ function tidy(t) {
   const out = { ...t };
   for (const k of ["note", "summary", "leaders", "image"]) if (!out[k] || !String(out[k]).trim()) delete out[k];
   if (Array.isArray(out.gallery) && !out.gallery.length) delete out.gallery;
-  if (out.cost) { out.cost = Object.fromEntries(Object.entries(out.cost).filter(([, v]) => v)); if (!out.cost.earlyBird) { delete out.cost.earlyPrice; delete out.cost.earlyUntil; } if (!Object.keys(out.cost).some((k) => k !== "off")) delete out.cost; }
+  if (out.cost) { out.cost = Object.fromEntries(Object.entries(out.cost).filter(([, v]) => v)); if (!out.cost.earlyBird) { delete out.cost.earlyPrice; delete out.cost.earlyUntil; } if (out.cost.off && Object.keys(out.cost).length === 1) delete out.cost; } // an empty cost stays: the price is switched on, just not typed yet
   if (out.glance) { out.glance = Object.fromEntries(Object.entries(out.glance).filter(([, v]) => v)); if (!Object.keys(out.glance).length) delete out.glance; }
   if (!out.advanced) delete out.advanced;
   if (!out.hidden) delete out.hidden;
