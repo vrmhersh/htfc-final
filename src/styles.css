@@ -27,7 +27,7 @@ nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0;bo
 .thanks{display:flex;align-items:center;margin-left:auto;opacity:.82;transition:opacity .25s}.thanks:hover{opacity:1}
 .thanks img{width:96px;height:auto;transition:width .35s}.header.scrolled .thanks img{width:78px}
 @media(max-width:360px){.thanks img{width:84px}}
-nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.open{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
 @media(min-width:1020px){nav{display:flex;margin-left:auto}.thanks{margin-left:.6rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.18)}.burger{display:none}}
 
 /* ---------- hero and page banners ---------- */
@@ -288,8 +288,8 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
    Softly rounded (3D): light along the top edge, shade along the bottom. On hover, or a tap on a phone, a black panel with the same rounded edges
    and gold letters slides across. In .dglide, i is the panel and b its letters, which move the opposite way so they stay still.
    Each size sets its own --hi (light) and --lo (shade) depth, padding and corner */
-a.gold3d.gold3d{--hi:3px;--lo:4px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;opacity:1;text-shadow:none;text-decoration:none;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.5),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
-a.gold3d::after{display:none}a.gold3d svg{flex:none}
+:is(a,button).gold3d.gold3d{--hi:3px;--lo:4px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;opacity:1;text-shadow:none;text-decoration:none;font-family:inherit;line-height:inherit;cursor:pointer;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.5),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
+:is(a,button).gold3d::after{display:none}:is(a,button).gold3d svg{flex:none}
 .dglide{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .dglide i,.dglide b{position:absolute;inset:0;font-style:normal;font-weight:inherit;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 .dglide i{overflow:hidden;border-radius:inherit;background:#15171c;color:#f0d293;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.38),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.4),inset 0 0 2px rgba(255,255,255,.35);transform:translateX(-101%)}
@@ -297,15 +297,58 @@ a.gold3d::after{display:none}a.gold3d svg{flex:none}
 .gold3d:focus-visible .dglide :is(i,b),.gold3d.lit .dglide :is(i,b){transform:none}
 .gold3d.lit .dglide :is(i,b){transition-duration:.38s}
 @media(hover:hover){.gold3d:hover .dglide :is(i,b){transform:none}}
-a.gold3d.gold3d:active,a.gold3d.gold3d.lit{transform:scale(.98)}
+:is(a,button).gold3d.gold3d:active,:is(a,button).gold3d.gold3d.lit{transform:scale(.98)}
 /* sizes */
 @media(min-width:1020px){nav{align-items:center}}
-a.gold3d.donate{padding:.7rem 1.35rem;font-size:1.02rem;white-space:nowrap}a.gold3d.donate svg{width:1.2em;height:1.2em}
-@media(max-width:1019px){a.gold3d.donate{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem}}
-a.gold3d.btn{--hi:3.5px;--lo:5px;padding:1.05rem 1.9rem;border-radius:13px;font-size:1.05rem}
+:is(a,button).gold3d.donate{padding:.7rem 1.35rem;font-size:1.02rem;white-space:nowrap}:is(a,button).gold3d.donate svg{width:1.2em;height:1.2em}
+@media(max-width:1019px){:is(a,button).gold3d.donate{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem}}
+:is(a,button).gold3d.btn{--hi:3.5px;--lo:5px;padding:1.05rem 1.9rem;border-radius:13px;font-size:1.05rem}
 /* the floating one in the bottom right corner: under the header (so the open phone menu covers it), over everything else */
-a.gold3d.donatefloat{--hi:2px;--lo:3px;position:fixed;z-index:40;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));gap:.45rem;padding:.6rem 1.05rem;border-radius:999px;font-size:.92rem;line-height:1.3;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.5),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.4);transition:transform .35s,opacity .35s,visibility .35s}a.gold3d.donatefloat.away{opacity:0;visibility:hidden;transform:translateY(16px)}a.gold3d.donatefloat svg{width:1.05em;height:1.05em}
-@media(max-width:760px){a.gold3d.donatefloat{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));padding:.68rem 1.05rem}.fbot{padding-bottom:2.6rem}}
+:is(a,button).gold3d.donatefloat{--hi:2px;--lo:3px;position:fixed;z-index:40;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));gap:.45rem;padding:.6rem 1.05rem;border-radius:999px;font-size:.92rem;line-height:1.3;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.5),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.4);transition:transform .35s,opacity .35s,visibility .35s}:is(a,button).gold3d.donatefloat.away{opacity:0;visibility:hidden;transform:translateY(16px)}:is(a,button).gold3d.donatefloat svg{width:1.05em;height:1.05em}
+@media(max-width:760px){:is(a,button).gold3d.donatefloat{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));padding:.68rem 1.05rem}.fbot{padding-bottom:2.6rem}}
 @media print{.donatefloat{display:none!important}}
-a.gold3d.fsponsor{--hi:2px;--lo:2.5px;padding:.42rem 1.15rem;border-radius:999px}
-@media(prefers-reduced-motion:reduce){a.gold3d.gold3d,a.gold3d.donatefloat,.dglide i,.dglide b,.gold3d.lit .dglide :is(i,b){transition:none}}
+:is(a,button).gold3d.fsponsor{--hi:2px;--lo:2.5px;padding:.42rem 1.15rem;border-radius:999px}
+@media(prefers-reduced-motion:reduce){:is(a,button).gold3d.gold3d,:is(a,button).gold3d.donatefloat,.dglide i,.dglide b,.gold3d.lit .dglide :is(i,b){transition:none}}
+/* ---------- the donate sidebar (Donate.jsx) ---------- */
+.dn{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:var(--ink);background:rgba(16,17,30,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:dnfade .3s ease}
+.dn::backdrop{background:transparent}.dn.leaving{opacity:0;transition:opacity .36s ease}
+.dn-panel{position:absolute;inset:0 0 0 auto;width:min(480px,100%);overflow:hidden;background:var(--cream);box-shadow:-18px 0 50px rgba(0,0,0,.45);animation:dnin .42s cubic-bezier(.2,.8,.2,1)}
+.dn.leaving .dn-panel{transform:translateX(100%);transition:transform .36s cubic-bezier(.5,0,.8,.4)}
+@keyframes dnfade{from{opacity:0}}@keyframes dnin{from{transform:translateX(100%)}}@keyframes dnstep{from{opacity:0;transform:translateX(22px)}}@keyframes dnsheet{from{transform:translate(-55%,105%)}}
+.dn-main{display:flex;flex-direction:column;height:100%;background:linear-gradient(120deg,var(--navy) 35%,#1f3a37)}
+.dn-top{position:relative;flex:none;padding:calc(1.5rem + env(safe-area-inset-top)) 1.6rem 1.5rem;color:#f1ede4}.dn-top h2{margin:0 2.6rem .5rem 0;font-size:2.15rem;color:var(--gold)}.dn-top p{line-height:1.55;font-size:1rem;opacity:.92}
+.dn :is(h2,h3):focus{outline:none}
+.dn-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background .2s}.dn-top .dn-x{position:absolute;top:calc(1rem + env(safe-area-inset-top));right:.9rem}.dn-top .dn-x:hover{background:rgba(255,255,255,.14)}.dn-sheet .dn-x{margin-right:-.6rem}.dn-sheet .dn-x:hover{background:rgba(0,0,0,.08)}
+.dn-back{display:inline-flex;align-items:center;gap:.45rem;margin:-.35rem 0 .7rem -.3rem;padding:.35rem .3rem;border:0;background:none;color:inherit;font:500 .95rem Inter,system-ui,sans-serif;cursor:pointer}.dn-back:hover{color:var(--gold)}
+.dn-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.7rem 1.6rem 2rem;border-radius:22px 22px 0 0;background:var(--cream);animation:dnstep .35s ease}
+.dn-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}.dn-row h3{margin:0;font-size:1.1rem;font-weight:600}.dn-row h3.serif{font-size:1.9rem}
+.dn-cur{position:relative;display:inline-flex;align-items:center}.dn-cur svg{position:absolute;right:.8rem;pointer-events:none}.dn-cur select{appearance:none;-webkit-appearance:none;padding:.5rem 2.2rem .5rem 1rem;border:1px solid rgba(184,146,74,.55);border-radius:999px;background:#fffaf0;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.4;cursor:pointer}
+.dn-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.1rem}
+:is(a,button).gold3d.dn-amt{--hi:3px;--lo:3px;padding:.95rem .3rem;border-radius:13px;background:linear-gradient(180deg,#fffdf8,#f1e6cf);font:600 1.75rem/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;box-shadow:inset 0 3px 3px #fff,inset 0 -3px 3px rgba(120,84,30,.2),0 0 0 1px rgba(184,146,74,.45),0 3px 8px rgba(60,42,10,.14)}
+:is(a,button).gold3d.dn-amt.on{background:linear-gradient(180deg,#f4e0b1,#ecd193);box-shadow:inset 0 3px 3px rgba(255,255,255,.7),inset 0 -3px 3px rgba(120,84,30,.25),0 0 0 2px var(--gold-d)}
+:is(a,button).gold3d.dn-other{grid-column:1/-1;padding:.8rem;font:600 1.08rem/1.4 Inter,system-ui,sans-serif}
+:is(a,button).gold3d.dn-wide{width:100%}
+.dn-form{gap:.6rem;margin-top:1.3rem;animation:dnfade .3s ease}.dn-form label,.dn-lab{display:block;font-weight:600;font-size:1.02rem}.dn-form .btn{margin-top:.5rem}
+.dn :is(textarea,input:not([type=checkbox],[type=radio])){width:100%;padding:.8rem .95rem;border:1px solid rgba(120,94,50,.55);border-radius:10px;background:#fffdf8;color:var(--ink);font-size:1rem;line-height:1.5}.dn ::placeholder{color:#77705f;opacity:1}
+.dn :is(textarea,input,select):focus{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(184,146,74,.35);outline:none}
+.dn-own{position:relative}.dn-own span{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1.2rem;font-weight:600}.dn .dn-own input:not([type=checkbox],[type=radio]){padding-left:2.9rem;font-size:1.2rem;font-weight:600}
+.dn-bad{color:#8a2f1b;font-size:.95rem;line-height:1.45}
+.dn-sponsor{margin-top:1.9rem;padding-top:1.5rem;border-top:1px solid rgba(184,146,74,.45)}.dn-sponsor p{margin:0 0 .8rem;font-size:1rem;line-height:1.5}
+.dn-lab{margin-bottom:.6rem}.dn textarea{resize:vertical;margin-bottom:1.2rem}
+.dn-extra{margin-top:.75rem;border:1px solid rgba(184,146,74,.4);border-radius:12px;background:#fffaf0;transition:border-color .2s}.dn-extra.on{border-color:var(--gold-d)}
+.dn-extra>label{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;font-weight:500;line-height:1.4;cursor:pointer}.dn-extra>label span{flex:1}.dn-extra>label svg{flex:none;color:#8a6626}.dn-extra>label input{flex:none;width:21px;height:21px;margin:0;accent-color:#8a6626;cursor:pointer}
+.dn-more{padding:0 1rem 1rem;animation:dnfade .3s ease}
+.dn-kinds{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}.dn-kinds label{display:block;cursor:pointer}.dn-kinds input{position:absolute;opacity:0;width:1px;height:1px}.dn-kinds span{display:block;padding:.4rem .85rem;border:1px solid rgba(120,94,50,.5);border-radius:999px;font-size:.93rem;line-height:1.4}.dn-kinds input:checked+span{background:var(--navy);border-color:var(--navy);color:#f0d293}.dn-kinds input:focus-visible+span{outline:2px solid var(--gold-d);outline-offset:2px}
+.dn-foot{flex:none;padding:1rem 1.6rem calc(1.1rem + env(safe-area-inset-bottom));background:#fffaf0;box-shadow:0 -6px 18px rgba(60,42,10,.12)}
+.dn-veil{position:absolute;inset:0;background:rgba(16,17,30,.55);animation:dnfade .3s ease}
+.dn-sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;padding:1.3rem 1.6rem calc(1.7rem + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-top:3px solid var(--gold);background:#fffaf0;box-shadow:0 -14px 40px rgba(0,0,0,.35);transform-origin:0 100%;animation:dnsheet .45s cubic-bezier(.2,.8,.2,1)}
+.dn-total{display:flex;align-items:baseline;justify-content:space-between;margin:.9rem 0 0;padding:.85rem 0;border-block:1px solid rgba(184,146,74,.4);font-size:1.08rem;font-weight:600}.dn-total b{font-size:1.45rem;font-variant-numeric:lining-nums}.dn-total small{font-size:.85rem;font-weight:500;opacity:.75}
+.dn-ded{margin:.8rem 0 0;font:italic 500 1.3rem/1.35 "Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
+.dn-pays{display:grid;gap:.75rem;margin-top:1.2rem}.dn-pay{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;padding:.95rem 1rem;border:1px solid rgba(184,146,74,.5);border-radius:12px;background:linear-gradient(180deg,#fff,#f6edda);color:var(--ink);font:600 1.08rem/1.4 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 -3px 3px rgba(120,84,30,.13),0 3px 8px rgba(60,42,10,.12);transition:background .2s,color .2s,transform .16s}
+.dn-pay:first-child{border-color:#15171c;background:#15171c;color:#f0d293;box-shadow:inset 0 3px 3px rgba(255,255,255,.3),inset 0 -4px 4px rgba(0,0,0,.4),0 3px 8px rgba(60,42,10,.2)}.dn-pay:active{transform:scale(.985)}
+@media(hover:hover){.dn-pay:hover{background:#15171c;color:#f0d293}.dn-pay:first-child:hover{background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink)}}
+.dn-note{margin:1rem 0 0;font-size:.97rem;line-height:1.55}.dn-note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.dn :is(button,a):focus-visible{outline-color:var(--gold-d)}.dn-top :is(button,a):focus-visible{outline-color:var(--gold)}
+.dn-extra{scroll-margin-bottom:1rem}
+@media(max-width:640px){.dn-panel{width:100%}}@media(max-height:480px){.dn-panel{width:min(620px,100%)}.dn-main{overflow-y:auto}.dn-body{flex:1 0 auto;overflow:visible}.dn-foot{position:sticky;bottom:0;padding-block:.6rem}}
+@media(prefers-reduced-motion:reduce){.dn,.dn *{animation:none!important;transition:none!important}}

@@ -4,7 +4,8 @@ import { Gift, Heart, Menu, X, Linkedin } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { site } from "./content/site.js";
 import { WhatsAppLogo } from "./Logos.jsx";
-import { GoldLink } from "./ui.jsx";
+import { GoldButton, GoldLink } from "./ui.jsx";
+import { DonatePanel } from "./Donate.jsx";
 import Home from "./pages/Home.jsx";
 import { NotFound, Region, TourPage, Tours } from "./pages/Tours.jsx";
 import { Podcast, Sponsor } from "./pages/Podcast.jsx";
@@ -14,7 +15,7 @@ const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
 
-function Header() {
+function Header({ onDonate }) {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
   useEffect(() => { setOpen(false); if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
@@ -42,7 +43,7 @@ function Header() {
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
           {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
-          <GoldLink to="/sponsor" as={NavLink} className="donate" onDone={() => setOpen(false)}><Gift aria-hidden="true" />Donate</GoldLink>
+          <GoldButton className="donate" aria-haspopup="dialog" onPress={() => { setOpen(false); onDonate(); }}><Gift aria-hidden="true" />Donate</GoldButton>
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
           <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}
@@ -85,22 +86,20 @@ function Footer() {
 }
 
 // The small Donate button in the bottom right corner: glides in once the visitor starts scrolling, and out again at the top of the page.
-// On the sponsorship page itself, pressing it goes back to the top.
-function FloatingDonate() {
-  const { pathname } = useLocation(); const [show, setShow] = useState(false);
+function FloatingDonate({ onDonate }) {
+  const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 60); on();
     window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);
   }, []);
-  return <GoldLink to="/sponsor" className={`donatefloat${show ? "" : " away"}`}
-    onDone={() => { if (pathname === "/sponsor") window.scrollTo({ top: 0, behavior: "smooth" }); }}><Heart aria-hidden="true" fill="currentColor" />Donate</GoldLink>;
+  return <GoldButton className={`donatefloat${show ? "" : " away"}`} aria-haspopup="dialog" onPress={onDonate}><Heart aria-hidden="true" fill="currentColor" />Donate</GoldButton>;
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { pathname } = useLocation(); const [giving, setGiving] = useState(false); const donate = () => setGiving(true); // giving: the donate sidebar is open
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return <Suspense fallback={null}><Admin /></Suspense>;
   return (<>
-    <Header />
+    <Header onDonate={donate} />
     <main>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -119,7 +118,8 @@ export default function App() {
     </main>
     <Supporter />
     <Footer />
-    <FloatingDonate />
+    <FloatingDonate onDonate={donate} />
+    {giving && <DonatePanel onClose={() => setGiving(false)} />}
     <Analytics />
   </>);
 }

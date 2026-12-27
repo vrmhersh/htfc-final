@@ -267,22 +267,31 @@ export const Quote = () => (
 );
 
 // The raised gold buttons (Donate, and every sponsorship button; styles: .gold3d). On a computer black glides across on hover.
-// On a phone a tap plays the same glide first, then opens the page, so it is seen before the page changes.
+// On a phone a tap plays the same glide first, then does its job, so it is seen before the page changes.
 const GLIDE = 420;
-export function GoldLink({ to, className = "", onDone, children, as: Tag = Link }) {
-  const [lit, setLit] = useState(false); const touch = useRef(false), timer = useRef(0); const go = useNavigate(); const { pathname } = useLocation();
+function useGlide(now, after) { // now: a mouse click or the keyboard; after: a tap, once the glide has played
+  const [lit, setLit] = useState(false); const touch = useRef(false), timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
   const off = (ms) => { clearTimeout(timer.current); timer.current = setTimeout(() => setLit(false), ms); };
-  const down = (e) => { touch.current = e.pointerType !== "mouse"; if (touch.current) { clearTimeout(timer.current); setLit(true); } };
-  const done = () => onDone && onDone();
-  const click = (e) => {
+  const onPointerDown = (e) => { touch.current = e.pointerType !== "mouse"; if (touch.current) { clearTimeout(timer.current); setLit(true); } };
+  const onClick = (e) => {
     const plain = !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-    if (!touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    if (!touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) return now();
     e.preventDefault(); clearTimeout(timer.current);
-    timer.current = setTimeout(() => { setLit(false); done(); go(to, { replace: pathname === to }); }, GLIDE);
+    timer.current = setTimeout(() => { setLit(false); after(); }, GLIDE);
   };
-  return <Tag to={to} className={`gold3d ${className}${lit ? " lit" : ""}`}
-    onPointerDown={down} onPointerUp={() => touch.current && off(700)} onPointerCancel={() => off(0)} onClick={click}>
-    {children}<span className="dglide" aria-hidden="true"><i><b>{children}</b></i></span></Tag>;
+  return [lit, { onPointerDown, onPointerUp: () => touch.current && off(700), onPointerCancel: () => off(0), onClick }];
+}
+const goldInside = (children) => <>{children}<span className="dglide" aria-hidden="true"><i><b>{children}</b></i></span></>;
+export function GoldLink({ to, className = "", children }) {
+  const go = useNavigate(); const { pathname } = useLocation();
+  const [lit, hands] = useGlide(() => {}, () => go(to, { replace: pathname === to }));
+  return <Link to={to} className={`gold3d ${className}${lit ? " lit" : ""}`} {...hands}>{goldInside(children)}</Link>;
+}
+// The same button for something that happens on the page (opening the donate sidebar, and the buttons in it).
+export function GoldButton({ onPress = () => {}, className = "", children, type = "button", ...p }) {
+  const [lit, hands] = useGlide(onPress, onPress);
+  if (type === "submit") delete hands.onClick; // the form does the work
+  return <button type={type} className={`gold3d ${className}${lit ? " lit" : ""}`} {...p} {...hands}>{goldInside(children)}</button>;
 }
 export const SponsorBtn = ({ children }) => <GoldLink to="/sponsor" className="btn">{children}</GoldLink>;
