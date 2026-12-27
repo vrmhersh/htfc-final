@@ -289,9 +289,8 @@ export function GoldLink({ to, className = "", children }) {
   return <Link to={to} className={`gold3d ${className}${lit ? " lit" : ""}`} {...hands}>{goldInside(children)}</Link>;
 }
 // The same button for something that happens on the page (opening the donate sidebar, and the buttons in it).
-export function GoldButton({ onPress = () => {}, className = "", children, type = "button", ...p }) {
+export function GoldButton({ onPress = () => {}, className = "", children, ...p }) {
   const [lit, hands] = useGlide(onPress, onPress);
-  if (type === "submit") delete hands.onClick; // the form does the work
-  return <button type={type} className={`gold3d ${className}${lit ? " lit" : ""}`} {...p} {...hands}>{goldInside(children)}</button>;
+  return <button type="button" className={`gold3d ${className}${lit ? " lit" : ""}`} {...p} {...hands}>{goldInside(children)}</button>;
 }
 export const SponsorBtn = ({ children }) => <GoldLink to="/sponsor" className="btn">{children}</GoldLink>;
