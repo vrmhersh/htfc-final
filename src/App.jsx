@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Routes, Route, useLocation } from "react-router-dom";
-import { Gift, Menu, X, Linkedin } from "lucide-react";
+import { Gift, Heart, Menu, X, Linkedin } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { site } from "./content/site.js";
 import { WhatsAppLogo } from "./Logos.jsx";
@@ -107,6 +107,8 @@ export default function App() {
     </main>
     <Supporter />
     <Footer />
+    {/* the small Donate button that stays in the corner while scrolling; on the sponsorship page itself it goes back to the top */}
+    <GoldLink to="/sponsor" className="donatefloat" onDone={() => { if (pathname === "/sponsor") window.scrollTo({ top: 0, behavior: "smooth" }); }}><Heart aria-hidden="true" fill="currentColor" />Donate</GoldLink>
     <Analytics />
   </>);
 }
