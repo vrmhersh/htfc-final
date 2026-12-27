@@ -64,5 +64,5 @@ export const ToursMenu = (p) => <Menu {...p} label="Show upcoming tours" panel={
 
 /* ---------- Podcast: the two newest episodes, ready to play. One keeps playing while visitors move around the website ---------- */
 const latest = allEpisodes.filter((e) => e.audio).sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 2);
-const EpisodeBars = () => latest.map((e) => <MiniPlayer key={e.link} preload="none" src={e.audio} title={`${e.n ? `#${e.n} ` : ""}${e.title}`} sub={e.date ? longDay(e.date) : "Press play to listen"} />);
+const EpisodeBars = () => latest.map((e) => <MiniPlayer key={e.link} logo preload="none" src={e.audio} title={`${e.n ? `#${e.n} ` : ""}${e.title}`} sub={e.date ? longDay(e.date) : "Press play to listen"} />);
 export const PodcastMenu = (p) => (latest.length ? <Menu {...p} label="Show the latest podcasts" className="pdrop" panel={<EpisodeBars />} /> : p.children);
