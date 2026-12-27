@@ -49,11 +49,14 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 .tdrop .d{display:block;padding:.6rem .8rem 0;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .tdrop .n{display:block;padding:.1rem .8rem .7rem;font-size:1.2rem;line-height:1.25}.tdrop .pill{margin:0 .8rem .8rem}
 .tdrop a.tall{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:600;transition:background .3s,color .3s}.tdrop a.tall:hover{background:var(--gold);color:var(--ink)}
+/* the latest podcasts that drop down from "Podcast": the small green and gold players, one under the other */
+.tdrop.pdrop{grid-template-columns:minmax(0,1fr);gap:.7rem}.pdrop .mini{background:#163125}.pdrop .mini.on{background:#122a1f}
 @media(max-width:1019px){nav.open{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow-y:auto;overscroll-behavior:contain}}
 @media(max-width:560px){.tdrop .d{padding:.5rem .6rem 0;font-size:.68rem;letter-spacing:.04em}.tdrop .n{padding:.1rem .6rem .6rem;font-size:1.05rem}.tdrop .pill{margin:0 .6rem .6rem}}
 @media(min-width:1020px){
   .tmenu{display:flex}.tmenu>a{display:block}.tmore{width:36px;margin:-4px -10px -4px 0}
   .tdrop{display:grid;gap:.9rem;position:absolute;top:100%;width:580px;margin-left:-1rem;padding:1rem;background:#292a45;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .tdrop.pdrop{width:460px;background:var(--green)}
   .tdrop.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
   .tdrop::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
   .tdrop a:hover img{transform:scale(1.05)}

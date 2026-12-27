@@ -28,7 +28,7 @@ export function Player({ episode, date, audioRef, playing, setPlaying }) {
   return (
     <div className={`pcard${playing ? " live" : ""}`} role="region" aria-label="Podcast player">
       <audio ref={audioRef} preload="none" src={episode.audio}
-        onPlay={() => { setPlaying(true); setFailed(false); }} onPause={() => setPlaying(false)}
+        onPlay={(e) => { document.querySelectorAll("audio").forEach((o) => o !== e.target && o.pause()); setPlaying(true); setFailed(false); }} onPause={() => setPlaying(false)}
         onWaiting={() => setWait(true)} onPlaying={() => setWait(false)} onCanPlay={() => setWait(false)}
         onEmptied={() => { setT(0); setLen(NaN); setPlaying(false); setWait(false); setFailed(false); }}
         onTimeUpdate={(e) => setT(e.target.currentTime)} onDurationChange={(e) => setLen(e.target.duration)}

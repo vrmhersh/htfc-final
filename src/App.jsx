@@ -9,7 +9,7 @@ import { NotFound, Region, TourPage, Tours } from "./pages/Tours.jsx";
 import { Podcast, Sponsor } from "./pages/Podcast.jsx";
 import { About, Lectures, Testimonials, Writings } from "./pages/Pages.jsx";
 import Contact from "./pages/Contact.jsx";
-import ToursMenu from "./ToursMenu.jsx";
+import { PodcastMenu, ToursMenu } from "./HeaderMenus.jsx";
 const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin) is loaded only when someone opens it
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
@@ -43,7 +43,8 @@ function Header() {
         <nav className={open ? "open" : ""} aria-label="Main">
           {NAV.map(([to, t]) => {
             const link = <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>;
-            return to === "/tours" ? <ToursMenu key={to} menuOpen={open}>{link}</ToursMenu> : link;
+            const Drop = { "/tours": ToursMenu, "/podcast": PodcastMenu }[to]; // these two have a dropdown
+            return Drop ? <Drop key={to} menuOpen={open}>{link}</Drop> : link;
           })}
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
