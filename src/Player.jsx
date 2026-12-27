@@ -28,7 +28,7 @@ export function Player({ episode, date, audioRef, playing, setPlaying }) {
   return (
     <div className={`pcard${playing ? " live" : ""}`} role="region" aria-label="Podcast player">
       <audio ref={audioRef} preload="none" src={episode.audio}
-        onPlay={(e) => { document.querySelectorAll("audio").forEach((o) => o !== e.target && o.pause()); setPlaying(true); setFailed(false); }} onPause={() => setPlaying(false)}
+        onPlay={() => { setPlaying(true); setFailed(false); }} onPause={() => setPlaying(false)}
         onWaiting={() => setWait(true)} onPlaying={() => setWait(false)} onCanPlay={() => setWait(false)}
         onEmptied={() => { setT(0); setLen(NaN); setPlaying(false); setWait(false); setFailed(false); }}
         onTimeUpdate={(e) => setT(e.target.currentTime)} onDurationChange={(e) => setLen(e.target.duration)}
@@ -66,9 +66,8 @@ export function Player({ episode, date, audioRef, playing, setPlaying }) {
 
 // A small, quiet player for single recordings (Lectures page): play button, title, slim gold progress line, time.
 // Starting one recording pauses any other that is playing.
-// logo = show the coloured logo box beside it (header dropdown).
 // preload="none" loads nothing until play is pressed; "sub" (e.g. the date) shows until the length is known.
-export function MiniPlayer({ title, src, sub, logo, preload = "metadata" }) {
+export function MiniPlayer({ title, src, sub, preload = "metadata" }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false); const [t, setT] = useState(0); const [len, setLen] = useState(NaN);
   const [failed, setFailed] = useState(false);
@@ -81,7 +80,6 @@ export function MiniPlayer({ title, src, sub, logo, preload = "metadata" }) {
     <div className={`mini${playing ? " on" : ""}`}>
       <audio ref={ref} preload={preload} src={src} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
         onTimeUpdate={(e) => setT(e.target.currentTime)} onLoadedMetadata={(e) => setLen(e.target.duration)} onError={() => setFailed(true)} />
-      {logo && <span className="brandpic" aria-hidden="true"><img src={site.logo} alt="" /></span>}
       <button type="button" className="mplay" onClick={play} aria-label={`${playing ? "Pause" : "Play"}: ${title}`}>
         {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="nudge" />}</button>
       <div className="mbody">

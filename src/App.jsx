@@ -16,8 +16,9 @@ const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lec
 
 function Header() {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
-  const { pathname, hash } = useLocation();
-  useEffect(() => { setOpen(false); if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => setOpen(false), [key]); // any link closes the phone menu, even one to the page you are on
+  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 30); on();
     window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);

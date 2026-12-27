@@ -2,11 +2,11 @@
 // With a mouse they open on hover; on phones and tablets the arrow beside the link opens and closes them.
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Play } from "lucide-react";
 import { LABEL, dates, upcoming } from "./ui.jsx";
 import { cardPic } from "./pictures.js";
-import { allEpisodes } from "./episodes.js";
-import { MiniPlayer } from "./Player.jsx";
+import { allEpisodes, episodeId } from "./episodes.js";
+import { site } from "./content/site.js";
 import { longDay } from "./TourGlance.jsx";
 
 const wide = () => window.matchMedia("(min-width:1020px)").matches; // the full header, not the phone menu
@@ -62,7 +62,12 @@ function TourBoxes() {
 }
 export const ToursMenu = (p) => <Menu {...p} label="Show upcoming tours" panel={<TourBoxes />} />;
 
-/* ---------- Podcast: the two newest episodes, ready to play. One keeps playing while visitors move around the website ---------- */
-const latest = allEpisodes.filter((e) => e.audio).sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 2);
-const EpisodeBars = () => latest.map((e) => <MiniPlayer key={e.link} logo preload="none" src={e.audio} title={`${e.n ? `#${e.n} ` : ""}${e.title}`} sub={e.date ? longDay(e.date) : "Press play to listen"} />);
+/* ---------- Podcast: the two newest episodes. Each bar opens the Podcast page with that episode ready in the player ---------- */
+const latest = [...allEpisodes].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 2);
+const EpisodeBars = () => latest.map((e) => (
+  <Link key={e.link} className="pbar" to={`/podcast?episode=${encodeURIComponent(episodeId(e))}`}>
+    <span className="brandpic" aria-hidden="true"><img src={site.logo} alt="" /></span>
+    <span className="ptext"><b>{e.n ? `#${e.n} ` : ""}{e.title}</b>{e.date && <small>{longDay(e.date)}</small>}</span>
+    <span className="pgo" aria-hidden="true"><Play size={18} fill="currentColor" /></span>
+  </Link>));
 export const PodcastMenu = (p) => (latest.length ? <Menu {...p} label="Show the latest podcasts" className="pdrop" panel={<EpisodeBars />} /> : p.children);

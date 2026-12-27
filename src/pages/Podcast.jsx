@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { flushSync } from "react-dom";
 import { ArrowRight, ExternalLink, Pause, Play } from "lucide-react";
 import { Player, toggle } from "../Player.jsx";
+import { episodeId } from "../episodes.js";
 import { site } from "../content/site.js";
 import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
@@ -16,10 +18,15 @@ const count = Math.max(episodes.length, ...episodes.map((e) => e.n || 0)); // th
 const when = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""; // midday, so no time zone shifts it to the day before
 const FIRST = 12; // how many episodes show before "Show more"
 
+// /podcast?episode=205 opens the page at the player with that episode in it (the header dropdown links here)
+const asked = (search) => { const id = new URLSearchParams(search).get("episode"); return id ? episodes.find((e) => String(episodeId(e)) === id) : null; };
+
 export function Podcast() {
-  const [id, setId] = useState(episodes[0] && episodes[0].link); const [find, setFind] = useState(""); const [more, setMore] = useState(FIRST);
+  const { search, key } = useLocation(); const spot = useRef(null);
+  const [id, setId] = useState((asked(search) || episodes[0] || {}).link); const [find, setFind] = useState(""); const [more, setMore] = useState(FIRST);
   const cur = episodes.find((e) => e.link === id) || episodes[0];
   const audio = useRef(null); const [playing, setPlaying] = useState(false);
+  useEffect(() => { const e = asked(search); if (e) { setId(e.link); spot.current.scrollIntoView({ block: "start" }); } }, [search, key]);
   // Pressing an episode plays it (pressing the one already chosen pauses or resumes).
   const pick = (e) => {
     if (e === cur) return toggle(audio.current);
@@ -36,7 +43,7 @@ export function Podcast() {
         <p className="sub2">{podcastSub.replace("{count}", count)}</p>
         <div className="pgraphic">
           <Pic src={site.podcastGraphic} alt="Some of the episodes: Yishmael vs Yisrael, Ramchal, The French Revolution, Where is the Menorah?, Oral Law, The Rothschilds, Holocaust Shadows, Origins of Christianity, American Beginnings, Rabbi Akiva Eger"
-            label="Podcast episode names graphic" hint="site.js → podcastGraphic" ratio="16/9" />
+            label="Podcast episode names graphic" hint="site.js → podcastGraphic" ratio="16/9" width="796" height="604" />
         </div>
         {!site.podcastGraphic && <div className="chips">{featured.map((f) => <span key={f}>{f}</span>)}</div>}
         {/* edited on the admin page (Podcast numbers), stored in src/content/numbers.json */}
@@ -46,7 +53,7 @@ export function Podcast() {
     </div></section>
 
     <section className="band navy"><div className="wrap narrow">
-      <h2 className="serif center">Listen here</h2>
+      <h2 className="serif center listen" ref={spot}>Listen here</h2>
       {site.podbeanEmbed
         ? <iframe className="player" title="History for the Curious podcast player" src={site.podbeanEmbed} width="100%" height="315" loading="lazy" allow="autoplay" />
         : cur && <>

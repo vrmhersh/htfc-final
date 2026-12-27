@@ -51,10 +51,11 @@ nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;ri
 .tdrop a.tall{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;background:none;border:1px solid var(--gold);color:var(--gold);font-weight:600;transition:background .3s,color .3s}.tdrop a.tall:hover{background:var(--gold);color:var(--ink)}
 /* the latest podcasts that drop down from "Podcast": bars with the coloured logo box, the title and a play button */
 .tdrop.pdrop{grid-template-columns:minmax(0,1fr);gap:.8rem}
-.pdrop .mini{align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-bottom:2px solid var(--gold);border-radius:0;background:rgba(255,255,255,.05)}.pdrop .mini:hover,.pdrop .mini.on{background:rgba(255,255,255,.1)}
-.pdrop .brandpic{flex:none;width:112px;height:auto;min-height:104px}.pdrop .brandpic::after{inset:6px;outline-offset:2px}.pdrop .brandpic img{width:62px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
-.pdrop .mbody{align-self:center;align-content:center;padding:.7rem 0 .7rem .95rem}.pdrop .mtitle{font-size:.95rem}.pdrop .mplay{order:3;align-self:center;width:44px;height:44px;margin:0 .95rem}
-@media(max-width:560px){.pdrop .brandpic{width:88px}.pdrop .brandpic img{width:50px}.pdrop .mbody{padding-left:.75rem}.pdrop .mplay{margin:0 .7rem}.pdrop .mtitle{font-size:.88rem}}
+.tdrop a.pbar{display:flex;align-items:center}.pbar .brandpic{flex:none;align-self:stretch;width:112px;height:auto;min-height:104px}.pbar .brandpic::after{inset:6px;outline-offset:2px}.tdrop .pbar .brandpic img{width:62px;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}.tdrop a.pbar:hover img{transform:none}
+.ptext{flex:1;min-width:0;display:grid;gap:.25rem;padding:.7rem 0 .7rem .95rem}.ptext b{font-weight:400;font-size:.95rem;line-height:1.3}.ptext small{font-size:.78rem;opacity:.7}
+.pgo{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 .95rem;border-radius:50%;background:var(--gold);color:var(--ink);transition:transform .2s,box-shadow .3s}.pgo svg{margin-left:2px}.pbar:hover .pgo{transform:scale(1.07);box-shadow:0 0 0 5px rgba(217,184,120,.2)}
+.listen{scroll-margin-top:100px}
+@media(max-width:560px){.pbar .brandpic{width:88px}.tdrop .pbar .brandpic img{width:50px}.ptext{padding-left:.75rem}.pgo{margin:0 .7rem}.ptext b{font-size:.88rem}}
 @media(max-width:1019px){nav.open{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow-y:auto;overscroll-behavior:contain}}
 @media(max-width:560px){.tdrop .d{padding:.5rem .6rem 0;font-size:.68rem;letter-spacing:.04em}.tdrop .n{padding:.1rem .6rem .6rem;font-size:1.05rem}.tdrop .pill{margin:0 .6rem .6rem}}
 @media(min-width:1020px){
