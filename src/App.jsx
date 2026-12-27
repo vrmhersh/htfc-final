@@ -41,6 +41,7 @@ function Header() {
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
           {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
+          <NavLink to="/sponsor" className="donate" onClick={() => setOpen(false)}>Donate</NavLink>
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
           <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}

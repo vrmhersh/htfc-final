@@ -295,3 +295,8 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .glance em{display:block;margin-top:.35rem;font-style:normal;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--gold)}.pillsonly .pill:first-child{margin-left:0}.glance dd b{text-wrap:balance}@media(max-width:700px){.band:has(.glance){padding-top:2.4rem}.glance b{font-size:1.15rem}}
 .pillsonly:empty{display:none}
 .cost{margin:1.4rem 0}.cost p{margin:0 0 .3rem}.cost .early b,.cost .early{color:var(--gold)}.cost .xtra{opacity:.8}
+/* header: the gold Donate button */
+@media(min-width:1020px){nav{align-items:center}}
+nav a.donate,nav a.donate.active{opacity:1;text-shadow:none;padding:.5rem 1.05rem;border:1px solid var(--gold);border-radius:4px;background:var(--gold);color:var(--navy);font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+nav a.donate::after{display:none}nav a.donate:hover,nav a.donate:focus-visible{background:transparent;color:var(--gold)}
+@media(max-width:1019px){nav a.donate,nav a.donate.active{align-self:stretch;margin:.8rem 0 .4rem;padding:.85rem 1rem;text-align:center}}
