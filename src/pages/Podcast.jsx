@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 import { flushSync } from "react-dom";
 import { ArrowRight, ExternalLink, Pause, Play } from "lucide-react";
 import { Player, toggle } from "../Player.jsx";
@@ -18,15 +18,26 @@ const count = Math.max(episodes.length, ...episodes.map((e) => e.n || 0)); // th
 const when = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""; // midday, so no time zone shifts it to the day before
 const FIRST = 12; // how many episodes show before "Show more"
 
-// /podcast?episode=205 opens the page at the player with that episode in it (the header dropdown links here)
+// /podcast?episode=205 opens the page at the player with that episode in it. The header dropdown links here, and also starts it
 const asked = (search) => { const id = new URLSearchParams(search).get("episode"); return id ? episodes.find((e) => String(episodeId(e)) === id) : null; };
 
 export function Podcast() {
-  const { search, key } = useLocation(); const spot = useRef(null);
+  const { search, key, state } = useLocation(); const how = useNavigationType(); const spot = useRef(null);
   const [id, setId] = useState((asked(search) || episodes[0] || {}).link); const [find, setFind] = useState(""); const [more, setMore] = useState(FIRST);
   const cur = episodes.find((e) => e.link === id) || episodes[0];
   const audio = useRef(null); const [playing, setPlaying] = useState(false);
-  useEffect(() => { const e = asked(search); if (e) { setId(e.link); spot.current.scrollIntoView({ block: "start" }); } }, [search, key]);
+  useEffect(() => { if (asked(search)) spot.current.scrollIntoView({ block: "start" }); }, [search, key]);
+  // Both of these run within the visitor's click, because browsers (Safari above all) only let a click start sound.
+  const start = useRef(false);
+  useLayoutEffect(() => {
+    const e = asked(search); if (!e) return;
+    start.current = !!(state && state.play) && how !== "POP"; // a shared link, a refresh or the Back button only loads it
+    setId(e.link);
+  }, [search, key]);
+  useLayoutEffect(() => {
+    if (!start.current || !audio.current || cur !== asked(search)) return; // not until the right recording is in the player
+    start.current = false; if (audio.current.paused) audio.current.play().catch(() => {});
+  }, [cur, key]);
   // Pressing an episode plays it (pressing the one already chosen pauses or resumes).
   const pick = (e) => {
     if (e === cur) return toggle(audio.current);

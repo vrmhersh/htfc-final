@@ -62,10 +62,10 @@ function TourBoxes() {
 }
 export const ToursMenu = (p) => <Menu {...p} label="Show upcoming tours" panel={<TourBoxes />} />;
 
-/* ---------- Podcast: the two newest episodes. Each bar opens the Podcast page with that episode ready in the player ---------- */
+/* ---------- Podcast: the two newest episodes. Each bar opens the Podcast page and starts that episode in the player ---------- */
 const latest = [...allEpisodes].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 2);
 const EpisodeBars = () => latest.map((e) => (
-  <Link key={e.link} className="pbar" to={`/podcast?episode=${encodeURIComponent(episodeId(e))}`}>
+  <Link key={e.link} className="pbar" to={`/podcast?episode=${encodeURIComponent(episodeId(e))}`} state={{ play: true }}>
     <span className="brandpic" aria-hidden="true"><img src={site.logo} alt="" /></span>
     <span className="ptext"><b>{e.n ? `#${e.n} ` : ""}{e.title}</b>{e.date && <small>{longDay(e.date)}</small>}</span>
     <span className="pgo" aria-hidden="true"><Play size={18} fill="currentColor" /></span>
