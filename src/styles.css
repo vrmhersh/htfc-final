@@ -39,6 +39,19 @@ nav{display:none;gap:1.5rem}nav a{font-size:.95rem;opacity:.9;padding:.3rem 0;bo
 @media(max-width:360px){.thanks img{width:84px}}
 nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(41,42,69,.98);padding:1.2rem 24px 1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
 @media(min-width:1020px){nav{display:flex;margin-left:auto}.thanks{margin-left:.6rem;padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.18)}.burger{display:none}}
+/* the four tours that drop down from "Tours" (computers only; the phone menu keeps the plain link) */
+.tmenu{display:contents}.tdrop{display:none}
+@media(min-width:1020px){
+  .tmenu{display:block}.tmenu>a{display:block}
+  .tdrop{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;position:absolute;top:100%;width:580px;margin-left:-1rem;padding:1rem;background:#292a45;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .tdrop.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
+  .tdrop::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .tdrop a{display:block;padding:0;opacity:1;text-shadow:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-bottom:2px solid var(--gold);transition:background .3s}.tdrop a:hover{background:rgba(255,255,255,.12)}
+  .tdrop .timg{display:block;aspect-ratio:16/9;overflow:hidden}.tdrop img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tdrop a:hover img{transform:scale(1.05)}
+  .tdrop .d{display:block;padding:.6rem .8rem 0;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  .tdrop .n{display:block;padding:.1rem .8rem .7rem;font-size:1.2rem;line-height:1.25}.tdrop .pill{margin:0 .8rem .8rem}
+}
+@media(prefers-reduced-motion:reduce){.tdrop,.tdrop.on,.tdrop img{transition:none}.tdrop{transform:none}.tdrop a:hover img{transform:none}}
 
 /* ---------- hero and page banners ---------- */
 .hero,.pagehead{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--green) center/cover}

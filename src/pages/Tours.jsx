@@ -12,10 +12,7 @@ import { tours } from "../content/tours.js";
 import { regions } from "../content/regions.js";
 import { WhatsAppLogo } from "../Logos.jsx";
 import { Btn, Credits, Gallery, Page, Pic, PlaceGrid, Reveal, Status, TourCard, TourRow, Voices, dates, past, today, upcoming } from "../ui.jsx";
-import { tourPictures } from "../pictures.js";
-
-// The picture for a tour on the Tours page: its own image, the shared private picture, or the first one from the picture library.
-const cardPic = (t) => { const own = t.image || (t.status === "private" ? site.privateImage : ""); return own ? { img: own } : { pic: tourPictures(t).first }; };
+import { cardPic, tourPictures } from "../pictures.js";
 
 const WaBtn = () => <Btn href={site.whatsapp} className="ghost"><WhatsAppLogo size={20} className="wa-ic" /> Join our WhatsApp group</Btn>;
 

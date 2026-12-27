@@ -9,6 +9,7 @@ import { NotFound, Region, TourPage, Tours } from "./pages/Tours.jsx";
 import { Podcast, Sponsor } from "./pages/Podcast.jsx";
 import { About, Lectures, Testimonials, Writings } from "./pages/Pages.jsx";
 import Contact from "./pages/Contact.jsx";
+import ToursMenu from "./ToursMenu.jsx";
 const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin) is loaded only when someone opens it
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
@@ -40,7 +41,10 @@ function Header() {
       <div className="bar">
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
-          {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
+          {NAV.map(([to, t]) => {
+            const link = <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>;
+            return to === "/tours" ? <ToursMenu key={to}>{link}</ToursMenu> : link;
+          })}
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">
           <img src={site.thanks.logo} alt={site.thanks.name} width="360" height="134" /></a>}
