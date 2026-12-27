@@ -102,13 +102,12 @@ export function DonatePanel({ onClose }) {
               <GoldButton className={`dn-amt dn-other${pick === "other" ? " on" : ""}`} aria-expanded={pick === "other"} onPress={() => choose("other")}>Other</GoldButton>
             </div>
             {pick === "other" && <form className="dn-form" onSubmit={(e) => { e.preventDefault(); next(); }} noValidate>
-              <label htmlFor="dn-own">Your amount <small>({show(cur, cur.min)} or more)</small></label>
+              <label htmlFor="dn-own">Your amount</label>
               <div className="dn-own"><span aria-hidden="true">{cur.sign}</span><input id="dn-own" ref={own} autoFocus onFocus={(e) => e.target.select()} inputMode="decimal" autoComplete="off" value={other} aria-invalid={bad} aria-describedby={bad ? "dn-bad" : undefined}
                 onChange={(e) => { setOther(e.target.value); setBad(false); }} /></div>
               {bad && <p className="dn-bad" id="dn-bad" role="alert">Please enter {show(cur, cur.min)} or more.</p>}
             </form>}
-            <div className="dn-sponsor"><p>Would you like to support us as a sponsor instead?</p>
-              <GoldButton className="btn dn-wide" onPress={toSponsor}>Sponsor the podcast <ArrowRight size={18} aria-hidden="true" /></GoldButton></div>
+            <div className="dn-sponsor"><GoldButton className="btn dn-wide" onPress={toSponsor}>Sponsor the podcast <ArrowRight size={18} aria-hidden="true" /></GoldButton></div>
           </div>
           <div className="dn-foot" key="f1"><GoldButton className="btn dn-wide" onPress={next}>Continue <ArrowRight size={18} aria-hidden="true" /></GoldButton></div></>}
 
