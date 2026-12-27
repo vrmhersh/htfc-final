@@ -13,16 +13,6 @@ p+p{margin-top:1.1em}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}.narrow
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:.95rem 1.8rem;font:600 .95rem Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s}
 .btn:hover{background:#ecd199;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.ghost:hover{background:rgba(255,255,255,.14)}
-/* Sponsor the podcast button: on hover, or when scrolled into view, it slowly fills with gold, glows, shimmers and sparkles */
-.btn.sponsorbtn{position:relative;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) -80% 0/40% 100% no-repeat,linear-gradient(100deg,#c69c55,#e6c684 40%,#f8e7b4 60%,#d9b878) 0 0/0% 100% no-repeat;transition:background-size 1.4s cubic-bezier(.4,0,.2,1),color .6s ease .45s,border-color .7s,transform .6s,box-shadow 1.2s}
-.btn.ghost.sponsorbtn:hover,.btn.ghost.sponsorbtn:focus-visible,.btn.ghost.sponsorbtn.lit{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%) -80% 0/40% 100% no-repeat,linear-gradient(100deg,#c69c55,#e6c684 40%,#f8e7b4 60%,#d9b878) 0 0/101% 100% no-repeat;color:var(--ink);border-color:#f8e7b4;transform:translateY(-4px) scale(1.05);box-shadow:0 0 22px 4px rgba(232,196,120,.55),0 0 60px 14px rgba(217,184,120,.28);animation:spglow 2s ease-in-out 1.3s infinite alternate,spshine 2.8s ease-in-out 1s infinite}
-.sponsorwrap{display:inline-flex}.sponsorbtn svg{transition:transform .6s}.sponsorbtn:hover svg,.sponsorbtn.lit svg{transform:translateX(6px)}
-.spk{position:absolute;color:#f8e7b4;opacity:0;pointer-events:none;line-height:1;text-shadow:0 0 8px #e6c684}.spk.s1{top:-14px;left:12%;font-size:15px;--d:.7s}.spk.s2{top:-20px;right:18%;font-size:11px;--d:1.3s}.spk.s3{bottom:-17px;left:34%;font-size:12px;--d:1.7s}.spk.s4{bottom:-11px;right:-8px;font-size:17px;--d:1s}
-.sponsorbtn:hover .spk,.sponsorbtn:focus-visible .spk,.sponsorbtn.lit .spk{animation:sptwinkle 1.8s ease-in-out var(--d) infinite}
-@keyframes spglow{from{box-shadow:0 0 18px 3px rgba(232,196,120,.45),0 0 45px 8px rgba(217,184,120,.2)}to{box-shadow:0 0 34px 9px rgba(240,208,135,.75),0 0 85px 26px rgba(217,184,120,.38)}}
-@keyframes spshine{0%{background-position:-80% 0,0 0}60%,100%{background-position:180% 0,0 0}}
-@keyframes sptwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){.btn.ghost.sponsorbtn:hover,.btn.ghost.sponsorbtn.lit,.sponsorbtn:hover .spk,.sponsorbtn.lit .spk{animation:none}}
 .btns,.plats{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}.plats{justify-content:center}.btns.mid{justify-content:center}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
@@ -245,12 +235,6 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .podlink:hover{color:#f5e3b8}.podlink:hover svg{transform:translateX(6px)}.podlink:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 @media(prefers-reduced-motion:reduce){.podlink span{background-size:100% 2px;transition:none}}
 
-/* Footer: small sponsorship button. A quieter version of .sponsorbtn: slow gold fill, one pass of light, a faint glow */
-.fsponsor{--shine:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);--fill:linear-gradient(100deg,#c69c55,#e6c684 45%,#f3dda6 65%,#d9b878);padding:.32rem .95rem;border:1px solid var(--gold);border-radius:999px;color:var(--gold);background:var(--shine) -80% 0/40% 100% no-repeat,var(--fill) 0 0/0% 100% no-repeat;transition:background-size 1.2s cubic-bezier(.4,0,.2,1),color .5s ease .35s,box-shadow .8s}
-.fsponsor.lit,.fsponsor:hover,.fsponsor:focus-visible{color:var(--ink);background-size:40% 100%,101% 100%;box-shadow:0 0 12px 1px rgba(232,196,120,.35);animation:fsshine 1.1s ease-in-out 1.1s 1}
-.fsponsor.lit:hover{box-shadow:0 0 16px 3px rgba(232,196,120,.55);animation-name:fsshine2;animation-delay:0s}
-@keyframes fsshine{to{background-position:180% 0,0 0}}@keyframes fsshine2{to{background-position:180% 0,0 0}}
-@media(prefers-reduced-motion:reduce){.fsponsor{transition:none;animation:none!important}}
 
 /* Tour page: register interest by WhatsApp or email */
 .treg{outline:none;padding:1.5rem 1.7rem 1.7rem;border:1px solid rgba(217,184,120,.45);border-radius:8px;background:rgba(0,0,0,.14)}
@@ -295,24 +279,29 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .glance em{display:block;margin-top:.35rem;font-style:normal;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--gold)}.pillsonly .pill:first-child{margin-left:0}.glance dd b{text-wrap:balance}@media(max-width:700px){.band:has(.glance){padding-top:2.4rem}.glance b{font-size:1.15rem}}
 .pillsonly:empty{display:none}
 .cost{margin:1.4rem 0}.cost p{margin:0 0 .3rem}.cost .early b,.cost .early{color:var(--gold)}.cost .xtra{opacity:.8}
-/* header: the gold Donate button. Softly rounded (3D): light along the top edge, shade along the bottom. On hover, or a tap on a phone,
-   a black panel with the same rounded edges and gold letters slides across it. In .dglide, i is the panel and b its letters, which move the opposite way so they stay still */
-@media(min-width:1020px){nav{align-items:center}}
-nav a.donate,nav a.donate.active{--bevel:inset 0 3px 3px rgba(255,255,255,.5),inset 0 -4px 4px rgba(0,0,0,.3);position:relative;opacity:1;text-shadow:none;padding:.7rem 1.35rem;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-size:1.02rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:var(--bevel),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
-nav a.donate::after{display:none}
-.dglide{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
-.dglide i,.dglide b{position:absolute;inset:0;font-style:normal;font-weight:inherit;transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.dglide i{overflow:hidden;border-radius:inherit;background:#15171c;color:#f0d293;box-shadow:inset 0 3px 3px rgba(255,255,255,.38),inset 0 -4px 4px rgba(0,0,0,.4),inset 0 0 2px rgba(255,255,255,.35);transform:translateX(-101%)}
-nav a.donate,.dglide b{display:flex;align-items:center;justify-content:center;gap:.55rem}nav a.donate svg{flex:none;width:1.2em;height:1.2em}
-.dglide b{transform:translateX(101%)}
-nav a.donate:focus-visible .dglide :is(i,b),nav a.donate.lit .dglide :is(i,b){transform:none}
-nav a.donate.lit .dglide :is(i,b){transition-duration:.38s}
-@media(hover:hover){nav a.donate:hover .dglide :is(i,b){transform:none}}
-nav a.donate:active,nav a.donate.lit{transform:scale(.98)}
-@media(max-width:1019px){nav a.donate,nav a.donate.active{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem;text-align:center}}
-@media(prefers-reduced-motion:reduce){nav a.donate,.dglide i,.dglide b,nav a.donate.lit .dglide :is(i,b){transition:none}}
 /* sponsorship page: the three numbers, each in its own card, counting up (CountUp in ui.jsx) */
 .statcards{list-style:none;display:grid;gap:1rem;margin:2.5rem 0 0;padding:0}@media(min-width:700px){.statcards{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
 .statcards li{display:grid;align-content:start;gap:.35rem;padding:1.6rem 1.2rem 1.5rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px;text-align:center}
 .statcards b{font-size:3.1rem;line-height:1.1;font-weight:600;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}.statcards li>span{font-size:.98rem;line-height:1.4;opacity:.9}
 .countup{position:relative}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the raised gold buttons: Donate in the header, the sponsorship buttons on the pages, the small one in the footer (GoldLink in ui.jsx).
+   Softly rounded (3D): light along the top edge, shade along the bottom. On hover, or a tap on a phone, a black panel with the same rounded edges
+   and gold letters slides across. In .dglide, i is the panel and b its letters, which move the opposite way so they stay still.
+   Each size sets its own --hi (light) and --lo (shade) depth, padding and corner */
+a.gold3d.gold3d{--hi:3px;--lo:4px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;opacity:1;text-shadow:none;text-decoration:none;border:0;border-radius:11px;background:linear-gradient(180deg,#d2a95f,#ecd193);color:var(--ink);font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.5),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.3);transition:transform .16s}
+a.gold3d::after{display:none}a.gold3d svg{flex:none}
+.dglide{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.dglide i,.dglide b{position:absolute;inset:0;font-style:normal;font-weight:inherit;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.dglide i{overflow:hidden;border-radius:inherit;background:#15171c;color:#f0d293;box-shadow:inset 0 var(--hi) var(--hi) rgba(255,255,255,.38),inset 0 calc(-1*var(--lo)) var(--lo) rgba(0,0,0,.4),inset 0 0 2px rgba(255,255,255,.35);transform:translateX(-101%)}
+.dglide b{display:flex;align-items:center;justify-content:center;gap:inherit;transform:translateX(101%)}.dglide,.dglide i{gap:inherit}
+.gold3d:focus-visible .dglide :is(i,b),.gold3d.lit .dglide :is(i,b){transform:none}
+.gold3d.lit .dglide :is(i,b){transition-duration:.38s}
+@media(hover:hover){.gold3d:hover .dglide :is(i,b){transform:none}}
+a.gold3d.gold3d:active,a.gold3d.gold3d.lit{transform:scale(.98)}
+/* sizes */
+@media(min-width:1020px){nav{align-items:center}}
+a.gold3d.donate{padding:.7rem 1.35rem;font-size:1.02rem;white-space:nowrap}a.gold3d.donate svg{width:1.2em;height:1.2em}
+@media(max-width:1019px){a.gold3d.donate{align-self:stretch;margin:.9rem 0 .5rem;padding:1rem;font-size:1.1rem}}
+a.gold3d.btn{--hi:3.5px;--lo:5px;padding:1.05rem 1.9rem;border-radius:13px;font-size:1.05rem}
+a.gold3d.fsponsor{--hi:2px;--lo:2.5px;padding:.42rem 1rem;border-radius:8px}
+@media(prefers-reduced-motion:reduce){a.gold3d.gold3d,.dglide i,.dglide b,.gold3d.lit .dglide :is(i,b){transition:none}}

@@ -1,6 +1,6 @@
 // Shared building blocks used by every page. You should not need to edit this file to change content.
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
 import { Lightbox } from "./Lightbox.jsx";
 import { site } from "./content/site.js";
@@ -266,17 +266,23 @@ export const Quote = () => (
   <section className="band navy center"><Reveal className="wrap"><p className="bigq serif">“{site.tagline}”</p><Btn to="/contact">Get in touch <ArrowRight size={18} /></Btn></Reveal></section>
 );
 
-// The sponsorship button that fills with gold, glows and sparkles (styles: .sponsorbtn).
-// It lights up on hover, and by itself when scrolled into view (so phones see it too).
-export function SponsorBtn({ children }) {
-  const ref = useRef(null); const [lit, setLit] = useState(false);
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    // lights when fully on screen, a little way up from the bottom edge; resets once it has left the screen so it plays again
-    const on = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= 0.99) setLit(true); }, { rootMargin: "0px 0px -8% 0px", threshold: 1 });
-    const off = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setLit(false); });
-    on.observe(ref.current); off.observe(ref.current);
-    return () => { on.disconnect(); off.disconnect(); };
-  }, []);
-  return (<span ref={ref} className="sponsorwrap"><Btn to="/sponsor" className={`ghost sponsorbtn${lit ? " lit" : ""}`}>{children}{[1, 2, 3, 4].map((n) => <span key={n} className={`spk s${n}`} aria-hidden="true">✦</span>)}</Btn></span>);
+// The raised gold buttons (Donate, and every sponsorship button; styles: .gold3d). On a computer black glides across on hover.
+// On a phone a tap plays the same glide first, then opens the page, so it is seen before the page changes.
+const GLIDE = 420;
+export function GoldLink({ to, className = "", onDone, children, as: Tag = Link }) {
+  const [lit, setLit] = useState(false); const touch = useRef(false), timer = useRef(0); const go = useNavigate(); const { pathname } = useLocation();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const off = (ms) => { clearTimeout(timer.current); timer.current = setTimeout(() => setLit(false), ms); };
+  const down = (e) => { touch.current = e.pointerType !== "mouse"; if (touch.current) { clearTimeout(timer.current); setLit(true); } };
+  const done = () => onDone && onDone();
+  const click = (e) => {
+    const plain = !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+    if (!touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    e.preventDefault(); clearTimeout(timer.current);
+    timer.current = setTimeout(() => { setLit(false); done(); go(to, { replace: pathname === to }); }, GLIDE);
+  };
+  return <Tag to={to} className={`gold3d ${className}${lit ? " lit" : ""}`}
+    onPointerDown={down} onPointerUp={() => touch.current && off(700)} onPointerCancel={() => off(0)} onClick={click}>
+    {children}<span className="dglide" aria-hidden="true"><i><b>{children}</b></i></span></Tag>;
 }
+export const SponsorBtn = ({ children }) => <GoldLink to="/sponsor" className="btn">{children}</GoldLink>;
