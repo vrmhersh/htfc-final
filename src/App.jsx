@@ -84,6 +84,18 @@ function Footer() {
   );
 }
 
+// The small Donate button in the bottom right corner: glides in once the visitor starts scrolling, and out again at the top of the page.
+// On the sponsorship page itself, pressing it goes back to the top.
+function FloatingDonate() {
+  const { pathname } = useLocation(); const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > 60); on();
+    window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);
+  }, []);
+  return <GoldLink to="/sponsor" className={`donatefloat${show ? "" : " away"}`}
+    onDone={() => { if (pathname === "/sponsor") window.scrollTo({ top: 0, behavior: "smooth" }); }}><Heart aria-hidden="true" fill="currentColor" />Donate</GoldLink>;
+}
+
 export default function App() {
   const { pathname } = useLocation();
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return <Suspense fallback={null}><Admin /></Suspense>;
@@ -107,8 +119,7 @@ export default function App() {
     </main>
     <Supporter />
     <Footer />
-    {/* the small Donate button that stays in the corner while scrolling; on the sponsorship page itself it goes back to the top */}
-    <GoldLink to="/sponsor" className="donatefloat" onDone={() => { if (pathname === "/sponsor") window.scrollTo({ top: 0, behavior: "smooth" }); }}><Heart aria-hidden="true" fill="currentColor" />Donate</GoldLink>
+    <FloatingDonate />
     <Analytics />
   </>);
 }
