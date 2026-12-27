@@ -5,12 +5,12 @@ import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
 import { Btn, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } from "../ui.jsx";
 
-// HOW LONG each picture stays in the banner (seconds). A video plays once to its end.
-const PICTURE_SECONDS = 5;
+// HOW LONG things stay in the banner (seconds): the first picture when the page opens, every picture after that, and a video at most.
+const FIRST_SECONDS = 4, PICTURE_SECONDS = 3.5, VIDEO_SECONDS = 6;
 
 // The banner's moving pictures and videos (list: site.js > heroSlides). Each is loaded just before its turn.
 function HeroSlides({ i, setI }) {
-  const slides = site.heroSlides, n = slides.length; const vids = useRef({});
+  const slides = site.heroSlides, n = slides.length; const vids = useRef({}), opening = useRef(true);
   const [seen, setSeen] = useState(1); // how many slides may load
   const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => { // the first picture gets the connection to itself for a moment
@@ -19,14 +19,15 @@ function HeroSlides({ i, setI }) {
   useEffect(() => {
     const v = vids.current[i], next = () => setI((x) => (x + 1) % n);
     if (still || n < 2) return;
+    const stay = opening.current && i === 0 ? FIRST_SECONDS : PICTURE_SECONDS; if (i) opening.current = false;
     let id;
     if (v) { // play from the start; if the browser won't play it, its still picture shows for the usual time
       const giveUp = () => { clearTimeout(id); id = setTimeout(next, PICTURE_SECONDS * 1000); };
-      v.currentTime = 0; v.addEventListener("ended", next); id = setTimeout(next, 20000);
+      v.currentTime = 0; v.addEventListener("ended", next); id = setTimeout(next, VIDEO_SECONDS * 1000);
       const p = v.play(); if (p && p.catch) p.catch(giveUp);
       return () => { clearTimeout(id); v.removeEventListener("ended", next); setTimeout(() => v.pause(), 1500); };
     }
-    id = setTimeout(next, PICTURE_SECONDS * 1000); return () => clearTimeout(id);
+    id = setTimeout(next, stay * 1000); return () => clearTimeout(id);
   }, [i]);
   return slides.map((s, k) => {
     const cls = `hslide${s.whole ? " whole" : ""}${k === i ? " on" : ""}`, pos = { "--f": s.focus || "center", "--fp": s.focusPhone || s.focus || "center" };
