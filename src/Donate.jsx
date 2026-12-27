@@ -3,7 +3,7 @@
 // The browser's own <dialog> keeps the keyboard inside it and returns it to the button that opened it.
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ChevronDown, CreditCard, EyeOff, Flame, Heart, Lightbulb, Wallet, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, CreditCard, EyeOff, Heart, Lightbulb, Wallet, X } from "lucide-react";
 import { donate } from "./content/donate.js";
 import { site } from "./content/site.js";
 import { GoldButton } from "./ui.jsx";
@@ -28,6 +28,10 @@ function homeCurrency() {
   return donate.currencies.some((c) => c.code === code) ? code : donate.currencies[0].code;
 }
 let chosen = ""; // the visitor's own choice, kept while they look around the site
+
+// a lit candle, drawn to match the other icons (the icon set has none)
+const Candle = ({ size = 24, ...p }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>
+  <path d="M12 1.5c1.7 1.9 2.6 3.1 2.6 4.4a2.6 2.6 0 0 1-5.2 0c0-1.3.9-2.5 2.6-4.4z" /><path d="M12 8.5V11" /><path d="M8.5 21V12.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V21" /><path d="M5 21.5h14" /></svg>;
 
 function Extra({ icon: Icon, title, on, set, children }) {
   const ref = useRef(null);
@@ -114,7 +118,7 @@ export function DonatePanel({ onClose }) {
           {step === 2 && <><div className="dn-body" key="2">
             <label className="dn-lab" htmlFor="dn-story">{donate.story} <small>(optional)</small></label>
             <textarea id="dn-story" rows={3} maxLength={600} placeholder={donate.storyHint} value={story} onChange={(e) => setStory(e.target.value)} />
-            <Extra icon={Flame} title="Dedicate this donation" on={ded} set={setDed}>
+            <Extra icon={Candle} title="Dedicate this donation" on={ded} set={setDed}>
               <div className="dn-kinds" role="radiogroup" aria-label="Kind of dedication">{donate.dedications.map((d) => <label key={d}><input type="radio" name="dn-kind" checked={kind === d} onChange={() => setKind(d)} /><span>{d}</span></label>)}</div>
               <input aria-label={kind} placeholder="Name or occasion" maxLength={120} value={who} onChange={(e) => setWho(e.target.value)} />
             </Extra>
