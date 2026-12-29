@@ -72,9 +72,9 @@ export function DonatePanel({ onClose }) {
   const back = () => { if (paying) closeSheet(); else leave(); }; // Escape, or Back on Android: the payment box first, then the sidebar
   const choose = (k) => { setPick(k); setBad(false); };
   const next = () => { if (amount) return setStep(2); setBad(true); own.current.focus(); };
-  const toSponsor = () => {
-    if (pathname === "/sponsor") { leave(); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), SLIDE + 60); return; }
-    go("/sponsor", { replace: true }); shut();
+  const toSponsor = () => { // straight to the packages: "Ways to get involved" on the sponsorship page
+    if (pathname === "/sponsor") { leave(); setTimeout(() => document.getElementById("get-involved").scrollIntoView({ behavior: "smooth" }), SLIDE + 60); return; }
+    go("/sponsor#get-involved", { replace: true }); shut();
   };
 
   // ----- what the donor added, for the summary and for the email

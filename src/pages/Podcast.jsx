@@ -110,6 +110,9 @@ export function Podcast() {
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
 export function Sponsor() {
+  // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
+  const { hash, key } = useLocation();
+  useEffect(() => { const spot = hash === "#get-involved" && document.getElementById("get-involved"); if (spot) spot.scrollIntoView({ behavior: "instant" }); }, [hash, key]);
   return (<Page title="Sponsor the Podcast" tab="Sponsor the podcast" img={site.pageImages.sponsor} hint="site.js → pageImages.sponsor">
     <section className="band navy"><Reveal className="wrap narrow center">
       <p className="lead">{sponsor.intro}</p>
@@ -121,7 +124,7 @@ export function Sponsor() {
       <div className="cards3 info3">{sponsor.why.map(([t, d], i) => <Reveal key={t} delay={i * 100}><div className="card"><h3 className="serif">{t}</h3><p>{d}</p></div></Reveal>)}</div>
     </div></section>
 
-    <section className="band navy"><div className="wrap">
+    <section id="get-involved" className="band navy"><div className="wrap">
       <Reveal><h2 className="serif center">Ways to get involved</h2><p className="lead center splead">{sponsor.optionsIntro}</p></Reveal>
       <div className="packs">{sponsor.options.map((o, i) => <Reveal key={o.name} delay={i * 120}><div className={`pack${o.tag ? " top" : ""}`}>
         {o.tag && <span className="ptag">{o.tag}</span>}

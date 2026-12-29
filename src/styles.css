@@ -314,6 +314,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .statcards li{display:grid;align-content:start;gap:.35rem;padding:1.6rem 1.2rem 1.5rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px;text-align:center}
 .statcards b{font-size:3.1rem;line-height:1.1;font-weight:600;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}.statcards li>span{font-size:.98rem;line-height:1.4;opacity:.9}
 /* ... and the two packages with their prices */
+#get-involved{scroll-margin-top:-24px} /* the section fills the screen right up to the header */
 .splead{max-width:720px;margin:.4rem auto 0}
 .packs{display:grid;gap:2.2rem;max-width:920px;margin:2.8rem auto 0}@media(min-width:760px){.packs{grid-template-columns:1fr 1fr;gap:1.8rem}}
 .pack{position:relative;display:flex;flex-direction:column;height:100%;padding:2.2rem 1.9rem 2rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.45);border-radius:14px;text-align:center}
