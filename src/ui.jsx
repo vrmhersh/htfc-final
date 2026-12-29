@@ -269,14 +269,14 @@ export const Quote = () => (
 // The raised gold buttons (Donate, and every sponsorship button; styles: .gold3d). On a computer black glides across on hover.
 // On a phone a tap plays the same glide first, then does its job, so it is seen before the page changes.
 const GLIDE = 420;
-function useGlide(now, after) { // now: a mouse click or the keyboard; after: a tap, once the glide has played
+function useGlide(now, after) { // now: a mouse click or the keyboard; after: a tap, once the glide has played (none: the tap works at once)
   const [lit, setLit] = useState(false); const touch = useRef(false), timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
   const off = (ms) => { clearTimeout(timer.current); timer.current = setTimeout(() => setLit(false), ms); };
   const onPointerDown = (e) => { touch.current = e.pointerType !== "mouse"; if (touch.current) { clearTimeout(timer.current); setLit(true); } };
   const onClick = (e) => {
     const plain = !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-    if (!touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) return now();
+    if (!after || !touch.current || !e.detail || !plain || matchMedia("(prefers-reduced-motion: reduce)").matches) return now();
     e.preventDefault(); clearTimeout(timer.current);
     timer.current = setTimeout(() => { setLit(false); after(); }, GLIDE);
   };
@@ -285,7 +285,9 @@ function useGlide(now, after) { // now: a mouse click or the keyboard; after: a 
 const goldInside = (children) => <>{children}<span className="dglide" aria-hidden="true"><i><b>{children}</b></i></span></>;
 export function GoldLink({ to, className = "", children }) {
   const go = useNavigate(); const { pathname } = useLocation();
-  const [lit, hands] = useGlide(() => {}, () => go(to, { replace: pathname === to }));
+  const email = to.startsWith("mailto:"); // opens over the page, so there is nothing to wait for
+  const [lit, hands] = useGlide(() => {}, email ? null : () => go(to, { replace: pathname === to }));
+  if (email) return <a href={to} className={`gold3d ${className}${lit ? " lit" : ""}`} {...hands}>{goldInside(children)}</a>;
   return <Link to={to} className={`gold3d ${className}${lit ? " lit" : ""}`} {...hands}>{goldInside(children)}</Link>;
 }
 // The same button for something that happens on the page (opening the donate sidebar, and the buttons in it).

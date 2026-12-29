@@ -11,12 +11,33 @@ export const sponsor = {
   ],
   // Ways to get involved: the line under the heading, then one card for each package.
   optionsIntro: "Unlock your brand’s potential with a podcast people choose to listen to. Great reach, an engaged audience and a voice they trust: put your name in front of 25,000+ listeners every week.",
-  // tag is the small label on the card's top edge ("" for none); topic is the subject of the email the button leads to
+  // tag is the small label on the card's top edge ("" for none). The button opens an email (its words are in "email" below); what is used in it
   options: [
-    { name: "Episode sponsor", price: "$1,800", per: "per episode", line: "Make your mark with a single episode.", tag: "", topic: "Podcast sponsorship: one episode", button: "Sponsor an episode",
+    { name: "Episode sponsor", price: "$1,800", per: "per episode", line: "Make your mark with a single episode.", tag: "", what: "an episode", button: "Sponsor an episode",
       points: ["Your name or brand mentioned at the start of the episode", "Great reach: 25,000+ weekly listeners", "Heard on YouTube, 24Six, Apple Podcasts and Spotify", "Ideal for a launch, an event or a dedication"] },
-    { name: "Series sponsor", price: "$3,600", per: "per series", line: "Build lasting recognition across a whole series.", tag: "Greatest exposure", topic: "Podcast sponsorship: a series", button: "Sponsor a series",
+    { name: "Series sponsor", price: "$3,600", per: "per series", line: "Build lasting recognition across a whole series.", tag: "Greatest exposure", what: "a series", button: "Sponsor a series",
       points: ["Your support recognised across a themed run of episodes", "Repeated exposure, so your brand is remembered", "Linked with a subject that suits your brand", "Ideal for growing awareness over time"] },
   ],
+  // The email that the two buttons start, for the visitor to fill in. {what} and {price} come from the card they pressed.
+  email: {
+    subject: "Sponsoring {what} of the podcast",
+    body: `Hi,
+
+I would like to get in touch about sponsoring {what} of the History for the Curious podcast for {price}.
+
+Name:
+Phone number:
+Company (if applicable):
+
+Is this a dedication or a brand sponsorship?
+
+If a dedication, who or what is it for?
+
+If for a brand, what is your website?
+
+Preferred topic or date (if any):
+
+Thank you`,
+  },
   closing: "To talk about sponsoring the podcast, send us a message and we will get back to you.",
 };

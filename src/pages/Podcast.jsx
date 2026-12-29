@@ -109,6 +109,12 @@ export function Podcast() {
 }
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
+// the email a package's button starts (its words: sponsor.js). Emails want their line breaks as \r\n
+const packEmail = (o) => {
+  const fill = (t) => encodeURIComponent(t.replaceAll("{what}", o.what).replaceAll("{price}", o.price).replace(/\r?\n/g, "\r\n"));
+  return `mailto:${site.email}?subject=${fill(sponsor.email.subject)}&body=${fill(sponsor.email.body)}`;
+};
+
 export function Sponsor() {
   // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
   const { hash, key } = useLocation();
@@ -131,7 +137,7 @@ export function Sponsor() {
         <h3 className="serif">{o.name}</h3><p>{o.line}</p>
         <p className="price"><b className="serif">{o.price}</b><span>{o.per}</span></p>
         <ul>{o.points.map((t) => <li key={t}><Check size={19} aria-hidden="true" />{t}</li>)}</ul>
-        <GoldLink to={`/contact?topic=${encodeURIComponent(o.topic)}`} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
+        <GoldLink to={packEmail(o)} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
       </div></Reveal>)}</div>
     </div></section>
 
