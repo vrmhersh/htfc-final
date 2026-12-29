@@ -55,7 +55,7 @@ export const site = {
     upcoming: "/img/old/upcoming-image-foqtcqoasc.webp",
     pastStrip: ["/img/old/tour-slider-xcii0kytpp.webp", "/img/old/tour-slider-k3pr0prr8k.webp", "/img/old/tour-slider-fbpqfhmj3e.webp", "/img/old/tour-slider-5sq2xpcspc.webp"],
   },
-  stats: [["30", "years educating, lecturing and writing"], ["250+", "heritage tours led across Europe"], ["25,000", "weekly podcast listeners"]],
+  stats: [["30", "years educating, lecturing and writing"], ["250+", "heritage tours led across Europe"], ["25,000+", "weekly podcast listeners"]],
   pastCountries: "Austria, Czechia, France, Germany, Greece, Hungary, Italy, Lithuania, Holland, Poland, Portugal, Russia, Slovakia, Spain and Ukraine",
   toursIntro: [
     "Iconic destinations and exclusive landmarks. Our VIP visits combine luxury and scenic beauty with treasures from our Jewish past.",
