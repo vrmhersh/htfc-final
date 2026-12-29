@@ -5,6 +5,7 @@ import { ArrowRight, Check, ExternalLink, Pause, Play } from "lucide-react";
 import { Player, toggle } from "../Player.jsx";
 import { episodeId } from "../episodes.js";
 import { site } from "../content/site.js";
+import { WhatsAppLogo } from "../Logos.jsx";
 import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
 import numbers from "../content/numbers.json";
@@ -109,11 +110,10 @@ export function Podcast() {
 }
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
-// the email a package's button starts (its words: sponsor.js). Emails want their line breaks as \r\n
-const packEmail = (o) => {
-  const fill = (t) => encodeURIComponent(t.replaceAll("{what}", o.what).replaceAll("{price}", o.price).replace(/\r?\n/g, "\r\n"));
-  return `mailto:${site.email}?subject=${fill(sponsor.email.subject)}&body=${fill(sponsor.email.body)}`;
-};
+// what a package's buttons start: an email, or the same message on WhatsApp (the words: sponsor.js). Emails want their line breaks as \r\n
+const fill = (t, o) => t.replaceAll("{what}", o.what).replaceAll("{price}", o.price);
+const packEmail = (o) => `mailto:${site.email}?subject=${encodeURIComponent(fill(sponsor.email.subject, o))}&body=${encodeURIComponent(fill(sponsor.email.body, o).replace(/\r?\n/g, "\r\n"))}`;
+const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(fill(sponsor.email.body, o))}`;
 
 export function Sponsor() {
   // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
@@ -137,7 +137,8 @@ export function Sponsor() {
         <h3 className="serif">{o.name}</h3><p>{o.line}</p>
         <p className="price"><b className="serif">{o.price}</b><span>{o.per}</span></p>
         <ul>{o.points.map((t) => <li key={t}><Check size={19} aria-hidden="true" />{t}</li>)}</ul>
-        <GoldLink to={packEmail(o)} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
+        <div className="pbtns"><GoldLink to={packEmail(o)} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
+          <a className="packwa" href={packWhatsApp(o)} target="_blank" rel="noopener noreferrer" aria-label={`${o.button}: message us on WhatsApp`} title="Message us on WhatsApp"><WhatsAppLogo size={28} /></a></div>
       </div></Reveal>)}</div>
     </div></section>
 

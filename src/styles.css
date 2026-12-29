@@ -323,7 +323,10 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .pack h3{margin:0;font-size:1.9rem;color:#fff}.pack>p{margin:.35rem 0 0;font-size:1rem}
 .pack .price{margin:1.3rem 0 0;padding:1.1rem 0 1.2rem;border-block:1px solid rgba(217,184,120,.35)}.price b{display:block;font-size:4rem;line-height:1;font-weight:600;color:var(--gold);font-variant-numeric:lining-nums}.price span{display:block;margin-top:.5rem;font-size:.95rem;line-height:1.4;opacity:.85}
 .pack ul{list-style:none;display:grid;gap:.75rem;margin:1.5rem 0 1.9rem;padding:0;text-align:left}.pack li{display:flex;gap:.7rem;font-size:1rem;line-height:1.5}.pack li svg{flex:none;margin-top:.15rem;color:var(--gold)}
-.pack .btn{margin-top:auto}
+.pbtns{display:flex;gap:.7rem;margin-top:auto}.pack .btn{flex:1;padding-inline:.6rem;white-space:nowrap}
+.packwa{flex:none;display:grid;place-items:center;width:62px;border-radius:13px;background:linear-gradient(180deg,#1fb457,#2bd76c);box-shadow:inset 0 3.5px 3.5px rgba(255,255,255,.45),inset 0 -5px 5px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.3);transition:transform .16s,filter .25s;-webkit-tap-highlight-color:transparent}.packwa svg{fill:#fff;transition:transform .25s}.packwa:active{transform:scale(.96)}
+@media(hover:hover){.packwa:hover{filter:brightness(1.08)}.packwa:hover svg{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.packwa,.packwa svg{transition:none}}
+@media(max-width:900px){.pack{padding-inline:1.3rem}.pbtns{gap:.6rem}.pbtns a.gold3d.btn{font-size:1rem;padding:.95rem .5rem}.packwa{width:56px}}@media(max-width:370px){.pbtns .btn svg{display:none}}
 .countup{position:relative}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the raised gold buttons: Donate in the header, the sponsorship buttons on the pages, the small one in the footer (GoldLink in ui.jsx).
    Softly rounded (3D): light along the top edge, shade along the bottom. On hover, or a tap on a phone, a black panel with the same rounded edges

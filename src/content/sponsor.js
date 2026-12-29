@@ -18,7 +18,7 @@ export const sponsor = {
     { name: "Series sponsor", price: "$3,600", per: "per series", line: "Build lasting recognition across a whole series.", tag: "Greatest exposure", what: "a series", button: "Sponsor a series",
       points: ["Your support recognised across a themed run of episodes", "Repeated exposure, so your brand is remembered", "Linked with a subject that suits your brand", "Ideal for growing awareness over time"] },
   ],
-  // The email that the two buttons start, for the visitor to fill in. {what} and {price} come from the card they pressed.
+  // The email that the two gold buttons start, for the visitor to fill in. The green WhatsApp buttons send the same words (without the subject). {what} and {price} come from the card they pressed.
   email: {
     subject: "Sponsoring {what} of the podcast",
     body: `Hi,
