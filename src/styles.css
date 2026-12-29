@@ -415,3 +415,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .plogo{position:relative;flex:none}.plogo img{display:block;width:clamp(158px,15vw,190px);height:auto}
 .plogo svg{position:absolute;z-index:-1;left:50%;top:61%;width:2200px;max-width:none;transform:translate(-50%,-50%);pointer-events:none}.plogo path{fill:none;stroke:#4a8fd0}
 @media(max-width:760px){.plogo svg{width:1700px}}
+/* tour pages: the small link back to all tours under the banner, and the button at the end */
+.backto{display:flex;width:fit-content;align-items:center;gap:.5rem;margin:-2.9rem 0 1.3rem -.4rem;padding:.55rem .4rem;font-size:1rem;font-weight:500;line-height:1.4;color:var(--gold)}.backto svg{transition:transform .25s}@media(hover:hover){.backto:hover{color:#fff}.backto:hover svg{transform:translateX(-4px)}}
+@media(max-width:700px){.band:has(.glance) .backto{margin:-1.1rem 0 .7rem -.4rem}}
+.band.slim{padding:3rem 0}.band.slim p{margin:0;font-size:1.1rem}.band.slim .btns{margin-top:1.1rem}

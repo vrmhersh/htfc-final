@@ -6,7 +6,7 @@ import { MiniPlayer } from "../Player.jsx";
 import { tourEpisodes } from "../episodes.js";
 import { places, groups } from "../content/places.js";
 import { useRef } from "react";
-import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { site } from "../content/site.js";
 import { tours } from "../content/tours.js";
 import { regions } from "../content/regions.js";
@@ -96,7 +96,8 @@ export function TourPage() {
   let green = false; const tone = () => { green = !green; return green ? "green" : "navy"; }; // the bands under the first one alternate
   const hasInfo = t.summary || (t.details && t.details.length) || t.leaders || (t.cost && t.cost.price && !t.cost.off);
   return (<Page title={t.title} img={banner} imgs={slides} tall={slides.length > 1 || (!own && slides.length > 0)} hint="this tour's image in src/content/tours.js">
-    <section className="band navy">{hasGlance(t) && <div className="wrap"><Glance t={t} /></div>}<div className="wrap narrow">
+    <section className="band navy"><div className={hasGlance(t) ? "wrap" : "wrap narrow"}><Link className="backto" to="/tours"><ArrowLeft size={18} aria-hidden="true" /> All tours</Link></div>
+      {hasGlance(t) && <div className="wrap"><Glance t={t} /></div>}<div className="wrap narrow">
       {hasGlance(t) ? <p className="eyebrow pillsonly"><Status t={{ ...t, note: t.note && room(t) && norm(t.note.trim()) === norm(room(t)) ? "" : t.note }} /></p> : <p className="eyebrow">{dates(t)} <Status t={t} /></p>}
         {t.summary && <p className="lead">{t.summary}</p>}
         {(t.details || []).map((p, k) => <p key={k}><Rich text={p} /></p>)}
@@ -105,7 +106,8 @@ export function TourPage() {
         {!hasInfo && !priv && <p>Full details for this tour will be added soon. To ask a question or register your interest, please get in touch.</p>}
         {over && <p className="muted">This tour has taken place.{!priv && " See the upcoming tours for what is next."}</p>}
         {!open && !priv ? null
-          : <div className="btns"><button type="button" className="btn" onClick={toCard}>{priv ? "Arrange a tour like this" : full ? "Join the waiting list" : "Register interest"} <ArrowDown size={18} /></button></div>}
+          : <div className="btns"><button type="button" className="btn" onClick={toCard}>{priv ? "Arrange a tour like this" : full ? "Join the waiting list" : "Register interest"} <ArrowDown size={18} /></button>
+            {(full || priv) && <Btn to="/tours" className="ghost">All tours</Btn>}</div>}{/* beside the button only when they cannot join this one */}
       {over && !priv && <div className="btns"><Btn to="/tours" className="ghost">All tours</Btn></div>}
     </div></section>
 
@@ -129,5 +131,6 @@ export function TourPage() {
       <div className="btns mid"><Btn to="/podcast" className="ghost">All podcast episodes <ArrowRight size={18} /></Btn></div>
     </div></section>}
     <Voices tour={t} tone={tone()} />
+    {!over && <section className={`band slim ${tone()} center`}><div className="wrap narrow"><p>Looking for a different tour?</p><div className="btns mid"><Btn to="/tours" className="ghost">All tours <ArrowRight size={18} /></Btn></div></div></section>}
   </Page>);
 }
