@@ -11,33 +11,24 @@ export const sponsor = {
   ],
   // Ways to get involved: the line under the heading, then one card for each package.
   optionsIntro: "Unlock your brand’s potential with a podcast people choose to listen to. Great reach, an engaged audience and a voice they trust: put your name in front of 25,000+ listeners every week.",
-  // tag is the small label on the card's top edge ("" for none). The button opens an email (its words are in "email" below); what is used in it
+  // tag is the small label on the card's top edge ("" for none). what is used in the form and the WhatsApp message below
   options: [
     { name: "Episode sponsor", price: "$1,800", per: "per episode", line: "Make your mark with a single episode.", tag: "", what: "an episode", button: "Sponsor an episode",
       points: ["Your name or brand mentioned at the start of the episode", "Great reach: 25,000+ weekly listeners", "Heard on YouTube, 24Six, Apple Podcasts and Spotify", "Ideal for a launch, an event or a dedication"] },
     { name: "Series sponsor", price: "$3,600", per: "per series", line: "Build lasting recognition across a whole series.", tag: "Greatest exposure", what: "a series", button: "Sponsor a series",
       points: ["Your support recognised across a themed run of episodes", "Repeated exposure, so your brand is remembered", "Linked with a subject that suits your brand", "Ideal for growing awareness over time"] },
   ],
-  // The email that the two gold buttons start, for the visitor to fill in. {what} and {price} come from the card they pressed.
-  email: {
-    subject: "Sponsoring {what} of the podcast",
-    body: `Hi,
-
-I would like to get in touch about sponsoring {what} of the History for the Curious podcast for {price}.
-
-Name:
-Phone number:
-Company (if applicable):
-
-Is this sponsorship in dedication, brand sponsorship, or both? Tell us more details:
-`,
+  // The form that the two gold buttons open. {what} comes from the card they pressed.
+  form: {
+    intro: "Tell us a little about you and we will be in touch.",
+    kindTitle: "What is the sponsorship for?",
+    kinds: ["Dedication", "Brand", "Both"],
+    details: "Tell us more",
+    detailsHint: "Who it is in memory or honour of, or what your brand does",
+    sent: "Your enquiry has reached us and we will reply by email.",
+    subject: "Sponsoring {what} of the podcast", // the subject of the email you receive
   },
-  // The shorter message that the green WhatsApp buttons start. (WhatsApp shows their phone number by itself.)
-  whatsapp: `Hi, I would like to sponsor {what} of the History for the Curious podcast for {price}.
-
-Name:
-Email:
-Company (if applicable):
-Dedication, brand or both:`,
+  // The message that the green WhatsApp buttons start.
+  whatsapp: "Hi, I’m interested in sponsoring {what} of History for the Curious ({price}). Could you tell me more?",
   closing: "To talk about sponsoring the podcast, send us a message and we will get back to you.",
 };

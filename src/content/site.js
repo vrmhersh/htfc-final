@@ -15,6 +15,9 @@ export const site = {
   adminEmail: "giana.elav@gmail.com",
   whatsapp: "https://chat.whatsapp.com/DY9iLSyR8rI12AVxXi2bs7",
   linkedin: "https://www.linkedin.com/in/rabbi-aubrey-hersh-0135578/",
+  // Forms on the site: paste your free access key from web3forms.com between the quotes and the answers arrive in the inbox you gave them.
+  // (The key is meant to be public.) While it is empty, forms open the visitor's own email app instead.
+  formKey: "",
   whatsappPm: "https://wa.me/18483525744", whatsappPmDisplay: "+1 (848) 352 5744",
   // HOME PAGE BANNER: a slideshow of pictures and short silent videos, shown in this order. img = a picture; or video = an .mp4 in
   // the "public" folder, with img as the still shown while it loads. focus = the part to keep when trimmed (focusPhone on phones).

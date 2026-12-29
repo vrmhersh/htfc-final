@@ -6,11 +6,12 @@ import { Player, toggle } from "../Player.jsx";
 import { episodeId } from "../episodes.js";
 import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
+import { EMPTY, SponsorForm } from "../SponsorForm.jsx";
 import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.js";
 import feed from "../content/episodes.json";
 import numbers from "../content/numbers.json";
 import { sponsor } from "../content/sponsor.js";
-import { Btn, CountUp, GoldLink, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
+import { Btn, CountUp, GoldButton, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
 
 const player = (id) => `https://www.podbean.com/player-v2/?i=${id}-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=auto&btn-skin=7&size=150`;
 
@@ -110,12 +111,10 @@ export function Podcast() {
 }
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
-// what a package's buttons start: an email, or a shorter message on WhatsApp (the words: sponsor.js). Emails want their line breaks as \r\n
-const fill = (t, o) => t.replaceAll("{what}", o.what).replaceAll("{price}", o.price);
-const packEmail = (o) => `mailto:${site.email}?subject=${encodeURIComponent(fill(sponsor.email.subject, o))}&body=${encodeURIComponent(fill(sponsor.email.body, o).replace(/\r?\n/g, "\r\n"))}`;
-const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(fill(sponsor.whatsapp, o))}`;
+const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(sponsor.whatsapp.replaceAll("{what}", o.what).replaceAll("{price}", o.price))}`;
 
 export function Sponsor() {
+  const [asking, setAsking] = useState(null); const [draft, setDraft] = useState(EMPTY); // the package whose form is open, and what has been typed in it
   // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
   const { hash, key } = useLocation();
   useEffect(() => { const spot = hash === "#get-involved" && document.getElementById("get-involved"); if (spot) spot.scrollIntoView({ behavior: "instant" }); }, [hash, key]);
@@ -137,7 +136,7 @@ export function Sponsor() {
         <h3 className="serif">{o.name}</h3><p>{o.line}</p>
         <p className="price"><b className="serif">{o.price}</b><span>{o.per}</span></p>
         <ul>{o.points.map((t) => <li key={t}><Check size={19} aria-hidden="true" />{t}</li>)}</ul>
-        <div className="pbtns"><GoldLink to={packEmail(o)} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
+        <div className="pbtns"><GoldButton className="btn" aria-haspopup="dialog" onPress={() => setAsking(o)}>{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldButton>
           <a className="packwa" href={packWhatsApp(o)} target="_blank" rel="noopener noreferrer" aria-label={`${o.button}: message us on WhatsApp`} title="Message us on WhatsApp"><WhatsAppLogo size={28} /></a></div>
       </div></Reveal>)}</div>
     </div></section>
@@ -146,5 +145,6 @@ export function Sponsor() {
       <p className="lead">{sponsor.closing}</p>
       <div className="btns mid"><Btn to="/contact?topic=Podcast%20sponsorship">Enquire about sponsorship <ArrowRight size={18} /></Btn><Btn to="/podcast" className="ghost">Hear the podcast</Btn></div>
     </Reveal></section>
+    {asking && <SponsorForm pack={asking} draft={draft} setDraft={setDraft} onClose={() => setAsking(null)} />}
   </Page>);
 }

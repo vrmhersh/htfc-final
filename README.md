@@ -11,7 +11,8 @@
 | **Podcast** platform links, phone numbers, wording (the episode list updates itself) | `src/content/podcast.js` |
 | **Articles and musings** (the download buttons) | `src/content/writings.js` |
 | **Lectures**: recordings, links, lecture list | `src/content/lectures.js` |
-| **Podcast sponsorship** page wording | `src/content/sponsor.js` |
+| **Podcast sponsorship** page wording, prices, form and WhatsApp message | `src/content/sponsor.js` |
+| Where **form answers** are sent (free key from web3forms.com) | `formKey` in `src/content/site.js` |
 | **Donate sidebar**: amounts, currencies, wording and **payment links** | `src/content/donate.js` |
 | **Podcast numbers** (the cards near the top of the podcast page) | the admin page (`/admin`, Podcast numbers), or `src/content/numbers.json` |
 | **Testimonials** | the admin page (`/admin`, Testimonials), or `src/content/testimonials.json` |

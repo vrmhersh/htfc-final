@@ -1,15 +1,14 @@
 // The donate sidebar (words, amounts and payment links: src/content/donate.js; styles: .dn- in styles.css).
-// It slides in from the right, or fills the screen on a phone. Escape, the X, a click beside it or the Back button closes it.
-// The browser's own <dialog> keeps the keyboard inside it and returns it to the button that opened it.
+// How it opens and closes: Sidebar.jsx.
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown, CreditCard, EyeOff, Heart, Lightbulb, Wallet, X } from "lucide-react";
 import { donate } from "./content/donate.js";
 import { site } from "./content/site.js";
+import { SLIDE, useSidebar } from "./Sidebar.jsx";
 import { GoldButton } from "./ui.jsx";
 
 const ICONS = { wallet: Wallet, card: CreditCard };
-const SLIDE = 380; // how long the sidebar takes to leave; the same as in styles.css
 const show = (cur, n) => cur.sign + n.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 // "52", "52.50", "£1,000" -> a number; anything else, or less than the minimum -> 0
 const read = (t, min) => { const s = t.replace(/[^\d.,-]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); return /^\d+(\.\d{1,2})?$/.test(s) && +s >= min ? +s : 0; };
@@ -43,29 +42,19 @@ function Extra({ icon: Icon, title, on, set, children }) {
 }
 
 export function DonatePanel({ onClose }) {
-  const box = useRef(null), head = useRef(null), sum = useRef(null), donateBtn = useRef(null), own = useRef(null), timer = useRef(0), moved = useRef(false);
+  const { head, shut, leave, dialog } = useSidebar(onClose);
+  const sum = useRef(null), donateBtn = useRef(null), own = useRef(null), moved = useRef(false);
   const go = useNavigate(); const { pathname } = useLocation();
   const [code, setCode] = useState(chosen || homeCurrency()); const cur = donate.currencies.find((c) => c.code === code);
   const [monthly, setMonthly] = useState(false);
   const [pick, setPick] = useState(1); // 0, 1, 2 or "other"; the middle one to start with
   const [typed, setOther] = useState(null), other = typed === null ? String(cur.amounts[0]) : typed; // starts as the first amount
-   const [bad, setBad] = useState(false);
-  const [step, setStep] = useState(1); const [paying, setPaying] = useState(false); const [missing, setMissing] = useState(""); const [leaving, setLeaving] = useState(false);
+  const [bad, setBad] = useState(false);
+  const [step, setStep] = useState(1); const [paying, setPaying] = useState(false); const [missing, setMissing] = useState("");
   const [story, setStory] = useState(""); const [ded, setDed] = useState(false); const [kind, setKind] = useState(donate.dedications[0]); const [who, setWho] = useState("");
   const [idea, setIdea] = useState(false); const [topic, setTopic] = useState(""); const [anon, setAnon] = useState(false);
   const amount = pick === "other" ? read(other, cur.min) : cur.amounts[pick];
 
-  // ----- opening and closing. Opening adds a step to the browser's history, so Back on a phone closes the sidebar and not the page
-  const shut = () => { if (timer.current) return; setLeaving(true); timer.current = setTimeout(() => { if (box.current.open) box.current.close(); onClose(); }, SLIDE); };
-  const leave = () => { if (window.history.state && window.history.state.donate) window.history.back(); else shut(); };
-  useEffect(() => {
-    const root = document.documentElement, bar = window.innerWidth - root.clientWidth, was = [root.style.overflow, document.body.style.paddingRight];
-    box.current.showModal(); head.current.focus();
-    root.style.overflow = "hidden"; document.body.style.paddingRight = bar ? `${bar}px` : ""; // the page behind stays where it was
-    window.history.pushState({ ...window.history.state, donate: true }, "");
-    window.addEventListener("popstate", shut);
-    return () => { window.removeEventListener("popstate", shut); clearTimeout(timer.current); [root.style.overflow, document.body.style.paddingRight] = was; };
-  }, []);
   useEffect(() => { if (moved.current) head.current.focus(); moved.current = true; }, [step]); // a new step: start reading from its heading
   const openSheet = () => { setMissing(""); setPaying(true); setTimeout(() => sum.current && sum.current.focus({ preventScroll: true }), 60); };
   const closeSheet = () => { setPaying(false); setTimeout(() => donateBtn.current && donateBtn.current.querySelector("button").focus(), 60); };
@@ -84,9 +73,7 @@ export function DonatePanel({ onClose }) {
   const mail = (first) => `mailto:${site.email}?subject=${encodeURIComponent(`Donation of ${full}`)}&body=${encodeURIComponent([first, ...notes].join("\n\n"))}`;
 
   return (
-    <dialog ref={box} className={`dn${leaving ? " leaving" : ""}`} aria-label="Donate" onCancel={(e) => { e.preventDefault(); back(); }}
-      onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); back(); } }}
-      onClose={() => { if (!timer.current) leave(); }} onClick={(e) => { if (e.target === box.current) leave(); }}>
+    <dialog {...dialog(back)} aria-label="Donate">
       <div className="dn-panel">
         <div className="dn-main" inert={paying ? "" : undefined}>
           <header className="dn-top">
