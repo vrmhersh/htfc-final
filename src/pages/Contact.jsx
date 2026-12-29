@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import { ArrowRight, Linkedin, Mail, Phone } from "lucide-react";
+import { ArrowRight, Linkedin, Mail } from "lucide-react";
 import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
 import { Page, SponsorBtn } from "../ui.jsx";
@@ -20,7 +20,6 @@ export default function Contact() {
         <ul className="clist">
           <li><Mail size={20} /><span>Email / Speaking arrangements: <a href={mail(site.email)}>{site.email}</a></span></li>
           <li><Mail size={20} /><span>Admin / Tours: <a href={mail(site.adminEmail)}>{site.adminEmail}</a></span></li>
-          <li><Phone size={20} /><span>Phone: <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></span></li>
           <li><WhatsAppLogo size={22} /><span><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">Join our WhatsApp group</a></span></li>
           <li><WhatsAppLogo size={22} /><span>Message us on WhatsApp: <a href={site.whatsappPm} target="_blank" rel="noopener noreferrer">{site.whatsappPmDisplay}</a></span></li>
           <li><Linkedin size={20} /><span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">Rabbi Aubrey Hersh on LinkedIn</a></span></li>

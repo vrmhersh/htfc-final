@@ -432,6 +432,18 @@
    "by": "Marianne Casamance",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Port-Pin calanque 2.jpg": {
+   "src": "/img/places/port-pin-calanque-2.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "En-Vau calanque 10.jpg": {
+   "src": "/img/places/en-vau-calanque-10.jpg",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "auto": {
@@ -477,6 +489,14 @@
   "calanques": [
    {
     "file": "En-Vau calanque 1.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "En-Vau calanque 10.jpg",
+    "caption": "The Calanques"
+   },
+   {
+    "file": "Port-Pin calanque 2.jpg",
     "caption": "The Calanques"
    }
   ],

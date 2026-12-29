@@ -13,7 +13,6 @@ export const site = {
   tagline: "Turning Curiosity into Knowledge",
   email: "historyforthecurious@gmail.com",
   adminEmail: "giana.elav@gmail.com",
-  phone: "+44 7973 178 236",
   whatsapp: "https://chat.whatsapp.com/DY9iLSyR8rI12AVxXi2bs7",
   linkedin: "https://www.linkedin.com/in/rabbi-aubrey-hersh-0135578/",
   whatsappPm: "https://wa.me/18483525744", whatsappPmDisplay: "+1 (848) 352 5744",

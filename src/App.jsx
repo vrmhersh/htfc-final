@@ -11,14 +11,16 @@ import { NotFound, Region, TourPage, Tours } from "./pages/Tours.jsx";
 import { Podcast, Sponsor } from "./pages/Podcast.jsx";
 import { About, Lectures, Testimonials, Writings } from "./pages/Pages.jsx";
 import Contact from "./pages/Contact.jsx";
+import { PodcastMenu, ToursMenu } from "./HeaderMenus.jsx";
 const Admin = lazy(() => import("./admin/Admin.jsx")); // the admin page (/admin) is loaded only when someone opens it
 
 const NAV = [["/", "Home"], ["/tours", "Tours"], ["/podcast", "Podcast"], ["/lectures", "Lectures"], ["/writings", "Writings"], ["/testimonials", "Testimonials"], ["/about", "About"], ["/contact", "Contact"]];
 
 function Header({ onDonate }) {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
-  const { pathname, hash } = useLocation();
-  useEffect(() => { setOpen(false); if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => setOpen(false), [key]); // any link closes the phone menu, even one to the page you are on
+  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 30); on();
     window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);
@@ -42,7 +44,11 @@ function Header({ onDonate }) {
       <div className="bar">
         <Link to="/" className="logo" aria-label={`${site.name} home`}><img src={site.logo} alt={site.name} /></Link>
         <nav className={open ? "open" : ""} aria-label="Main">
-          {NAV.map(([to, t]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>)}
+          {NAV.map(([to, t]) => {
+            const link = <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{t}</NavLink>;
+            const Drop = { "/tours": ToursMenu, "/podcast": PodcastMenu }[to]; // these two have a dropdown
+            return Drop ? <Drop key={to} menuOpen={open}>{link}</Drop> : link;
+          })}
           <GoldButton className="donate" aria-haspopup="dialog" onPress={() => { setOpen(false); onDonate(); }}><Gift aria-hidden="true" />Donate</GoldButton>
         </nav>
         {site.thanks && <a className="thanks" href={site.thanks.url} target="_blank" rel="noopener">

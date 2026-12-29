@@ -1,4 +1,5 @@
 // Turns the picture library (content/places.js) into ready-to-show pictures for the tour pages.
+import { site } from "./content/site.js";
 import saved from "./content/pictures.json";
 import { places, groups } from "./content/places.js";
 import { placesFor, commonsImg, commonsPage } from "./match.js";
@@ -24,3 +25,6 @@ export function tourPictures(t) {
   const cards = (sets.length >= 3 ? firsts : sets.flat()).slice(0, 9);
   return { banner, cards, first: firsts[0] };
 }
+
+// The picture for a tour on its card (Tours page and header dropdown): its own image, the shared private picture, or the first one from the picture library.
+export const cardPic = (t) => { const own = t.image || (t.status === "private" ? site.privateImage : ""); return own ? { img: own } : { pic: tourPictures(t).first }; };
