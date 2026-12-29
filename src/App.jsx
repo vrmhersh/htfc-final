@@ -85,7 +85,8 @@ function Footer() {
   );
 }
 
-// The small Donate button in the bottom right corner: glides in once the visitor starts scrolling, and out again at the top of the page.
+// The small Donate button in the bottom right corner. On a computer it glides in once the visitor starts scrolling, and out again at the top of the page.
+// On a phone it is always there, because the header's Donate button is tucked inside the menu (.away in styles.css only counts on wide screens).
 function FloatingDonate({ onDonate }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
