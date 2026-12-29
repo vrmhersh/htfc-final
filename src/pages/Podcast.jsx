@@ -111,6 +111,7 @@ export function Podcast() {
 }
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
+const enquiry = `mailto:${site.email}?subject=${encodeURIComponent(sponsor.enquiry.subject)}&body=${encodeURIComponent(sponsor.enquiry.body.replace(/\r?\n/g, "\r\n"))}`;
 const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(sponsor.whatsapp.replaceAll("{what}", o.what).replaceAll("{price}", o.price))}`;
 
 export function Sponsor() {
@@ -143,7 +144,7 @@ export function Sponsor() {
 
     <section className="band green center"><Reveal className="wrap narrow">
       <p className="lead">{sponsor.closing}</p>
-      <div className="btns mid"><Btn to="/contact?topic=Podcast%20sponsorship">Enquire about sponsorship <ArrowRight size={18} /></Btn><Btn to="/podcast" className="ghost">Hear the podcast</Btn></div>
+      <div className="btns mid"><Btn href={enquiry} target={undefined} rel={undefined}>Enquire about sponsorship <ArrowRight size={18} /></Btn><Btn to="/podcast" className="ghost">Hear the podcast</Btn></div>
     </Reveal></section>
     {asking && <SponsorForm pack={asking} draft={draft} setDraft={setDraft} onClose={() => setAsking(null)} />}
   </Page>);

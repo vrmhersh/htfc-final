@@ -30,5 +30,14 @@ export const sponsor = {
   },
   // The message that the green WhatsApp buttons start.
   whatsapp: "Hi, I’m interested in sponsoring {what} of History for the Curious ({price}). Could you tell me more?",
+  // The email that "Enquire about sponsorship" at the bottom of the page starts.
+  enquiry: {
+    subject: "Podcast sponsorship enquiry",
+    body: `Hi,
+
+I am interested in sponsoring the History for the Curious podcast and would like to find out more. Please could you get in touch?
+
+Thank you`,
+  },
   closing: "To talk about sponsoring the podcast, send us a message and we will get back to you.",
 };
