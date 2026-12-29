@@ -18,7 +18,7 @@ export const sponsor = {
     { name: "Series sponsor", price: "$3,600", per: "per series", line: "Build lasting recognition across a whole series.", tag: "Greatest exposure", what: "a series", button: "Sponsor a series",
       points: ["Your support recognised across a themed run of episodes", "Repeated exposure, so your brand is remembered", "Linked with a subject that suits your brand", "Ideal for growing awareness over time"] },
   ],
-  // The email that the two gold buttons start, for the visitor to fill in. The green WhatsApp buttons send the same words (without the subject). {what} and {price} come from the card they pressed.
+  // The email that the two gold buttons start, for the visitor to fill in. {what} and {price} come from the card they pressed.
   email: {
     subject: "Sponsoring {what} of the podcast",
     body: `Hi,
@@ -32,5 +32,12 @@ Company (if applicable):
 Is this sponsorship in dedication, brand sponsorship, or both? Tell us more details:
 `,
   },
+  // The shorter message that the green WhatsApp buttons start. (WhatsApp shows their phone number by itself.)
+  whatsapp: `Hi, I would like to sponsor {what} of the History for the Curious podcast for {price}.
+
+Name:
+Email:
+Company (if applicable):
+Dedication, brand or both:`,
   closing: "To talk about sponsoring the podcast, send us a message and we will get back to you.",
 };

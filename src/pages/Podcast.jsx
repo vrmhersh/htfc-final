@@ -110,10 +110,10 @@ export function Podcast() {
 }
 
 /* ===== /sponsor : edit the words in src/content/sponsor.js ===== */
-// what a package's buttons start: an email, or the same message on WhatsApp (the words: sponsor.js). Emails want their line breaks as \r\n
+// what a package's buttons start: an email, or a shorter message on WhatsApp (the words: sponsor.js). Emails want their line breaks as \r\n
 const fill = (t, o) => t.replaceAll("{what}", o.what).replaceAll("{price}", o.price);
 const packEmail = (o) => `mailto:${site.email}?subject=${encodeURIComponent(fill(sponsor.email.subject, o))}&body=${encodeURIComponent(fill(sponsor.email.body, o).replace(/\r?\n/g, "\r\n"))}`;
-const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(fill(sponsor.email.body, o))}`;
+const packWhatsApp = (o) => `${site.whatsappPm}?text=${encodeURIComponent(fill(sponsor.whatsapp, o))}`;
 
 export function Sponsor() {
   // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
