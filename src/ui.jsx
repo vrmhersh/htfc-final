@@ -31,7 +31,7 @@ export const useTitle = (t) => useEffect(() => {
   document.title = t ? `${t} | ${site.name}` : `${site.name} | Jewish Heritage Tours with Rabbi Aubrey Hersh`;
 }, [t]);
 
-// A number that counts up from 0 once, when it comes on screen. Keeps whatever is around it: "25,000+" counts 0+ ... 25,000+.
+// A number that counts up from 0 once, when it comes on screen. Keeps whatever is around it: "25,000+" counts 0+ ... 25,000+, and "25.6K" counts 0.0K ... 25.6K.
 export function CountUp({ value, ms = 2200 }) {
   const ref = useRef(null); const [part, setPart] = useState(0); // how far along the count is, 0 to 1
   useEffect(() => {
@@ -42,7 +42,7 @@ export function CountUp({ value, ms = 2200 }) {
     io.observe(ref.current); return () => { io.disconnect(); cancelAnimationFrame(frame); };
   }, [ms]);
   const text = String(value);
-  const now = part === 1 ? text : text.replace(/\d[\d,]*/, (n) => { const x = Math.round(+n.replace(/,/g, "") * part); return n.includes(",") ? x.toLocaleString("en-GB") : x; });
+  const now = part === 1 ? text : text.replace(/\d[\d,]*(\.\d+)?/, (n, dec = "") => { const d = Math.max(dec.length - 1, 0); return (+n.replace(/,/g, "") * part).toLocaleString("en-GB", { useGrouping: n.includes(","), minimumFractionDigits: d, maximumFractionDigits: d }); });
   return <span ref={ref} className="countup"><span aria-hidden="true">{now}</span><span className="unseen">{text}</span></span>; // screen readers get the real number only
 }
 

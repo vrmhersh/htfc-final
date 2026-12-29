@@ -70,7 +70,7 @@ nav.open{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y
 .regionlinks{margin-top:2rem;opacity:.9}.regionlinks a{text-decoration:underline}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-top:2.5rem}.strip img{width:100%;height:230px;object-fit:cover}
 .strip figcaption{font-size:.85rem;opacity:.8;margin-top:.35rem;line-height:1.4}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;margin:2.5rem 0}.stats b{display:block;font-size:3rem;color:var(--gold);font-weight:600}.stats span{font-size:.92rem;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;margin:2.5rem 0}.stats b{display:block;font-size:3rem;color:var(--gold);font-weight:600}.stats div>span{font-size:.92rem;opacity:.85}
 .bigq{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:2rem}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.8rem 0}.chips span{border:1px solid rgba(255,255,255,.4);padding:.4rem 1rem;font-size:.95rem}
 .doclist,.plain{list-style:none;display:grid;gap:.8rem;margin-top:1.5rem}.doclist a{display:block;background:var(--cream);color:var(--ink);padding:.9rem 1.2rem;border-radius:4px;transition:transform .25s,background .25s}.doclist a:hover{background:#fff;transform:translateX(4px)}.plain a{text-decoration:underline}
@@ -267,7 +267,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .ncards{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;max-width:940px;margin:2rem auto 0;padding:0;text-align:left}
 @media(min-width:820px){.ncards{grid-template-columns:repeat(4,1fr);gap:1.1rem}}
 .ncards li{display:grid;align-content:start;gap:.1rem;padding:1.05rem 1.2rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px}
-.ncards b{font-size:2.5rem;line-height:1.1;font-weight:600;color:var(--gold)}.ncards span{font-size:.95rem}.ncards small{font-size:.86rem;opacity:.75}
+.ncards b{font-size:2.5rem;line-height:1.1;font-weight:600;color:var(--gold)}.ncards li>span{font-size:.95rem}.ncards small{font-size:.86rem;opacity:.75}
 
 /* tour page: "at a glance" strip (src/TourGlance.jsx) */
 .glance{display:grid;grid-template-columns:repeat(2,1fr);margin:0 0 2.6rem;border-top:1px solid rgba(217,184,120,.55);border-bottom:1px solid rgba(217,184,120,.55)}
@@ -279,7 +279,7 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .glance em{display:block;margin-top:.35rem;font-style:normal;font-size:.86rem;font-weight:600;line-height:1.35;color:var(--gold)}.pillsonly .pill:first-child{margin-left:0}.glance dd b{text-wrap:balance}@media(max-width:700px){.band:has(.glance){padding-top:2.4rem}.glance b{font-size:1.15rem}}
 .pillsonly:empty{display:none}
 .cost{margin:1.4rem 0}.cost p{margin:0 0 .3rem}.cost .early b,.cost .early{color:var(--gold)}.cost .xtra{opacity:.8}
-/* sponsorship page: the three numbers, each in its own card, counting up (CountUp in ui.jsx) */
+/* sponsorship page: the three numbers, each in its own card. They count up (CountUp in ui.jsx), as do .stats (home, about) and .ncards (podcast) */
 .statcards{list-style:none;display:grid;gap:1rem;margin:2.5rem 0 0;padding:0}@media(min-width:700px){.statcards{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
 .statcards li{display:grid;align-content:start;gap:.35rem;padding:1.6rem 1.2rem 1.5rem;background:rgba(0,0,0,.18);border:1px solid rgba(217,184,120,.3);border-top:3px solid var(--gold);border-radius:8px;text-align:center}
 .statcards b{font-size:3.1rem;line-height:1.1;font-weight:600;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}.statcards li>span{font-size:.98rem;line-height:1.4;opacity:.9}

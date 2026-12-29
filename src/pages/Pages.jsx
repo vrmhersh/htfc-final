@@ -5,7 +5,7 @@ import { articles, musings } from "../content/writings.js";
 import { recordings, links, lectureList, lectureVideo } from "../content/lectures.js";
 import library from "../content/pictures.json";
 import { commonsPage } from "../match.js";
-import { Btn, DocList, Page, Pic, Quote, Slideshow, Credits } from "../ui.jsx";
+import { Btn, CountUp, Credits, DocList, Page, Pic, Quote, Slideshow } from "../ui.jsx";
 import { MiniPlayer } from "../Player.jsx";
 
 /* ===== Lectures ===== */
@@ -60,7 +60,7 @@ export const About = () => (
   <Page title="About" img={site.pageImages.about} hint="site.js → pageImages.about">
     <section className="band navy"><div className="wrap two">
       <div>{site.about.map((p) => <p key={p}>{p}</p>)}
-        <div className="stats">{site.stats.map(([n, l]) => <div key={n}><b className="serif">{n}</b><span>{l}</span></div>)}</div></div>
+        <div className="stats">{site.stats.map(([n, l]) => <div key={n}><b className="serif"><CountUp value={n} /></b><span>{l}</span></div>)}</div></div>
       <Slideshow items={site.aboutPhotos} label="Photos of Rabbi Aubrey Hersh" hint="site.js → aboutPhotos" />
     </div></section>
     <Quote />

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { site } from "../content/site.js";
 import { WhatsAppLogo } from "../Logos.jsx";
-import { Btn, Platforms, Quote, Reveal, TourRow, Voices, upcoming, useTitle } from "../ui.jsx";
+import { Btn, CountUp, Platforms, Quote, Reveal, TourRow, upcoming, useTitle, Voices } from "../ui.jsx";
 
 // HOW LONG things stay in the banner (seconds): the first picture when the page opens, every picture after that, and a video at most.
 const FIRST_SECONDS = 4, PICTURE_SECONDS = 3.5, VIDEO_SECONDS = 6;
@@ -91,7 +91,7 @@ export default function Home() {
 
     <section className="band green"><Reveal className="wrap narrow">
       <h2 className="serif">About</h2><p>{site.about[0]}</p><p>{site.about[1]}</p><p>{site.about[2]}</p>
-      <div className="stats">{site.stats.map(([n, l]) => <div key={n}><b className="serif">{n}</b><span>{l}</span></div>)}</div>
+      <div className="stats">{site.stats.map(([n, l]) => <div key={n}><b className="serif"><CountUp value={n} /></b><span>{l}</span></div>)}</div>
       <Btn to="/about">Find out more <ArrowRight size={18} /></Btn>
     </Reveal></section>
 

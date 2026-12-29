@@ -41,7 +41,7 @@ export function Podcast() {
         {!site.podcastGraphic && <div className="chips">{featured.map((f) => <span key={f}>{f}</span>)}</div>}
         {/* edited on the admin page (Podcast numbers), stored in src/content/numbers.json */}
         <h2 className="serif nhead">{numbers.title}</h2>{numbers.week && <p className="nweek">{numbers.week}</p>}
-        <ul className="ncards">{numbers.cards.filter((c) => c.value.trim()).map((c, k) => <li key={k}><b className="serif">{c.value}</b><span>{c.label}</span>{c.change && <small>{c.change}</small>}</li>)}</ul>
+        <ul className="ncards">{numbers.cards.filter((c) => c.value.trim()).map((c, k) => <li key={k}><b className="serif"><CountUp value={c.value} /></b><span>{c.label}</span>{c.change && <small>{c.change}</small>}</li>)}</ul>
       </Reveal>
     </div></section>
 
