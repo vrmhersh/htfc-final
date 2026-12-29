@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { flushSync } from "react-dom";
-import { ArrowRight, ExternalLink, Pause, Play } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Pause, Play } from "lucide-react";
 import { Player, toggle } from "../Player.jsx";
 import { episodeId } from "../episodes.js";
 import { site } from "../content/site.js";
@@ -9,7 +9,7 @@ import { podcastIntro, podcastSub, featured, phones } from "../content/podcast.j
 import feed from "../content/episodes.json";
 import numbers from "../content/numbers.json";
 import { sponsor } from "../content/sponsor.js";
-import { Btn, CountUp, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
+import { Btn, CountUp, GoldLink, Page, Pic, Platforms, Reveal, SponsorBtn } from "../ui.jsx";
 
 const player = (id) => `https://www.podbean.com/player-v2/?i=${id}-pb&from=pb6admin&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=auto&btn-skin=7&size=150`;
 
@@ -122,8 +122,14 @@ export function Sponsor() {
     </div></section>
 
     <section className="band navy"><div className="wrap">
-      <Reveal><h2 className="serif center">Ways to get involved</h2></Reveal>
-      <div className="cards3 info3">{sponsor.options.map(([t, d], i) => <Reveal key={t} delay={i * 100}><div className="card outline"><h3 className="serif">{t}</h3><p>{d}</p></div></Reveal>)}</div>
+      <Reveal><h2 className="serif center">Ways to get involved</h2><p className="lead center splead">{sponsor.optionsIntro}</p></Reveal>
+      <div className="packs">{sponsor.options.map((o, i) => <Reveal key={o.name} delay={i * 120}><div className={`pack${o.tag ? " top" : ""}`}>
+        {o.tag && <span className="ptag">{o.tag}</span>}
+        <h3 className="serif">{o.name}</h3><p>{o.line}</p>
+        <p className="price"><b className="serif">{o.price}</b><span>{o.per}</span></p>
+        <ul>{o.points.map((t) => <li key={t}><Check size={19} aria-hidden="true" />{t}</li>)}</ul>
+        <GoldLink to={`/contact?topic=${encodeURIComponent(o.topic)}`} className="btn">{o.button} <ArrowRight size={18} aria-hidden="true" /></GoldLink>
+      </div></Reveal>)}</div>
     </div></section>
 
     <section className="band green center"><Reveal className="wrap narrow">
