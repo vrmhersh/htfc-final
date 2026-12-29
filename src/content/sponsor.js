@@ -29,15 +29,8 @@ Name:
 Phone number:
 Company (if applicable):
 
-Is this a dedication or a brand sponsorship?
-
-If a dedication, who or what is it for?
-
-If for a brand, what is your website?
-
-Preferred topic or date (if any):
-
-Thank you`,
+Is this sponsorship in dedication, brand sponsorship, or both? Tell us more details:
+`,
   },
   closing: "To talk about sponsoring the podcast, send us a message and we will get back to you.",
 };
