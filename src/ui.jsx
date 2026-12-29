@@ -95,7 +95,13 @@ function useLoaded(urls) {
 // Seconds each banner picture stays. The first change comes sooner, so people notice that the pictures move.
 const FIRST_CHANGE = 4.3, NEXT_CHANGES = 6.5;
 // imgs = several pictures: they fade into one another behind the title (used by the tour pages).
-export function Banner({ title, img, imgs, tall, focus, hint, children }) {
+// The podcast logo for a navy banner, with the logo's own sound waves spreading out behind it (logo on <Page>; a picture takes its place)
+const WAVES = [170, 225, 285, 350, 420, 495, 575, 660, 750, 845, 945, 1050].map((r, k) => { const x = r * 0.94, y = r * 0.34; return { r, k, d: `M${x} ${-y}A${r} ${r} 0 0 1 ${x} ${y}M${-x} ${-y}A${r} ${r} 0 0 0 ${-x} ${y}` }; });
+const BannerLogo = () => (<div className="plogo">
+  <svg viewBox="-1100 -400 2200 800" aria-hidden="true" focusable="false">{WAVES.map(({ r, k, d }) => <path key={r} d={d} strokeWidth={7 + k * 0.9} opacity={0.42 * (1 - k / 13)} />)}</svg>
+  <img src={site.logo} alt={site.name} width="359" height="414" /></div>);
+
+export function Banner({ title, img, imgs, tall, focus, hint, logo, children }) {
   const many = !img && imgs && imgs.length > 0;
   const slides = useLoaded(many ? imgs : []); const n = slides.length; const [i, setI] = useState(0);
   const count = useRef(0); count.current = n; const ready = n > 1; const set = many ? imgs.join("|") : "";
@@ -104,19 +110,19 @@ export function Banner({ title, img, imgs, tall, focus, hint, children }) {
     let id; const step = () => { setI((x) => (x + 1) % count.current); id = setTimeout(step, NEXT_CHANGES * 1000); };
     id = setTimeout(step, FIRST_CHANGE * 1000); return () => clearTimeout(id);
   }, [ready, set]);
-  const has = img || n > 0;
+  const has = img || n > 0, mark = logo && !has && !many;
   return (
-    <section className={`pagehead${has ? "" : " noimg"}${tall ? " tall" : ""}`} style={img ? { backgroundImage: `url("${img}")`, backgroundPosition: focus } : undefined}>
+    <section className={`pagehead${has ? "" : " noimg"}${tall ? " tall" : ""}${mark ? " withlogo" : ""}`} style={img ? { backgroundImage: `url("${img}")`, backgroundPosition: focus } : undefined}>
       {slides.map((u, k) => <div key={u} className={`slide kb${k === i ? " on" : ""}`} style={{ backgroundImage: `url("${u}")` }} />)}
       <div className="shade" />
-      <div className="pagehead-in"><h1 className="serif">{title}</h1>{children}</div>
-      {!has && !many && site.showPlaceholders && hint && <span className="phtag"><ImageIcon size={14} aria-hidden="true" /> Banner picture goes here · {hint}</span>}
+      <div className="pagehead-in">{mark && <BannerLogo />}<h1 className="serif">{title}</h1>{children}</div>
+      {!has && !many && !mark && site.showPlaceholders && hint && <span className="phtag"><ImageIcon size={14} aria-hidden="true" /> Banner picture goes here · {hint}</span>}
     </section>
   );
 }
-export function Page({ title, tab, img, imgs, tall, focus, hint, children }) {
+export function Page({ title, tab, img, imgs, tall, focus, hint, logo, children }) {
   useTitle(tab || title);
-  return <><Banner title={title} img={img} imgs={imgs} tall={tall} focus={focus} hint={hint} />{children}</>;
+  return <><Banner title={title} img={img} imgs={imgs} tall={tall} focus={focus} hint={hint} logo={logo} />{children}</>;
 }
 
 /* ---------- slideshow (About page) ---------- */

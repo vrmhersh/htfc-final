@@ -118,7 +118,7 @@ export function Sponsor() {
   // /sponsor#get-involved opens the page at the packages (the donate sidebar's button goes there)
   const { hash, key } = useLocation();
   useEffect(() => { const spot = hash === "#get-involved" && document.getElementById("get-involved"); if (spot) spot.scrollIntoView({ behavior: "instant" }); }, [hash, key]);
-  return (<Page title="Sponsor the Podcast" tab="Sponsor the podcast" img={site.pageImages.sponsor} hint="site.js → pageImages.sponsor">
+  return (<Page title="Sponsor the Podcast" tab="Sponsor the podcast" img={site.pageImages.sponsor} logo hint="site.js → pageImages.sponsor">
     <section className="band navy"><Reveal className="wrap narrow center">
       <p className="lead">{sponsor.intro}</p>
       <ul className="statcards">{sponsor.numbers.map(([n, l]) => <li key={l}><b className="serif"><CountUp value={n.replace("{count}", count)} /></b><span>{l}</span></li>)}</ul>

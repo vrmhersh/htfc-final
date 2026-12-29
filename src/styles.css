@@ -409,3 +409,9 @@ form .btn{justify-self:start}.msg{padding:.9rem 1.1rem;border-radius:3px;margin:
 .sf-kinds{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.sf-kinds label{position:relative}.sf-kinds span{padding:.7rem .3rem;border-radius:10px;font-size:1rem;font-weight:500;text-align:center}
 .dn [aria-invalid=true]{border-color:#8a2f1b!important}.sf-trap{position:absolute;left:-9999px}
 .sf-failed{margin:0 0 .8rem}.sf-failed a,.sf-done a{font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.sf-done p{margin:0 0 1.6rem;line-height:1.6}
+/* a banner with the podcast logo on navy instead of a picture (sponsorship page) */
+.pagehead.withlogo{background:radial-gradient(ellipse 75% 120% at 50% 45%,#35376a 0%,#292a45 62%,#212238 100%);border-bottom:1px solid rgba(217,184,120,.28);padding-block:2.4rem 2.2rem}.pagehead.withlogo .shade{display:none}
+.withlogo .pagehead-in{display:flex;flex-direction:column;align-items:center;gap:1.35rem;isolation:isolate}.withlogo h1{line-height:1.15}
+.plogo{position:relative;flex:none}.plogo img{display:block;width:clamp(158px,15vw,190px);height:auto}
+.plogo svg{position:absolute;z-index:-1;left:50%;top:61%;width:2200px;max-width:none;transform:translate(-50%,-50%);pointer-events:none}.plogo path{fill:none;stroke:#4a8fd0}
+@media(max-width:760px){.plogo svg{width:1700px}}
